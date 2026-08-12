@@ -46,25 +46,24 @@ You can find the **Phone Number ID** and **Access Token** in the [Meta for Devel
     Click **Save**. Hitayu stores the credentials securely. You can return to this page at any time to rotate your access token or update any field.
   </Step>
   <Step title="Register the Webhook in Meta">
-    In your Meta for Developers portal, navigate to your app's **WhatsApp → Configuration** section and register the status callback webhook:
+    In your Meta for Developers portal, navigate to your app's **WhatsApp → Configuration** section. Under **Webhook**, enter the status callback URL and your Verify Token:
 
-    ```
-    POST https://your-hitayu-domain.com/api/webhooks/whatsapp/status
-    ```
+    - **Callback URL:** `https://your-hitayu-domain.com/api/webhooks/whatsapp/status`
+    - **Verify Token:** the same string you entered in Hitayu
 
-    Paste the same **Verify Token** you entered in Hitayu. Meta will send a `GET` request to this URL to verify ownership — Hitayu responds automatically.
+    Click **Verify and Save**. Meta will send a verification request to your Hitayu instance using the Verify Token to confirm ownership. Once verified, Meta will begin posting delivery status updates to this endpoint.
   </Step>
 </Steps>
 
 <Note>
-  The Verify Token you set in Hitayu must exactly match the value you enter in the Meta webhook configuration panel. Meta sends this token as a query parameter during its verification handshake, and Hitayu validates it before accepting the connection. If the tokens do not match, Meta will refuse to register the webhook.
+  The Verify Token you set in Hitayu must exactly match the value you enter in the Meta webhook configuration panel. Meta uses this token to confirm that your Hitayu instance owns the callback URL. If the tokens do not match, Meta will refuse to complete webhook registration.
 </Note>
 
 ## Status Callback Webhook
 
 Meta posts delivery status updates — `sent`, `delivered`, `read`, and `failed` — to your Hitayu instance in real time. Hitayu listens at:
 
-```
+```text
 POST /api/webhooks/whatsapp/status
 ```
 

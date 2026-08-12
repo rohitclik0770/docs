@@ -1,10 +1,10 @@
 ---
 title: "Communication Webhooks: WhatsApp, SMS, and IVR in Hitayu"
 sidebarTitle: "Communications"
-description: "Hitayu receives delivery status callbacks from WhatsApp (Meta), SMS providers, and IVR systems. Configure each provider's webhook URL to enable status tracking."
+description: "Hitayu receives delivery status callbacks from WhatsApp, SMS providers, and IVR systems. Configure each provider's webhook URL to enable status tracking."
 ---
 
-Hitayu sends notifications to customers via WhatsApp, SMS, and IVR calls. To track whether those messages and calls were actually delivered, each provider needs to know where to post status updates. Hitayu exposes four communication-related webhook endpoints: one for WhatsApp delivery receipts, one for SMS delivery status, one for IVR call completion events, and one for ingesting leads from landing pages or third-party forms. All four log the raw payload immediately and hand processing off to background jobs.
+Hitayu sends notifications to customers via WhatsApp, SMS, and IVR calls. To track whether those messages and calls were actually delivered, each provider needs to know where to post status updates. Hitayu exposes four communication-related webhook endpoints: one for WhatsApp delivery receipts, one for SMS delivery status, one for IVR call completion events, and one for ingesting leads from landing pages or third-party forms. All four record the raw payload immediately and hand processing off to background jobs.
 
 ## Endpoint summary
 
@@ -21,7 +21,7 @@ Hitayu sends notifications to customers via WhatsApp, SMS, and IVR calls. To tra
 
 ### How it works
 
-When Hitayu sends a WhatsApp message through the Meta Cloud API, Meta posts a delivery receipt to this endpoint as the message moves through each status stage: `sent` → `delivered` → `read` (or `failed`). Hitayu logs the event and dispatches `ProcessNotificationStatusWebhookJob` to update the notification log.
+When Hitayu sends a WhatsApp message through the Meta Cloud API, Meta posts a delivery receipt to this endpoint as the message moves through each status stage: `sent` → `delivered` → `read` (or `failed`). Hitayu records the event and updates the notification status in the background.
 
 ### Environment variables
 
@@ -95,13 +95,15 @@ When Hitayu sends a WhatsApp message through the Meta Cloud API, Meta posts a de
 
 **Status values:** `sent`, `delivered`, `read`, `failed`
 
+The endpoint responds with `{"status": "queued"}` once the event has been recorded.
+
 ---
 
 ## SMS status webhook
 
 ### How it works
 
-When Hitayu sends an SMS via Exotel or your configured SMS provider, the provider posts a delivery receipt to this endpoint. Hitayu logs the payload and dispatches `ProcessNotificationStatusWebhookJob('sms', payload)` to update the notification record.
+When Hitayu sends an SMS via Exotel or your configured SMS provider, the provider posts a delivery receipt to this endpoint. Hitayu records the payload and updates the notification record in the background.
 
 ### Environment variables
 
@@ -130,19 +132,21 @@ For Exotel, this is found under **Settings → SMS → Delivery Report URL**.
 | `failed` | Delivery failed (number invalid, DND, network error) |
 | `queued` | Message accepted by provider, awaiting delivery |
 
+The endpoint responds with `{"status": "queued"}` once the delivery receipt has been recorded.
+
 ---
 
 ## IVR call-status webhook
 
 ### How it works
 
-After an IVR call ends, Exotel posts the call details to this endpoint. Unlike other communication webhooks, the IVR endpoint does more than log the event — it creates or updates an `IvrCall` record and then calls `LeadManagementService::createOrUpdateFromIvr()` to automatically create or update a CRM lead based on the caller's number and the connected executive.
+After an IVR call ends, Exotel posts the call details to this endpoint. Hitayu records the event, creates or updates the call record, and automatically creates or updates a CRM lead based on the caller's number and the connected executive.
 
 The endpoint accepts both `GET` and `POST` requests to accommodate Exotel's configurable delivery method.
 
 ### Response
 
-The IVR endpoint returns a richer response than other webhooks:
+The IVR endpoint returns a richer response than other communication webhooks, giving you the call and lead identifiers in a single reply:
 
 ```json
 {
@@ -198,8 +202,6 @@ The IVR endpoint returns a richer response than other webhooks:
 }
 ```
 
-Hitayu also accepts Exotel-style field names such as `CNUM` (customer number), `VMN` (virtual number), and `EXENO` (executive number) directly.
-
 ---
 
 ## Lead intake webhook
@@ -213,7 +215,7 @@ Hitayu also accepts Exotel-style field names such as `CNUM` (customer number), `
 The `{source}` path parameter must be one of:
 
 | Value | Use case |
-|-------|----------|
+|-------|---------|
 | `whatsapp` | Leads captured from WhatsApp click-to-chat links |
 | `website` | Leads from your website's enquiry or contact form |
 | `manual` | Programmatic or bulk imports by your team |
@@ -298,5 +300,5 @@ curl -X POST \
 ---
 
 <Tip>
-  When debugging delivery issues for any communication webhook, go to **Admin → Logs → Webhook Logs** and filter by `provider` (e.g. `whatsapp`, `sms`, `ivr`). Each log entry shows the full raw payload and headers Hitayu received, the current status, and — for processed events — the `processed_at` timestamp. This is the fastest way to confirm whether the provider is posting to the correct URL and whether Hitayu is receiving well-formed payloads.
+  When debugging delivery issues for any communication webhook, go to **Admin → Logs → Webhook Logs** and filter by provider (e.g. `whatsapp`, `sms`, `ivr`). Each log entry shows the full raw payload and headers Hitayu received, the current status, and — for processed events — when processing completed. This is the fastest way to confirm whether the provider is posting to the correct URL and whether Hitayu is receiving well-formed payloads.
 </Tip>

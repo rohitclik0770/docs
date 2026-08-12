@@ -1,5 +1,5 @@
 ---
-title: "Hitayu CRM / OMS: Manage Your E-commerce Operations"
+title: "Hitayu CRM / OMS: E-commerce Operations Platform"
 sidebarTitle: "Introduction"
 description: "Hitayu CRM / OMS centralizes e-commerce order management, payments, calling workflows, shipping, and customer notifications in one platform."
 ---
@@ -13,7 +13,7 @@ Hitayu is organized into six interconnected modules, each covering a distinct pa
 | Module | What it does |
 |---|---|
 | **Orders** | Receives orders from Shopify webhooks or manual entry, tracks them through 21 lifecycle statuses, and surfaces the full order history in one view. |
-| **Calling & Leads** | Manages inbound IVR calls, abandoned carts, and manual prospects as leads. Automatically assigns leads to agents using round-robin distribution. |
+| **Calling & Leads** | Manages inbound IVR calls, abandoned carts, and manual prospects as leads. Automatically assigns leads to agents to keep workloads balanced. |
 | **Payments** | Generates and sends payment links, records Razorpay and Cashfree transactions, and tracks COD collections. |
 | **Shipping** | Creates Shiprocket shipments, assigns AWB numbers, schedules pickups, and receives real-time tracking updates including NDR and RTO events. |
 | **Notifications** | Sends WhatsApp and SMS messages to customers using pre-built templates, and logs every delivery and read receipt. |
@@ -42,7 +42,7 @@ Every order in Hitayu follows a clear path from the moment it lands in the syste
 
 1. **Shopify receives the order** — Shopify fires a webhook and Hitayu records the raw order payload.
 2. **Order is created** — The system deduplicates the incoming data and creates a structured order record.
-3. **Calling team reviews** — An agent is assigned via round-robin, contacts the customer, and confirms the order details.
+3. **Calling team reviews** — An agent is assigned, contacts the customer, and confirms the order details.
 4. **Payment is collected** — A payment link is sent, or the customer pays COD. The order moves to `PAYMENT_PAID` once confirmed.
 5. **Verification and packing** — The team verifies the order, generates a picklist, picks items, and marks the order as packed.
 6. **Shipment is created** — Hitayu pushes the order to Shiprocket, an AWB number is assigned, and a pickup is scheduled.

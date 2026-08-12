@@ -85,7 +85,7 @@ Hitayu ships with default templates for the most common order events. You can ed
   <Step title="Write the Message Body">
     Type your message in the **Body** field. Insert placeholders wherever you need dynamic data:
 
-    ```
+    ```text
     Hi {{ customer_name }}, your order {{ order_number }} has shipped!
     Track it here: {{ tracking_link }}
     ```
@@ -150,7 +150,7 @@ Below is a complete example of a WhatsApp order confirmation template as it woul
 **Name:** Order Confirmation — WhatsApp
 **Provider Template ID:** `hitayu_order_confirmation`
 
-```
+```text
 Hi {{ customer_name }},
 
 Thank you for your order {{ order_number }}! 🎉

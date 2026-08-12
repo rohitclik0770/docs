@@ -12,7 +12,7 @@ Getting Hitayu up and running for your team takes about fifteen minutes. By the 
     Open your browser and navigate to your Hitayu instance at `/login`. Enter your email address and password, then click **Sign In**.
 
     <Tip>
-      If this is your first time logging in, use the admin credentials created during the initial setup. You can change your password from your profile settings once you are in.
+      If this is your first time logging in, use the admin credentials provided during onboarding. You can change your password from your profile settings once you are in.
     </Tip>
 
     After a successful login, you land on the CRM Dashboard. The dashboard shows your key order metrics, recent orders, any failed webhook events, and active shipment exceptions — a quick pulse check on the health of your operation.
@@ -77,7 +77,33 @@ Getting Hitayu up and running for your team takes about fifteen minutes. By the 
       You only need to configure one payment provider to get started. You can add the other later. Hitayu routes payment link generation and webhook verification to whichever provider is active.
     </Tip>
 
+    After saving, register Hitayu's payment webhook URLs in your payment provider's dashboard so that completed payments are reported back automatically:
+
+    ```text
+    # Razorpay webhook (register in Razorpay Dashboard → Settings → Webhooks)
+    POST https://your-hitayu-domain.com/api/webhooks/payment/razorpay
+
+    # Cashfree webhook (register in Cashfree Dashboard → Developers → Webhooks)
+    POST https://your-hitayu-domain.com/api/webhooks/payment/cashfree
+    ```
+
     Once saved, go to any order in the **Calling & Leads** module and try generating a payment link to verify the connection is live.
+  </Step>
+
+  <Step title="Register Shiprocket webhooks">
+    For real-time shipment tracking updates — including NDR alerts and RTO events — you must register Hitayu's Shiprocket webhook URLs in your Shiprocket account. In Shiprocket, go to **Settings → API → Webhooks** and add:
+
+    ```text
+    # Shipment tracking updates
+    POST https://your-hitayu-domain.com/api/webhooks/shiprocket/tracking
+
+    # Non-delivery report (NDR) events
+    POST https://your-hitayu-domain.com/api/webhooks/shiprocket/ndr
+    ```
+
+    <Info>
+      Without these webhooks, Hitayu cannot automatically update shipment statuses or flag failed delivery attempts. Your logistics team would need to check Shiprocket manually.
+    </Info>
   </Step>
 
   <Step title="Invite your team">
@@ -105,5 +131,5 @@ Getting Hitayu up and running for your team takes about fifteen minutes. By the 
 </Steps>
 
 <Note>
-  Hitayu uses a queue worker to process incoming webhooks, dispatch notifications, and handle background jobs. If you notice that Shopify orders are not appearing after a webhook fires, or that WhatsApp and SMS messages are not being sent, confirm that the queue worker is running on your server. Your system administrator can start it with `php artisan queue:work`. In production, the queue worker should be managed by a process supervisor so it restarts automatically if it stops.
+  If Shopify orders are not appearing after a webhook fires, or WhatsApp and SMS messages are not being sent, contact your system administrator to confirm that background processing is running on your Hitayu server. Background processing handles incoming webhooks, outbound notifications, and other async tasks — it must be active for these features to work correctly.
 </Note>

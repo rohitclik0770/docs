@@ -1,5 +1,5 @@
 ---
-title: "Shiprocket: Create Shipments and Track Orders"
+title: "Shiprocket Integration: Shipments and Tracking in Hitayu"
 sidebarTitle: "Shiprocket"
 description: "Connect Hitayu to Shiprocket to automate shipment creation, AWB assignment, label printing, and real-time tracking updates for every order."
 ---
@@ -10,12 +10,12 @@ Hitayu's Shiprocket integration handles the entire outbound shipping lifecycle w
 
 Before shipments can be created, a Hitayu admin must configure your Shiprocket credentials under **Settings > Integrations**. Navigate to `/settings/integrations` and fill in the Shiprocket section with the following values:
 
-| Field | Environment key | Required | Notes |
-|---|---|---|---|
-| Email | `SHIPROCKET_EMAIL` | ✅ Yes | The email address you use to log in to Shiprocket |
-| Password | `SHIPROCKET_PASSWORD` | ✅ Yes | Your Shiprocket account password |
-| Webhook Token | `SHIPROCKET_WEBHOOK_TOKEN` | Optional | Used to verify incoming tracking webhooks from Shiprocket |
-| Pickup Location | `SHIPROCKET_PICKUP_LOCATION` | ✅ Yes | The pickup location name exactly as configured in your Shiprocket account |
+| Field | Required | Notes |
+|---|---|---|
+| Email | ✅ Yes | The email address you use to log in to Shiprocket |
+| Password | ✅ Yes | Your Shiprocket account password |
+| Webhook Token | Optional | Used to verify incoming tracking webhooks from Shiprocket |
+| Pickup Location | ✅ Yes | The pickup location name exactly as configured in your Shiprocket account |
 
 <Note>
   The **Pickup Location** value must match the warehouse name in your Shiprocket dashboard character-for-character, including capitalisation. A mismatch causes pickup scheduling to fail silently — your AWB will be assigned but no courier will be booked for collection.
@@ -48,19 +48,19 @@ After pickup, the courier partner sends scan events to Shiprocket, which forward
 POST /api/webhooks/shiprocket/tracking
 ```
 
-Each event carries an AWB code (or shipment ID), a status string, location, courier remarks, and a timestamp. Hitayu normalises the status string into one of its internal shipment statuses and updates both the shipment record and the linked order status in real time. A full history of every scan event is stored as tracking events on the shipment, visible in the timeline on the shipment detail page.
+Each event carries an AWB code, a status, location, courier remarks, and a timestamp. Hitayu maps the incoming status to the corresponding shipment status and updates both the shipment and the linked order in real time. A full history of every scan event is stored and visible in the timeline on the shipment detail page.
 
-The table below shows how Shiprocket status strings map to Hitayu shipment statuses:
+The table below shows how Shiprocket status values map to Hitayu shipment statuses:
 
-| Shiprocket status (examples) | Hitayu shipment status |
+| Shiprocket status | Hitayu shipment status |
 |---|---|
-| `AWB Assigned`, `AWB_ASSIGNED` | AWB Assigned |
-| `Pickup`, `Picked Up` | Picked Up |
-| `In Transit`, `transit` | In Transit |
-| `Out for Delivery`, `out_for_delivery` | Out for Delivery |
+| `AWB Assigned` | AWB Assigned |
+| `Pickup` / `Picked Up` | Picked Up |
+| `In Transit` | In Transit |
+| `Out for Delivery` | Out for Delivery |
 | `Delivered` | Delivered |
-| `NDR`, `ndr` | NDR |
-| `RTO`, `rto_initiated` | RTO |
+| `NDR` | NDR |
+| `RTO` | RTO |
 | `Created` | Created |
 
 <Tip>
@@ -74,5 +74,5 @@ Every order that has passed through shipment creation has a dedicated shipment d
 - Current status and timestamp of the last update
 - AWB code and courier partner name
 - Full tracking event timeline with locations and courier remarks
-- Any shipment exceptions (NDR or RTO events)
+- Any delivery exceptions (NDR or RTO events)
 - Label download and pickup scheduling actions

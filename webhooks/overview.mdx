@@ -4,7 +4,7 @@ sidebarTitle: "Overview"
 description: "Hitayu exposes webhook endpoints for Shopify, Shiprocket, payment gateways, WhatsApp, SMS, and IVR. Learn how authentication, retries, and logging work."
 ---
 
-Hitayu receives real-time events from external services through a set of dedicated webhook endpoints. When Shopify ships an order, Shiprocket updates a tracking status, a payment is captured, or a WhatsApp message is delivered, the respective platform posts a JSON payload to Hitayu. Hitayu validates the signature, writes a record to the webhook log, and dispatches a background job to process the event — so your team sees the latest data without polling any external API.
+Hitayu receives real-time events from external services through a set of dedicated webhook endpoints. When Shopify ships an order, Shiprocket updates a tracking status, a payment is captured, or a WhatsApp message is delivered, the respective platform posts a JSON payload to Hitayu. Hitayu validates the signature, records the event, and dispatches a background job to process it — so your team sees the latest data without polling any external API.
 
 All webhook endpoints sit under the `/api/webhooks/` prefix and accept JSON bodies. They do **not** require an `Authorization` header from the caller; authentication is handled exclusively through provider-specific signature verification described below.
 
@@ -44,42 +44,35 @@ Each provider uses its own method of signing the request body. Hitayu validates 
 | Cashfree | Provider-signed header | _(configured in dashboard)_ | Provider-defined |
 | WhatsApp | `hub.verify_token` query param | `WHATSAPP_VERIFY_TOKEN` | Token comparison (handshake) |
 
-When signature verification fails, Hitayu records the webhook in the log with status `rejected` and returns a `200 OK` to prevent provider retries for permanently invalid requests. A `rejected` log entry is a strong signal that the secret is misconfigured.
+When signature verification fails, Hitayu records the event with status `rejected` and returns a `200 OK` to prevent provider retries for permanently invalid requests. A `rejected` entry is a strong signal that a secret is misconfigured.
 
-## Webhook logs
+## Webhook event log
 
-Every inbound webhook is persisted to the `webhook_logs` table before any processing begins. The log stores:
+Every inbound webhook is recorded before any processing begins. Each entry captures:
 
-- **`provider`** — the originating service (e.g. `shopify`, `razorpay`)
-- **`topic`** — the event type (e.g. `orders/create`, `payment`)
-- **`event_id`** — a unique identifier sourced from the provider header or payload
-- **`payload`** — the full JSON body received
-- **`headers`** — the inbound request headers
-- **`status`** — one of `received`, `queued`, `processed`, `rejected`, or `failed`
-- **`processed_at`** — timestamp set when the background job completes
+- **Provider** — the originating service (e.g. `shopify`, `razorpay`)
+- **Topic** — the event type (e.g. `orders/create`, `payment`)
+- **Payload** — the full JSON body received
+- **Headers** — the inbound request headers
+- **Status** — one of `received`, `queued`, `processed`, `rejected`, or `failed`
+- **Processed at** — timestamp set when the background job completes
 
 To inspect logs in the admin panel, navigate to **Admin → Logs → Webhook Logs**. You can filter by provider, topic, status, and date range. Clicking any row shows the raw payload and headers for debugging.
 
 ## Idempotency
 
-Hitayu deduplicates events using a composite unique key on `(provider, topic, event_id)`. If Shopify or Razorpay delivers the same event twice — which is common during retries — the second request returns the existing log record with status `duplicate` and no job is dispatched again.
+Hitayu deduplicates events using the provider, event topic, and a unique event identifier sourced from the provider's header or payload. If Shopify or Razorpay delivers the same event twice — which is common during retries — the second request returns the existing record with status `duplicate` and no job is dispatched again.
 
-## Queue retry logic
+## Background processing
 
-After a webhook is logged, Hitayu dispatches a Laravel queue job to process the payload asynchronously. This keeps webhook response times under 100 ms and shields you from timeouts that would cause provider-side retries.
+After a webhook is recorded, Hitayu dispatches a background job to process the payload asynchronously. This keeps webhook response times under 100 ms and shields you from timeouts that would cause provider-side retries.
 
-| Job | Queue | Max attempts |
-|-----|-------|--------------|
-| `ImportShopifyOrderJob` | `shopify-webhooks` | 3 |
-| `ImportShopifyProductJob` | `shopify-webhooks` | 3 |
-| `ProcessShiprocketTrackingJob` | default | Framework default |
-| `ProcessPaymentWebhookJob` | default | Framework default |
-| `ProcessNotificationStatusWebhookJob` | default | Framework default |
+All Shopify webhooks are processed on a dedicated `shopify-webhooks` queue. Shiprocket, payment, and communication webhooks are processed on the default queue.
 
-If a job fails all its attempts, Laravel moves it to the `failed_jobs` table. You can retry individual failed jobs from **Admin → Logs → Failed Jobs**, or by running `php artisan queue:retry all` on your server.
+If a job fails all its retry attempts, it is moved to the failed jobs list. You can retry individual failed jobs from **Admin → Logs → Failed Jobs**.
 
 <Warning>
-  Ensure your queue worker is running at all times. Incoming webhooks are always logged immediately, but order status and payment records are only updated once the background job succeeds. A stopped worker means stale data.
+  Ensure your queue worker is running at all times. Incoming webhooks are always recorded immediately, but order status and payment records are only updated once the background job succeeds. A stopped worker means stale data.
 </Warning>
 
 ## Explore by provider

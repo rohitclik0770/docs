@@ -1,5 +1,5 @@
 ---
-title: "Creating Orders Manually in Hitayu CRM"
+title: "Creating Manual Orders for Phone-in Sales — Hitayu"
 sidebarTitle: "Manual Orders"
 description: "Agents can create orders directly in Hitayu for phone-in sales, COD orders, and follow-up conversions without Shopify involvement."
 ---
@@ -19,7 +19,7 @@ Use the manual order flow when:
 
 <Steps>
   <Step title="Open the calling queue">
-    Navigate to **Calling Queue** in the Hitayu sidebar (`/ecommerce.calling-queue`). The queue shows all active and recent IVR calls assigned to you or your team.
+    Navigate to **Calling Queue** in the Hitayu sidebar. The queue shows all active and recent IVR calls assigned to you or your team.
   </Step>
 
   <Step title="Select the customer call">
@@ -29,8 +29,8 @@ Use the manual order flow when:
   <Step title="Choose your payment path">
     Before entering order details, decide how the customer will pay:
 
-    - **Pay Now** — Use this path (`/ecommerce.create-order-pay-now`) when the customer wants to pay immediately. Hitayu will generate a payment link (via PayU) that you can send to the customer over WhatsApp or SMS so they can complete payment before the order is confirmed.
-    - **Pay Later** — Use this path (`/ecommerce.create-order-pay-later`) for COD orders or when the customer will pay on delivery or at a later date. The order is created with `PAYMENT_PENDING` status and moves into the Abandoned Orders segment until payment is confirmed.
+    - **Pay Now** — Use this path when the customer wants to pay immediately. Hitayu will generate a PayU payment link that you can send to the customer over WhatsApp or SMS so they can complete payment before the order is confirmed.
+    - **Pay Later** — Use this path for COD orders or when the customer will pay on delivery or at a later date. The order is created with `PAYMENT_PENDING` status and moves into the Abandoned Orders segment until payment is confirmed.
   </Step>
 
   <Step title="Fill in the order details">
@@ -51,7 +51,7 @@ Use the manual order flow when:
     Review the order summary and click **Create Order**. Hitayu creates the order record with status `ORDER_CREATED` and:
 
     - Assigns the order to you (the acting agent) automatically.
-    - Logs a `pay_now` or `pay_later` action against the IVR call record for audit purposes.
+    - Logs the payment path chosen against the IVR call record for audit purposes.
     - If **Pay Now** was selected, generates a PayU checkout link and displays it on screen for you to share with the customer.
     - Marks the IVR call as handled once the action is recorded.
   </Step>
@@ -70,10 +70,10 @@ Once the manual order is created, Hitayu handles the rest of the workflow:
 
 While on a call you can also record other outcomes without creating an order:
 
-| Action | Route | Use case |
-|---|---|---|
-| Follow-up reminder | `/ecommerce.follow-up-reminder` | Schedule a callback for a lead that is not ready to order yet |
-| Cancel with remarks | `/ecommerce.cancel-with-remarks` | Record the reason for cancellation if the customer refuses or returns |
+| Action | Use case |
+|---|---|
+| Follow-up reminder | Schedule a callback for a lead that is not ready to order yet |
+| Cancel with remarks | Record the reason for cancellation if the customer refuses or returns |
 
 These actions are logged against the IVR call and the linked order (if one exists), keeping your team's activity fully auditable.
 

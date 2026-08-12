@@ -16,12 +16,12 @@ If your account is configured to use a different provider, enter its name in the
 
 Gather these four values from your SMS provider's dashboard before starting configuration in Hitayu:
 
-| Field | What It Is |
-|---|---|
-| **Provider** | Your SMS provider name (e.g. `exotel`) |
-| **API Key** | The API key issued by your provider for authenticating requests |
-| **API Token** | The API token or secret used alongside the API key (required by some providers) |
-| **Sender ID** | The alphanumeric or numeric Sender ID your messages will display (e.g. `HITAYU`) |
+| Field | Required | What It Is |
+|---|---|---|
+| **Provider** | Yes | Your SMS provider name (e.g. `exotel`) |
+| **API Key** | Yes | The API key issued by your provider for authenticating requests |
+| **API Token** | No | The API token or secret used alongside the API key — required by some providers, optional for others |
+| **Sender ID** | Yes | The alphanumeric or numeric Sender ID your messages will display (e.g. `HITAYU`) |
 
 <Note>
   For Exotel, you can find your **API Key** and **API Token** in your Exotel dashboard under **Settings → API**. Your **Sender ID** is the approved header registered with your telecom operator.
@@ -34,10 +34,10 @@ Gather these four values from your SMS provider's dashboard before starting conf
     In the left navigation, go to **Settings → Integrations**. Find the **SMS** card and click it to expand the credential form.
   </Step>
   <Step title="Enter Your Provider Credentials">
-    Fill in all four fields:
+    Fill in the required fields and, if your provider uses one, the optional API Token:
     - **Provider** — enter your provider slug (e.g. `exotel`)
     - **API Key** — paste your provider's API key
-    - **API Token** — paste your provider's API token or secret
+    - **API Token** — paste your provider's API token or secret, if applicable (leave blank if your provider does not require it)
     - **Sender ID** — enter your DLT-registered Sender ID exactly as approved
   </Step>
   <Step title="Save Settings">
@@ -46,7 +46,7 @@ Gather these four values from your SMS provider's dashboard before starting conf
   <Step title="Register the Delivery Callback Webhook">
     In your SMS provider's dashboard, configure the delivery status webhook URL to point to:
 
-    ```
+    ```text
     POST https://your-hitayu-domain.com/api/webhooks/sms/status
     ```
 
@@ -58,7 +58,7 @@ Gather these four values from your SMS provider's dashboard before starting conf
 
 Your SMS provider posts delivery receipts to Hitayu in real time. Hitayu listens at:
 
-```
+```text
 POST /api/webhooks/sms/status
 ```
 

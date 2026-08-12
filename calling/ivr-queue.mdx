@@ -10,10 +10,10 @@ When a customer calls your IVR number, Hitayu captures the call, matches it to a
 
 Hitayu distributes calls automatically across your available agents using a priority-based round-robin algorithm. Here is the assignment logic in practice:
 
-1. When a call arrives, Hitayu reads the executive number from the IVR payload (Exotel/CNUM field).
-2. If that agent is marked **Available** and has open capacity (below their `max_open_calls` limit), the call is assigned directly to them.
+1. When a call arrives, Hitayu checks whether the agent registered to the dialled executive number is currently available and within their concurrent call limit.
+2. If that agent is available and has capacity, the call is assigned directly to them.
 3. If the agent is unavailable or at capacity, Hitayu falls back to the next available agent ordered by **priority**, then by who was **least recently assigned**.
-4. The system logs a `fallback_from` reference so you can see when a call was rerouted away from the original agent.
+4. When a call is rerouted away from the original agent, this is recorded on the call card so your team lead can track coverage gaps.
 
 This means your team never needs to manually grab calls from a shared pool — distribution happens the moment the webhook fires.
 
@@ -23,17 +23,17 @@ This means your team never needs to manually grab calls from a shared pool — d
 
 ## Setting your availability
 
-Before calls can be routed to you, you must mark yourself as available. Hitayu stores your availability status in your **IVR Agent Profile** alongside your executive number and your maximum concurrent call limit.
+Before calls can be routed to you, you must mark yourself as available. Hitayu stores your availability status in your **IVR Agent Profile** alongside your registered executive number and your maximum concurrent call limit.
 
 <Steps>
   <Step title="Open the Calling Queue">
     Navigate to **Calling** in the left sidebar. The queue page loads all open and handled calls filtered to your workspace.
   </Step>
   <Step title="Toggle your availability">
-    Locate the **Availability** toggle at the top of the calling console. Flip it to **Available**. Hitayu posts to `POST /ivr/availability` and immediately marks you eligible for new call assignments.
+    Locate the **Availability** toggle at the top of the calling console. Flip it to **Available**. Hitayu immediately marks you eligible for new call assignments.
   </Step>
   <Step title="Confirm your executive number">
-    If prompted, enter the phone number registered with your IVR provider. This is the number Exotel sends as the `EXENO` field — Hitayu uses it to match incoming calls to your profile.
+    If prompted, enter the phone number registered with your IVR provider. Hitayu uses this number to match incoming calls to your agent profile and route them correctly.
   </Step>
   <Step title="Go unavailable when stepping away">
     Flip the same toggle to **Unavailable** before you go on break. Hitayu stops routing new calls to you immediately. Any calls already assigned to you remain in your queue.
@@ -72,7 +72,7 @@ Every entry in the calling queue surfaces the context you need before you dial b
 | **Order** | The customer's most recent relevant order — number, items, and total |
 | **Shipping address** | The delivery address on file for the linked order |
 | **Previous call actions** | All past outcomes recorded for this call (pay now, follow up, cancel, etc.) |
-| **Agent assigned** | The agent currently responsible for this call, including any fallback routing note |
+| **Agent assigned** | The agent currently responsible for this call, including any rerouting note |
 | **Started at / Duration** | Call timestamp and duration in seconds from the IVR provider |
 | **Recording** | A direct link to the call recording file if your IVR provider returns one |
 
@@ -93,5 +93,5 @@ The queue supports real-time filtering so you can slice the list to what matters
 </Accordion>
 
 <Accordion title="Sorting">
-  Calls sort by `started_at` descending by default — newest calls appear at the top. This ensures the most recent inbound calls are always visible first.
+  Calls are sorted by arrival time by default — newest calls appear at the top. This ensures the most recent inbound calls are always visible first.
 </Accordion>

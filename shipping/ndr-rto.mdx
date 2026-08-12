@@ -1,5 +1,5 @@
 ---
-title: "NDR and RTO Management in Hitayu Shipping"
+title: "NDR and RTO: Handle Failed Deliveries in Hitayu CRM"
 sidebarTitle: "NDR & RTO"
 description: "Handle non-delivery reports and return-to-origin orders in Hitayu. Review NDR reasons, schedule re-attempts, and process RTO receipts efficiently."
 ---
@@ -8,7 +8,7 @@ Not every parcel reaches the customer on the first attempt. When a courier canno
 
 ## What is an NDR?
 
-An NDR is raised by the courier when a delivery attempt fails. Common reasons include the customer being unavailable at the address, an incorrect or incomplete address, the customer refusing to accept the parcel, or an access issue at the delivery location. Each NDR arrives with a reason code from the courier, which Hitayu stores on the shipment exception record so your team knows exactly what happened.
+An NDR is raised by the courier when a delivery attempt fails. Common reasons include the customer being unavailable at the address, an incorrect or incomplete address, the customer refusing to accept the parcel, or an access issue at the delivery location. Each NDR arrives with a reason code from the courier, which Hitayu stores on the shipment so your team knows exactly what happened.
 
 ## What is an RTO?
 
@@ -27,7 +27,7 @@ When the courier reports a failed delivery to Shiprocket, Shiprocket immediately
 POST /api/webhooks/shiprocket/ndr
 ```
 
-Hitayu processes the payload, sets the shipment status to `ndr`, advances the order status to `NDR`, and creates a shipment exception record with the NDR reason. The order appears in the **Not Delivered** segment of your dispatch dashboard (`/dispatch.not-delivered`) within moments.
+Hitayu processes the payload, sets the shipment status to `NDR`, advances the order status to `NDR`, and records the NDR reason against the shipment. The order appears in the **Not Delivered** segment of your dispatch dashboard (`/dispatch.not-delivered`) within moments.
 
 ## Handling an NDR
 
@@ -36,7 +36,7 @@ Hitayu processes the payload, sets the shipment status to `ndr`, advances the or
     Go to your dispatch dashboard and click the **Not Delivered** tab (`/dispatch.not-delivered`). You will see all orders currently in NDR status, sorted with the oldest first so the most urgent cases are at the top.
   </Step>
   <Step title="Review the NDR reason">
-    Click on an order to open the shipment detail page. Under **Shipment Exceptions**, you will see the NDR entry with the courier's reason code and any remarks they provided. Common reasons include:
+    Click on an order to open the shipment detail page. Under **Delivery Exceptions**, you will see the NDR entry with the courier's reason code and any remarks they provided. Common reasons include:
 
     - **Customer not available** — the customer was not at the address at the time of delivery
     - **Wrong address** — the address on the label is incorrect or incomplete

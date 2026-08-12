@@ -24,6 +24,8 @@ Set the following variables in your Hitayu `.env` before registering the webhook
 | `POST /api/webhooks/shiprocket/tracking` | Real-time shipment status updates (picked up, in transit, out for delivery, delivered, RTO) |
 | `POST /api/webhooks/shiprocket/ndr` | Non-delivery report notifications with reason and re-attempt date |
 
+Both endpoints respond immediately with `{"status": "queued"}` once the event has been recorded and handed off for processing.
+
 ## Registering URLs in the Shiprocket dashboard
 
 <Steps>
@@ -57,7 +59,7 @@ Set the following variables in your Hitayu `.env` before registering the webhook
 When `SHIPROCKET_WEBHOOK_TOKEN` is set, Hitayu compares the token value present in the inbound request against the configured value before processing. Requests that fail this check are logged with `status = rejected`.
 
 <Note>
-  `SHIPROCKET_WEBHOOK_TOKEN` is marked optional in `config/integrations.php`, but you should treat it as mandatory in production. Without it, anyone who discovers your webhook URL can inject fake tracking events into your orders.
+  `SHIPROCKET_WEBHOOK_TOKEN` is optional in configuration, but you should treat it as mandatory in production. Without it, anyone who discovers your webhook URL can inject fake tracking events into your orders.
 </Note>
 
 ## Tracking payload example
@@ -110,14 +112,13 @@ Non-delivery reports carry the AWB code, the reason for failed delivery, and an 
 
 When a tracking event arrives:
 
-1. Hitayu logs the raw payload in `webhook_logs` with `status = received`.
-2. `ProcessShiprocketTrackingJob` is dispatched to the queue.
-3. The job calls `ShiprocketTrackingService::recordMovement()`, which:
-   - Creates a `ShipmentTrackingEvent` record for the timeline.
-   - Updates the `Shipment` record's `current_status` if the event time is equal to or newer than the last recorded status.
-   - Triggers an `OrderWorkflowService` transition when the status maps to a meaningful order state (e.g., `delivered` → order marked fulfilled).
-4. NDR and RTO events additionally create a `ShipmentException` record, which surfaces in the Hitayu admin for your operations team to action.
+1. Hitayu records the raw payload and responds with `{"status": "queued"}`.
+2. A background job is dispatched to process the event asynchronously.
+3. The job looks up the shipment by AWB code and creates a tracking timeline entry.
+4. The shipment's current status is updated if the event timestamp is equal to or newer than the last recorded status.
+5. When the status maps to a meaningful order state (e.g. `delivered`), the linked order is automatically transitioned to the corresponding fulfilment stage.
+6. NDR and RTO events additionally create a delivery exception record, which surfaces in the Hitayu admin for your operations team to action.
 
 <Warning>
-  Both the tracking and NDR endpoints use the same `ProcessShiprocketTrackingJob`. Make sure your queue worker is running and your `SHIPROCKET_PICKUP_LOCATION` matches the exact location name in your Shiprocket account, or shipment creation from Hitayu will fail even if tracking callbacks work correctly.
+  Make sure your queue worker is running and your `SHIPROCKET_PICKUP_LOCATION` matches the exact location name in your Shiprocket account, or shipment creation from Hitayu will fail even if tracking callbacks work correctly.
 </Warning>

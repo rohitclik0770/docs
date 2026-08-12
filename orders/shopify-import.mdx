@@ -1,5 +1,5 @@
 ---
-title: "Importing Shopify Orders into Hitayu CRM"
+title: "Shopify Webhook Registration and Order Import — Hitayu"
 sidebarTitle: "Shopify Import"
 description: "Hitayu automatically imports Shopify orders via webhooks. Learn how to register webhooks, verify payloads, and handle duplicate prevention."
 ---
@@ -10,11 +10,11 @@ Hitayu integrates directly with Shopify through a webhook-based import pipeline.
 
 When Shopify fires a webhook, the following sequence happens:
 
-1. **Receive** — Hitayu's webhook endpoint accepts the `POST` request from Shopify and immediately logs it to the `WebhookLog` table with a status of `received`.
-2. **Authenticate** — Hitayu verifies the `X-Shopify-Hmac-Sha256` header against your `SHOPIFY_WEBHOOK_SECRET`. If the HMAC does not match, the log is marked `rejected` and no further processing occurs.
-3. **Deduplicate** — Hitayu checks whether a `WebhookLog` record already exists for the same `provider`, `topic`, and `event_id`. If a duplicate is found, the job is not dispatched again.
-4. **Queue** — For order events, an `ImportShopifyOrderJob` is dispatched onto the `shopify-webhooks` queue. For product events, an `ImportShopifyProductJob` is dispatched instead.
-5. **Process** — The queued job parses the Shopify payload and creates or updates the corresponding Order (or Product) record in Hitayu, setting the initial status to `SHOPIFY_RECEIVED`.
+1. **Receive** — Hitayu's webhook endpoint accepts the `POST` request from Shopify and immediately logs the event.
+2. **Authenticate** — Hitayu verifies the `X-Shopify-Hmac-Sha256` header against your `SHOPIFY_WEBHOOK_SECRET`. If the HMAC does not match, the request is rejected and no further processing occurs.
+3. **Deduplicate** — Hitayu checks whether this exact event has already been received and processed. If a duplicate is detected, the request is acknowledged but no second order is created.
+4. **Queue** — Valid, non-duplicate order events are queued for processing. Product events are handled through a separate product sync queue.
+5. **Process** — The queued event is parsed and the corresponding Order (or Product) record is created or updated in Hitayu. New orders start with the status `SHOPIFY_RECEIVED`.
 
 ## Webhook endpoints to register
 
@@ -41,26 +41,24 @@ Set the **format** to `JSON` for every webhook.
 
 ## Required credentials
 
-Before registering webhooks, ensure the following environment variables are configured in Hitayu. You can find or set these under **Settings → Integrations** in the Hitayu sidebar.
+Before registering webhooks, ensure the following settings are configured in Hitayu. You can find or set these under **Settings → Integrations** in the Hitayu sidebar.
 
-| Variable | Where to find it | Purpose |
+| Setting | Where to find it | Purpose |
 |---|---|---|
-| `SHOPIFY_STORE_DOMAIN` | Your Shopify Admin URL (e.g. `your-store.myshopify.com`) | Identifies which store's events are accepted |
-| `SHOPIFY_WEBHOOK_SECRET` | **Settings → Notifications → Webhooks** in Shopify Admin | Signs and verifies all incoming webhook payloads |
-| `SHOPIFY_ACCESS_TOKEN` | **Apps → Develop Apps** in Shopify Admin (under API credentials) | Authenticates outbound API calls from Hitayu to Shopify |
+| Shopify Store Domain | Your Shopify Admin URL (e.g. `your-store.myshopify.com`) | Identifies which store's events are accepted |
+| Shopify Webhook Secret | **Settings → Notifications → Webhooks** in Shopify Admin | Signs and verifies all incoming webhook payloads |
+| Shopify Access Token | **Apps → Develop Apps** in Shopify Admin (under API credentials) | Authenticates outbound API calls from Hitayu to Shopify |
 
 <Warning>
-  Always set `SHOPIFY_WEBHOOK_SECRET`. If the secret is left blank, Hitayu skips HMAC verification and accepts **any** payload sent to your webhook endpoints — including forged requests. Leaving the secret empty is only appropriate in a local development environment, never in production.
+  Always configure your Shopify Webhook Secret. If the secret is left blank, Hitayu skips payload verification and accepts **any** request sent to your webhook endpoints — including forged ones. Leaving the secret empty is only appropriate in a local development environment, never in production.
 </Warning>
 
 ## How duplicate prevention works
 
-Shopify can fire the same webhook event more than once (e.g., during retries after a network timeout). Hitayu prevents duplicate orders from being created through an idempotency check on every inbound request:
+Shopify can fire the same webhook event more than once — for example, during retries after a network timeout. Hitayu prevents duplicate orders from being created through an idempotency check on every inbound request:
 
-1. Hitayu reads the `X-Shopify-Webhook-Id` header from the request. If the header is absent, it falls back to the `id` field in the payload body. If neither is present, it generates a SHA-256 hash of the topic and payload.
-2. It calls `WebhookLog::firstOrCreate()` using the combination of `provider` (`shopify`), `topic` (e.g., `orders/create`), and `event_id`.
-3. If a record already exists for that combination, `wasRecentlyCreated` is `false` — the import job is **not** dispatched and no duplicate order is created.
-4. If the record is new, the import job is dispatched and processing continues normally.
+1. Hitayu reads the `X-Shopify-Webhook-Id` header from the request. If the header is absent, it falls back to the `id` field in the payload body. If neither is present, it generates a unique fingerprint from the topic and payload.
+2. Each event is recorded exactly once. If the same event arrives again, Hitayu acknowledges the request with a `200 OK` but does not create or modify any records.
 
 This means it is safe for Shopify to retry a failed delivery. Hitayu will acknowledge the retry but will not create a second order record.
 
@@ -70,8 +68,8 @@ After registering your webhooks in Shopify:
 
 1. Place a test order on your Shopify store (or use Shopify's **Send test notification** button).
 2. Open Hitayu and navigate to **Orders**. The test order should appear with status `SHOPIFY_RECEIVED` within a few seconds.
-3. If the order does not appear, navigate to **Logs** in the Hitayu sidebar and filter by `provider = shopify` to inspect the webhook log entries for any `rejected` or `error` statuses.
+3. If the order does not appear, navigate to **Logs** in the Hitayu sidebar and filter by provider `shopify` to inspect any rejected or failed webhook entries.
 
 <Info>
-  Hitayu also receives Shiprocket tracking webhooks (`/api/webhooks/shiprocket/tracking` and `/api/webhooks/shiprocket/ndr`) to update shipment statuses automatically. These are configured separately in your Shiprocket dashboard.
+  Hitayu also receives Shiprocket tracking webhooks to update shipment statuses automatically. Register `POST https://your-hitayu-domain.com/api/webhooks/shiprocket/tracking` and `POST https://your-hitayu-domain.com/api/webhooks/shiprocket/ndr` in your Shiprocket dashboard to enable automatic tracking updates.
 </Info>

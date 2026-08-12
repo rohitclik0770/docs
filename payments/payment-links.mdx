@@ -15,7 +15,7 @@ Payment links are powered by the PayU gateway. Before you generate your first li
     Go to **Admin → Orders** and click the order for which you want to collect payment. Confirm the order total shown in the summary — this is the amount the customer will be charged.
   </Step>
   <Step title="Generate the payment link">
-    On the order detail page, click **Generate Payment Link**. Hitayu creates a `PaymentLink` record tied to the order, sets its status to **Created**, and builds a unique checkout URL in the format `/payu/checkout/{order_id}`.
+    On the order detail page, click **Generate Payment Link**. Hitayu creates a payment link tied to the order, sets its status to **Created**, and produces a unique checkout URL you can share with the customer.
   </Step>
   <Step title="Send the link to the customer">
     Choose your delivery channel:
@@ -28,9 +28,9 @@ Payment links are powered by the PayU gateway. Before you generate your first li
     When the customer taps the link, their browser opens the PayU-hosted checkout page. PayU handles card, UPI, net banking, and wallet payments. The customer does not need an account or app.
   </Step>
   <Step title="Hitayu confirms the payment">
-    After the customer submits payment, PayU posts the result to `/payu/response`. Hitayu verifies the response hash and, if the payment is successful, immediately:
-    - Marks the `Payment` record as **Paid**
-    - Updates the `PaymentLink` status to **Paid**
+    After the customer submits payment, PayU posts the result back to Hitayu. Hitayu verifies the response signature and, if the payment is successful, immediately:
+    - Marks the payment record as **Paid**
+    - Updates the payment link status to **Paid**
     - Sets the order's payment status to **Paid**
     - Advances the order status to **Verification Pending** for your fulfilment team
   </Step>
@@ -44,8 +44,7 @@ Understanding the underlying flow helps when you need to troubleshoot a stuck pa
 Customer clicks link
        │
        ▼
-GET /payu/checkout/{order}
-  └── Hitayu builds a signed checkout payload
+Hitayu builds a signed checkout payload
   └── Customer's browser auto-submits to PayU
        │
        ▼
@@ -53,13 +52,13 @@ PayU payment page (hosted by PayU)
   └── Customer completes payment
        │
        ▼
-POST /payu/response  ← PayU posts success/failure here
-  └── Hitayu verifies SHA-512 hash
+PayU posts result back to Hitayu
+  └── Hitayu verifies SHA-512 signature
   └── Marks payment Paid or Failed
   └── Updates order status
 ```
 
-The hash is computed using the `PAYU_MERCHANT_KEY` and `PAYU_MERCHANT_SALT` configured in your integration settings. If the hash does not match, Hitayu records the payment as **Failed** and does not advance the order — this protects against tampered responses.
+The response signature is computed using your **PayU Merchant Key** and **PayU Merchant Salt** configured in **Settings → Integrations → Payment**. If the signature does not match, Hitayu records the payment as **Failed** and does not advance the order — this protects against tampered responses.
 
 ## Payment link statuses
 
@@ -68,8 +67,8 @@ The hash is computed using the `PAYU_MERCHANT_KEY` and `PAYU_MERCHANT_SALT` conf
 | **Created** | The link has been generated and is ready to send. No payment attempt has been made. |
 | **Pending** | The customer has opened the checkout page but has not completed payment. |
 | **Paid** | PayU confirmed a successful transaction and Hitayu has verified the response. |
-| **Failed** | The customer attempted to pay but the transaction was declined or the hash verification failed. |
-| **Expired** | The link's `expires_at` time has passed. Generate a new link from the order page. |
+| **Failed** | The customer attempted to pay but the transaction was declined or the signature verification failed. |
+| **Expired** | The link's expiry time has passed. Generate a new link from the order page. |
 
 <Note>
 Payment links require your **PayU Merchant Key** and **PayU Merchant Salt** to be configured in **Settings → Integrations → Payment** before you can generate them. Attempting to generate a link without these credentials will produce an unconfigured checkout page that cannot process payments.

@@ -1,7 +1,7 @@
 ---
-title: "Order Lifecycle: From Intake to Delivery"
+title: "Order Lifecycle: All 21 Statuses in Hitayu CRM OMS"
 sidebarTitle: "Lifecycle"
-description: "Understand how an order moves through Hitayu's 21 statuses — from SHOPIFY_RECEIVED through DELIVERED, NDR, RTO, and CANCELLED."
+description: "Understand how an order moves through Hitayu's 21 statuses — from SHOPIFY_RECEIVED and ORDER_CREATED through DELIVERED, NDR, RTO, and CANCELLED."
 ---
 
 Every order in Hitayu moves through a defined lifecycle from the moment it enters the system to the moment it is delivered, returned, or cancelled. Understanding this lifecycle helps your team know exactly what action is expected at each stage, and where to look when an order stalls.
@@ -103,5 +103,5 @@ Hitayu tracks **21 distinct statuses** that map cleanly onto the real-world stag
 | `REFUNDED` | Post-delivery | Refund processed — terminal |
 
 <Info>
-  Terminal statuses (`DELIVERED`, `CANCELLED`, `REFUNDED`) close the order. Hitayu's **Open** scope excludes these statuses when counting active workload on dashboards and team views.
+  Terminal statuses (`DELIVERED`, `CANCELLED`, `REFUNDED`) close the order. Hitayu excludes these statuses when counting active workload on dashboards and team views, so your open-order counts always reflect only orders that still require action.
 </Info>

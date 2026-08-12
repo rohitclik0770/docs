@@ -4,7 +4,7 @@ sidebarTitle: "Payments"
 description: "Hitayu automatically marks orders as paid when Razorpay or Cashfree payment webhooks arrive. Register the endpoints and configure webhook secrets."
 ---
 
-Payment webhooks are the most security-critical integrations in Hitayu. When Razorpay or Cashfree successfully captures a payment, they send a signed event to Hitayu, which verifies the signature, deduplicates the event, and transitions the linked order to `verification_pending` — the first step in your post-payment fulfilment workflow. Never rely on client-side redirects alone to confirm payment; always use webhooks as the authoritative source of truth.
+Payment webhooks are the most security-critical integrations in Hitayu. When Razorpay or Cashfree successfully captures a payment, they send a signed event to Hitayu, which verifies the signature, deduplicates the event, and transitions the linked order to the first step in your post-payment fulfilment workflow. Never rely on client-side redirects alone to confirm payment; always use webhooks as the authoritative source of truth.
 
 ## Supported payment endpoints
 
@@ -12,6 +12,8 @@ Payment webhooks are the most security-critical integrations in Hitayu. When Raz
 |--------|----------|----------|
 | `POST` | `/api/webhooks/payment/razorpay` | Razorpay |
 | `POST` | `/api/webhooks/payment/cashfree` | Cashfree |
+
+Both endpoints return `{"status": "queued"}` for new events and `{"status": "duplicate"}` if the same event is received more than once.
 
 ## Razorpay
 
@@ -87,9 +89,9 @@ Signature = HEX( HMAC-SHA256( rawBody, RAZORPAY_WEBHOOK_SECRET ) )
 }
 ```
 
-<Info>
+<Note>
   Razorpay sends `amount` in **paise** (smallest currency unit). Hitayu divides by 100 when storing the payment amount in rupees.
-</Info>
+</Note>
 
 ---
 
@@ -97,7 +99,7 @@ Signature = HEX( HMAC-SHA256( rawBody, RAZORPAY_WEBHOOK_SECRET ) )
 
 ### Environment variables
 
-Cashfree uses the same `PAYMENT_PROVIDER` and shared payment configuration. Set `PAYMENT_PROVIDER=cashfree` in your `.env` when Cashfree is your active gateway.
+Set `PAYMENT_PROVIDER=cashfree` in your `.env` when Cashfree is your active gateway.
 
 ### Registering the webhook URL
 
@@ -151,27 +153,15 @@ Cashfree uses the same `PAYMENT_PROVIDER` and shared payment configuration. Set 
 
 ---
 
-## How Hitayu updates payment status
+## How Hitayu processes payment events
 
 When a valid payment webhook arrives, Hitayu:
 
-1. Logs the raw payload in `webhook_logs`.
-2. Creates a `PaymentWebhookEvent` record (idempotent — duplicate events return the existing record without re-queuing).
-3. Dispatches `ProcessPaymentWebhookJob` to process the event asynchronously.
-4. The job calls `PaymentGatewayService::process()`, which:
-   - Creates or updates the `Payment` record with the amount, currency, provider payment ID, and status.
-   - Maps the event type to an internal `PaymentStatus` (`paid`, `authorized`, `failed`, or `refunded`).
-   - When status is `paid`, updates the linked order's `payment_status` to `paid` and transitions it to `verification_pending` via the order workflow.
-
-The order state after a successful payment looks like this:
-
-```json
-{
-  "status": "queued"
-}
-```
-
-A `"status": "duplicate"` response means Hitayu already processed this event ID and the order was updated earlier.
+1. Records the raw payload and verifies the provider signature.
+2. Checks whether this event has been seen before. Duplicate events return `{"status": "duplicate"}` with no further action.
+3. Dispatches a background job for new events, responding immediately with `{"status": "queued"}`.
+4. The background job creates or updates the payment record with the amount, currency, provider payment ID, and status.
+5. When the payment status resolves to `paid`, the linked order's payment status is updated and it transitions into the post-payment fulfilment workflow.
 
 ---
 
@@ -184,5 +174,5 @@ A `"status": "duplicate"` response means Hitayu already processed this event ID 
 ---
 
 <Warning>
-  Always verify webhook signatures before updating order or payment status. An attacker who can POST to your webhook endpoint without a valid signature could mark unpaid orders as paid. Hitayu enforces this by default — but if `RAZORPAY_WEBHOOK_SECRET` is empty, signature validation is skipped and the endpoint becomes unauthenticated. Always set all payment webhook secrets in production.
+  Always verify webhook signatures before updating order or payment status. An attacker who can POST to your webhook endpoint without a valid signature could mark unpaid orders as paid. Always set all payment webhook secrets in production — if `RAZORPAY_WEBHOOK_SECRET` is empty, signature validation is skipped and the endpoint becomes unauthenticated.
 </Warning>

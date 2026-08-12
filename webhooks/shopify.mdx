@@ -59,7 +59,7 @@ Before registering webhooks, make sure the following environment variables are s
 ## Required webhook topics
 
 | Shopify topic | Hitayu endpoint | What it does |
-|---------------|-----------------|--------------|
+|---------------|-----------------|-------------|
 | `orders/create` | `POST /api/webhooks/shopify/orders/create` | Creates a new order in Hitayu and queues it for fulfilment |
 | `orders/updated` | `POST /api/webhooks/shopify/orders/updated` | Syncs changes to customer details, line items, or addresses |
 | `orders/cancelled` | `POST /api/webhooks/shopify/orders/cancelled` | Marks the matching Hitayu order as cancelled |
@@ -72,7 +72,7 @@ Before registering webhooks, make sure the following environment variables are s
 
 Shopify signs every webhook request by computing an HMAC-SHA256 digest of the raw request body using your `SHOPIFY_WEBHOOK_SECRET`, then Base64-encoding the result and sending it in the `X-Shopify-Hmac-Sha256` header.
 
-Hitayu recomputes the same digest on arrival and compares it with `hash_equals` to prevent timing attacks. If the values do not match, the log record is updated to `rejected` and no job is dispatched.
+Hitayu recomputes the same digest on arrival and compares it using a constant-time comparison to prevent timing attacks. If the values do not match, the event is marked `rejected` and no processing job is dispatched.
 
 ```text
 HMAC = Base64( HMAC-SHA256( rawBody, SHOPIFY_WEBHOOK_SECRET ) )
@@ -123,16 +123,22 @@ The Shopify `orders/create` payload is large; below is a representative subset o
 
 ## Idempotency and duplicate handling
 
-Hitayu uses the Shopify order ID (sourced from the `X-Shopify-Webhook-Id` header, falling back to `payload.id`) as the `event_id` for deduplication. The `webhook_logs` table enforces a unique constraint on `(provider, topic, event_id)`.
+Hitayu uses the Shopify order ID (sourced from the `X-Shopify-Webhook-Id` header, falling back to the `id` field in the payload) as the deduplication key for each event topic.
 
-If Shopify delivers the same `orders/create` event twice — for example, after a timeout — the second request immediately returns the existing log without re-queuing the import job. This prevents duplicate orders from appearing in Hitayu.
+If Shopify delivers the same `orders/create` event twice — for example, after a timeout — the second request immediately returns the existing record without re-queuing the import job. This prevents duplicate orders from appearing in Hitayu.
+
+All endpoints return a JSON object with a `status` field:
+
+| Response status | Meaning |
+|-----------------|---------|
+| `received` | Event was new; the import job has been queued |
+| `duplicate` | Event was already received and processed earlier |
+| `rejected` | Signature verification failed; check your `SHOPIFY_WEBHOOK_SECRET` |
 
 ```json
 { "status": "received" }
 ```
 
-A response of `"status": "received"` means the event was new and the import job has been queued. If you see `"status": "rejected"`, your `SHOPIFY_WEBHOOK_SECRET` is likely wrong.
-
 <Warning>
-  Always set `SHOPIFY_WEBHOOK_SECRET` to the exact value shown in **Shopify Admin → Settings → Notifications → Webhooks**. If the secret is empty or incorrect, Hitayu skips HMAC validation entirely when no secret is configured, but any misconfigured secret will cause all incoming webhooks to be rejected and no orders will be imported.
+  Always set `SHOPIFY_WEBHOOK_SECRET` to the exact value shown in **Shopify Admin → Settings → Notifications → Webhooks**. If the secret is empty or incorrect, all incoming webhooks will be rejected and no orders will be imported.
 </Warning>

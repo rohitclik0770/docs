@@ -18,7 +18,7 @@ Leads flow into Hitayu through four channels. You don't need to set up anything 
     Every inbound IVR call that lands in the Calling Queue also creates a lead record. The lead is linked to the call and to any order created during call action recording.
   </Card>
   <Card title="Webhook Intake" icon="webhook">
-    External tools (WhatsApp bots, website forms) can push leads directly via `POST /api/webhooks/leads/{source}`, where `{source}` is one of `whatsapp` or `website`. The payload must include the customer's name and phone number.
+    External tools (WhatsApp bots, website forms, or custom integrations) can push leads directly via `POST /api/webhooks/leads/{source}`, where `{source}` is one of `whatsapp`, `website`, or `manual`. The payload must include the customer's name and phone number.
   </Card>
   <Card title="Manual Creation" icon="user-plus">
     Any team member with the `leads.create` permission can create a lead manually from **Leads → New Lead**. Use this for phone enquiries, walk-in customers, or dealer referrals.
@@ -103,7 +103,7 @@ Every lead moves through a status lifecycle. Statuses drive which segment the le
 
 Open any lead by clicking its row in the leads list. The lead detail page shows the full customer profile, linked order, IVR call (if any), assignment history, follow-up schedule, and a chronological activity log.
 
-Use the **Actions** panel on the right to move the lead forward. Hitayu routes your action to `POST /leads/{lead}/action` with the appropriate permissions check before saving.
+Use the **Actions** panel on the right to move the lead forward.
 
 <Steps>
   <Step title="Open the lead detail page">
