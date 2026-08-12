@@ -1,0 +1,100 @@
+---
+title: "Webhook Overview: Integrating External Services with Hitayu"
+sidebarTitle: "Overview"
+description: "Hitayu exposes webhook endpoints for Shopify, Shiprocket, payment gateways, WhatsApp, SMS, and IVR. Learn how authentication, retries, and logging work."
+---
+
+Hitayu receives real-time events from external services through a set of dedicated webhook endpoints. When Shopify ships an order, Shiprocket updates a tracking status, a payment is captured, or a WhatsApp message is delivered, the respective platform posts a JSON payload to Hitayu. Hitayu validates the signature, writes a record to the webhook log, and dispatches a background job to process the event — so your team sees the latest data without polling any external API.
+
+All webhook endpoints sit under the `/api/webhooks/` prefix and accept JSON bodies. They do **not** require an `Authorization` header from the caller; authentication is handled exclusively through provider-specific signature verification described below.
+
+## All webhook endpoints
+
+| Method | Endpoint | Provider | Purpose |
+|--------|----------|----------|---------|
+| `POST` | `/api/webhooks/shopify/orders/create` | Shopify | New order placed in your store |
+| `POST` | `/api/webhooks/shopify/orders/updated` | Shopify | Order details changed |
+| `POST` | `/api/webhooks/shopify/orders/cancelled` | Shopify | Order cancelled |
+| `POST` | `/api/webhooks/shopify/refunds/create` | Shopify | Refund issued on an order |
+| `POST` | `/api/webhooks/shopify/products/create` | Shopify | New product created |
+| `POST` | `/api/webhooks/shopify/products/update` | Shopify | Product details updated |
+| `POST` | `/api/webhooks/shopify/products/delete` | Shopify | Product deleted |
+| `POST` | `/api/webhooks/shiprocket/tracking` | Shiprocket | Real-time shipment tracking update |
+| `POST` | `/api/webhooks/shiprocket/ndr` | Shiprocket | Non-delivery report notification |
+| `POST` | `/api/webhooks/payment/razorpay` | Razorpay | Payment captured, failed, or refunded |
+| `POST` | `/api/webhooks/payment/cashfree` | Cashfree | Payment event from Cashfree |
+| `POST` | `/api/webhooks/whatsapp/status` | Meta / WhatsApp | Message delivery status update |
+| `POST` | `/api/webhooks/sms/status` | Exotel / SMS provider | SMS delivery status callback |
+| `GET` or `POST` | `/api/webhooks/ivr/call-status` | Exotel | IVR call status and recording |
+| `POST` | `/api/webhooks/leads/{source}` | Any | Lead intake from landing pages or third-party forms |
+
+<Note>
+  Replace `{source}` in the leads endpoint with one of the accepted values: `whatsapp`, `website`, or `manual`. Any other value returns a `404`.
+</Note>
+
+## Signature verification
+
+Each provider uses its own method of signing the request body. Hitayu validates every inbound payload before processing it.
+
+| Provider | Header checked | Secret env variable | Algorithm |
+|----------|---------------|---------------------|-----------|
+| Shopify | `X-Shopify-Hmac-Sha256` | `SHOPIFY_WEBHOOK_SECRET` | HMAC-SHA256, Base64-encoded |
+| Shiprocket | Token in payload or header | `SHIPROCKET_WEBHOOK_TOKEN` | Token comparison (optional) |
+| Razorpay | `X-Razorpay-Signature` | `RAZORPAY_WEBHOOK_SECRET` | HMAC-SHA256, hex-encoded |
+| Cashfree | Provider-signed header | _(configured in dashboard)_ | Provider-defined |
+| WhatsApp | `hub.verify_token` query param | `WHATSAPP_VERIFY_TOKEN` | Token comparison (handshake) |
+
+When signature verification fails, Hitayu records the webhook in the log with status `rejected` and returns a `200 OK` to prevent provider retries for permanently invalid requests. A `rejected` log entry is a strong signal that the secret is misconfigured.
+
+## Webhook logs
+
+Every inbound webhook is persisted to the `webhook_logs` table before any processing begins. The log stores:
+
+- **`provider`** — the originating service (e.g. `shopify`, `razorpay`)
+- **`topic`** — the event type (e.g. `orders/create`, `payment`)
+- **`event_id`** — a unique identifier sourced from the provider header or payload
+- **`payload`** — the full JSON body received
+- **`headers`** — the inbound request headers
+- **`status`** — one of `received`, `queued`, `processed`, `rejected`, or `failed`
+- **`processed_at`** — timestamp set when the background job completes
+
+To inspect logs in the admin panel, navigate to **Admin → Logs → Webhook Logs**. You can filter by provider, topic, status, and date range. Clicking any row shows the raw payload and headers for debugging.
+
+## Idempotency
+
+Hitayu deduplicates events using a composite unique key on `(provider, topic, event_id)`. If Shopify or Razorpay delivers the same event twice — which is common during retries — the second request returns the existing log record with status `duplicate` and no job is dispatched again.
+
+## Queue retry logic
+
+After a webhook is logged, Hitayu dispatches a Laravel queue job to process the payload asynchronously. This keeps webhook response times under 100 ms and shields you from timeouts that would cause provider-side retries.
+
+| Job | Queue | Max attempts |
+|-----|-------|--------------|
+| `ImportShopifyOrderJob` | `shopify-webhooks` | 3 |
+| `ImportShopifyProductJob` | `shopify-webhooks` | 3 |
+| `ProcessShiprocketTrackingJob` | default | Framework default |
+| `ProcessPaymentWebhookJob` | default | Framework default |
+| `ProcessNotificationStatusWebhookJob` | default | Framework default |
+
+If a job fails all its attempts, Laravel moves it to the `failed_jobs` table. You can retry individual failed jobs from **Admin → Logs → Failed Jobs**, or by running `php artisan queue:retry all` on your server.
+
+<Warning>
+  Ensure your queue worker is running at all times. Incoming webhooks are always logged immediately, but order status and payment records are only updated once the background job succeeds. A stopped worker means stale data.
+</Warning>
+
+## Explore by provider
+
+<CardGroup cols={2}>
+  <Card title="Shopify" icon="shopify" href="/webhooks/shopify">
+    Register order and product webhook topics and configure HMAC verification.
+  </Card>
+  <Card title="Shiprocket" icon="truck" href="/webhooks/shiprocket">
+    Set up tracking and NDR callback URLs in your Shiprocket dashboard.
+  </Card>
+  <Card title="Payments" icon="credit-card" href="/webhooks/payments">
+    Connect Razorpay and Cashfree to automatically mark orders as paid.
+  </Card>
+  <Card title="Communications" icon="message-circle" href="/webhooks/communications">
+    Receive WhatsApp, SMS, and IVR status callbacks and ingest leads.
+  </Card>
+</CardGroup>

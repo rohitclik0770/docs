@@ -1,0 +1,173 @@
+---
+title: "Notification Templates: Customize WhatsApp and SMS Messages"
+sidebarTitle: "Templates"
+description: "Create and manage reusable WhatsApp and SMS notification templates in Hitayu to deliver consistent, on-brand messages at every order touchpoint."
+---
+
+Notification templates are the reusable message patterns Hitayu uses every time it sends a WhatsApp or SMS message to a customer. Instead of crafting a new message each time an order moves through the lifecycle, you define a template once — with placeholders for dynamic values like the order number or tracking link — and Hitayu fills in the real data at send time. Templates give your team full control over tone, content, and branding across every customer touchpoint, without needing developer involvement to change a message.
+
+## What Templates Are
+
+A template combines a fixed message structure with **variable placeholders** wrapped in double curly braces (e.g. `{{ order_number }}`). When Hitayu sends a notification, it resolves each placeholder against the live order or customer data before dispatching.
+
+Templates are organized by **channel** (WhatsApp or SMS) and **event** (the lifecycle moment that triggers the message). Each channel–event combination can have one active template at a time. For WhatsApp, the message body you enter in Hitayu must match an approved template in Meta Business Manager — exact wording, spacing, and variables included.
+
+## Supported Variables
+
+Use these placeholders anywhere in your template body:
+
+| Placeholder | Resolved Value |
+|---|---|
+| `{{ customer_name }}` | The customer's full name |
+| `{{ order_number }}` | The order's unique reference number |
+| `{{ payment_link }}` | A short URL directing the customer to the payment page |
+| `{{ tracking_link }}` | A link to the shipment tracking page |
+| `{{ delivery_date }}` | The expected or confirmed delivery date |
+| `{{ courier }}` | The courier or logistics partner name (e.g. Delhivery) |
+| `{{ awb }}` | The airway bill / tracking number assigned by the courier |
+
+<Note>
+  Placeholders are case-sensitive. Always use lowercase with underscores as shown above. If a value is not available at send time (for example, `{{ tracking_link }}` before a shipment is created), Hitayu substitutes an empty string — so keep your template wording appropriate for cases where some data may be absent.
+</Note>
+
+## Template Types
+
+Hitayu ships with default templates for the most common order events. You can edit these defaults or create additional ones for custom flows:
+
+<CardGroup cols={2}>
+  <Card title="Order Confirmation" icon="bag-shopping">
+    Channel: **WhatsApp** | Event: `order_created`
+
+    Sent immediately when an order is placed or synced. Confirms receipt and sets the customer's expectation that the order is under review.
+  </Card>
+  <Card title="Payment Request" icon="credit-card">
+    Channel: **SMS** | Event: `payment_link`
+
+    Sent when a payment link is generated for a pending or abandoned order. Includes the `{{ payment_link }}` placeholder for the checkout URL.
+  </Card>
+  <Card title="Shipment Notification" icon="truck">
+    Channel: **WhatsApp** | Event: `awb_assigned`
+
+    Sent when a shipment AWB is assigned. Includes courier name and tracking number so the customer can follow their parcel.
+  </Card>
+  <Card title="Out for Delivery" icon="location-dot">
+    Channel: **SMS** | Event: `out_for_delivery`
+
+    Sent when the shipment is out for delivery. Short and actionable — lets the customer know to be available.
+  </Card>
+  <Card title="Delivery Update" icon="house-chimney-check">
+    Channel: **SMS** | Event: `delivered`
+
+    Sent when delivery is confirmed. Closes the loop with a thank-you message and invites a review or repeat purchase if desired.
+  </Card>
+  <Card title="NDR Notification" icon="triangle-exclamation">
+    Channel: **WhatsApp or SMS** | Event: `ndr`
+
+    Sent when a Non-Delivery Report is raised by the courier. Prompts the customer to confirm their address or reschedule delivery.
+  </Card>
+</CardGroup>
+
+## Creating a Template
+
+<Steps>
+  <Step title="Open the Notifications Page">
+    Go to **Notifications** in the left sidebar. The page shows both the template list and the recent notification log.
+  </Step>
+  <Step title="Click 'New Template'">
+    Select **New Template** to open the template editor form.
+  </Step>
+  <Step title="Choose the Channel and Event">
+    Select the **Channel** (WhatsApp or SMS) and the **Event** that should trigger this template. Each channel–event pair can have only one active template, so if a template already exists for your chosen combination, you will be asked to update the existing one.
+  </Step>
+  <Step title="Enter the Template Name">
+    Give the template a descriptive internal name (e.g. "Order Shipped — WhatsApp"). This name appears in the template list and in logs but is never shown to customers.
+  </Step>
+  <Step title="Write the Message Body">
+    Type your message in the **Body** field. Insert placeholders wherever you need dynamic data:
+
+    ```
+    Hi {{ customer_name }}, your order {{ order_number }} has shipped!
+    Track it here: {{ tracking_link }}
+    ```
+
+    For WhatsApp templates, this text must match your approved template in Meta Business Manager word for word.
+  </Step>
+  <Step title="Add the Provider Template ID (WhatsApp only)">
+    If this is a WhatsApp template, paste the **template name or ID** from Meta Business Manager into the **Provider Template ID** field. Hitayu uses this identifier when making the API call so Meta can apply the approved formatting.
+  </Step>
+  <Step title="Save and Activate">
+    Toggle the template to **Active** and click **Save**. The template is now live and will be used the next time the associated event fires.
+  </Step>
+</Steps>
+
+## Automatic vs. Manual Triggers
+
+Templates can fire in two ways:
+
+<CardGroup cols={2}>
+  <Card title="Automatic Triggers" icon="bolt">
+    Hitayu sends the message on its own when the linked order event occurs — no action required from your team. Automatic triggers cover standard lifecycle events: order created, AWB assigned, out for delivery, and delivered.
+  </Card>
+  <Card title="Manual Sends" icon="hand-pointer">
+    From the order detail page, any team member with notification permissions can send a message manually — for example, re-sending a payment link or sending an NDR follow-up. Manual sends still pull from the saved template for that channel and event.
+  </Card>
+</CardGroup>
+
+## WhatsApp Template Approval Process
+
+Meta requires every WhatsApp message template to be reviewed and approved before it can be used to contact customers. The approval process happens entirely in Meta Business Manager and typically takes a few minutes to 24 hours.
+
+Here is how the approval workflow fits with Hitayu:
+
+<Steps>
+  <Step title="Write Your Template in Meta Business Manager">
+    Log in to [Meta Business Manager](https://business.facebook.com/) and navigate to **WhatsApp Manager → Message Templates**. Create a new template, choosing the appropriate category (Utility for transactional messages), and write the exact body you intend to use — including variable placeholders in Meta's format (`{{1}}`, `{{2}}`, etc.).
+  </Step>
+  <Step title="Submit for Approval">
+    Submit the template for Meta's review. You will receive an email notification when the status changes. Approved templates show a green **Approved** badge in Meta Business Manager.
+  </Step>
+  <Step title="Copy the Template Name">
+    Once approved, copy the template's exact name from Meta Business Manager.
+  </Step>
+  <Step title="Create the Template in Hitayu">
+    In Hitayu, create a matching template with the same message body (adapted to Hitayu's `{{ variable }}` placeholder syntax) and paste the Meta template name into the **Provider Template ID** field.
+  </Step>
+  <Step title="Activate and Test">
+    Activate the template in Hitayu and trigger a test order event to confirm the message sends and delivers successfully.
+  </Step>
+</Steps>
+
+<Note>
+  Always ensure your WhatsApp templates are approved in Meta Business Manager **before** activating them in Hitayu. If Hitayu attempts to send using an unapproved or paused template, Meta will reject the API call and the notification log will record a `failed` status with the rejection reason. Regularly review your templates in Meta Business Manager to catch any that have been paused due to low quality ratings or policy changes.
+</Note>
+
+## Example: Order Confirmation Template
+
+Below is a complete example of a WhatsApp order confirmation template as it would be set up in Hitayu:
+
+**Channel:** `whatsapp`
+**Event:** `order_created`
+**Name:** Order Confirmation — WhatsApp
+**Provider Template ID:** `hitayu_order_confirmation`
+
+```
+Hi {{ customer_name }},
+
+Thank you for your order {{ order_number }}! 🎉
+
+Our team will verify your order shortly and you'll receive another message once it's confirmed and ready to ship.
+
+If you have any questions, reply to this message or contact our support team.
+
+— Team Hitayu
+```
+
+When this template fires, Hitayu substitutes `{{ customer_name }}` with the customer's actual name and `{{ order_number }}` with the real order reference before dispatching the message through the Meta API.
+
+<Accordion title="What happens if a placeholder can't be resolved?">
+  If Hitayu cannot find a value for a placeholder (for example, `{{ delivery_date }}` is not yet set), it replaces the placeholder with an empty string. Review your template wording to make sure messages still read naturally if a value is missing — or only use placeholders that are guaranteed to be populated for the event you're targeting.
+</Accordion>
+
+<Accordion title="Can I have different templates for WhatsApp and SMS for the same event?">
+  Yes. WhatsApp and SMS are treated as separate channels in Hitayu, so you can maintain distinct templates for each. For example, your WhatsApp delivery update can include an emoji-rich message with a tracking link, while your SMS version is a concise plain-text message to stay within character limits.
+</Accordion>

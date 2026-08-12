@@ -1,0 +1,71 @@
+---
+title: "Key Concepts in Hitayu CRM / OMS"
+sidebarTitle: "Key Concepts"
+description: "Learn the core terminology used in Hitayu: orders, leads, order statuses, assignments, payment links, shipments, and role-based access."
+---
+
+Hitayu uses a consistent set of terms across every module. Understanding these concepts will help you navigate the platform confidently, interpret the data you see on each screen, and communicate clearly with your team. This page defines each concept in the context of your day-to-day operations — not just as abstract definitions.
+
+## Orders
+
+An order in Hitayu represents a customer purchase that your team needs to fulfill. Orders flow in from two sources: **Shopify** (via live webhooks when a customer buys from your store) and **manual creation** (when a calling agent converts a lead into a confirmed order). Each order record holds the customer's details, line items, shipping address, payment status, assigned agent, and the full history of every status change it has passed through. You can view, filter, and search all orders from the **Orders** module, or drill into a single order to see every event in its timeline.
+
+## Order Status
+
+Every order moves through a defined lifecycle tracked by its **order status**. Hitayu recognizes 21 statuses, covering everything from the moment Shopify fires a webhook to the final resolution of a return or refund:
+
+| Status | Meaning |
+|---|---|
+| `SHOPIFY_RECEIVED` | Shopify webhook payload received and logged |
+| `ORDER_CREATED` | Order record created after deduplication |
+| `PAYMENT_PENDING` | Awaiting payment from the customer |
+| `PAYMENT_PAID` | Payment confirmed |
+| `VERIFICATION_PENDING` | Order awaiting agent verification |
+| `VERIFIED` | Agent has verified the order details |
+| `PICKLIST_CREATED` | Packing picklist generated for warehouse |
+| `PICKING` | Items being picked from inventory |
+| `PACKED` | Order packed and ready for handover |
+| `SHIPMENT_CREATED` | Shipment record created in Shiprocket |
+| `AWB_ASSIGNED` | Airway bill number assigned by courier |
+| `PICKUP_SCHEDULED` | Courier pickup date/time confirmed |
+| `PICKED_UP` | Parcel collected by the courier |
+| `IN_TRANSIT` | Parcel en route to the customer |
+| `OUT_FOR_DELIVERY` | Parcel with delivery agent, out for delivery today |
+| `DELIVERED` | Successfully delivered to the customer |
+| `NDR` | Non-delivery report raised; reattempt in progress |
+| `RTO_INITIATED` | Return-to-origin initiated by the courier |
+| `RTO_RECEIVED` | Returned parcel received at your warehouse |
+| `CANCELLED` | Order cancelled before fulfilment |
+| `REFUNDED` | Refund issued to the customer |
+
+<Info>
+  Status transitions are recorded in the order's status history, so you always have a complete audit trail of when each transition happened and who triggered it.
+</Info>
+
+## Leads
+
+A lead in Hitayu is a prospective customer who has not yet placed a confirmed order. Leads are created automatically from three sources: **Shopify** abandoned checkouts, **IVR** inbound calls routed through your call center, and **manual entry** by an agent. Each lead tracks the customer's contact details, the product they were interested in, their current status, and a log of every follow-up and call outcome. When an agent successfully closes a lead, they convert it into a live order — the lead's status moves to *Converted to Order* and a linked order record is created. Leads that cannot be converted are marked *Rejected* or *Cancelled* so your pipeline stays clean.
+
+## Assignments
+
+When a new lead or order enters Hitayu and needs human attention, the platform assigns it to a calling agent automatically using **round-robin distribution**. Round-robin works by looking at who was assigned the most recent lead or order, then moving to the next agent in the queue. This keeps the workload spread evenly across your team without requiring a manager to manually allocate work. You can see which agent is currently assigned to any lead or order on the detail view, and a supervisor can manually reassign if needed. Every assignment — automatic or manual — is logged in the activity trail with a timestamp.
+
+## Payment Links
+
+A **payment link** is a unique, shareable URL that lets a customer pay for their order online without visiting your storefront. Agents generate payment links directly from a lead or order detail view. Hitayu creates the link through your connected payment gateway (Razorpay or Cashfree) and the link can be sent to the customer via WhatsApp or SMS in a single action. When the customer completes payment, the gateway fires a webhook back to Hitayu, the payment transaction is recorded, and the order status advances to `PAYMENT_PAID` automatically. You can track the status of every payment link — pending, paid, failed, or expired — from the order's payments panel.
+
+## Shipments
+
+A **shipment** is the physical delivery record created when a packed order is handed off to your logistics provider. Hitayu integrates with **Shiprocket** to create shipments, request AWB numbers, generate shipping labels and manifests, and schedule courier pickups. Once a shipment is active, Hitayu receives tracking events from Shiprocket via webhooks and updates the shipment's current status in real time — moving through `AWB_ASSIGNED` → `PICKED_UP` → `IN_TRANSIT` → `OUT_FOR_DELIVERY` → `DELIVERED`. If a delivery attempt fails, Shiprocket raises an NDR event and Hitayu flags the shipment for your logistics team to action. RTO events are handled the same way, with the shipment status progressing to `RTO` and the linked order updating accordingly.
+
+## Notifications
+
+Hitayu keeps your customers informed at key points in the order lifecycle by sending **WhatsApp messages and SMS** through your connected providers (Meta for WhatsApp, Exotel for SMS by default). Notifications are template-based — you define message templates in advance and the system fills in the dynamic fields (order number, tracking link, delivery date, and so on) when it dispatches a message. Every outbound notification is logged with its delivery status and any provider response, so you can see exactly which customers received which messages and when. Delivery receipts and read events from WhatsApp are captured via incoming webhooks and recorded against the notification log.
+
+## Roles & Permissions
+
+Hitayu uses a **role-based access control (RBAC)** system to make sure each team member can only see and do what their job requires. An administrator creates **roles** (for example, *Calling Agent*, *Packing Supervisor*, *Finance Manager*) and assigns specific **permissions** to each role — such as `orders.view`, `leads.edit`, or `shipments.create`. Users are then assigned one or more roles, and can also receive individual permission overrides for edge cases. Because access is determined by permissions rather than hardcoded role names, you have the flexibility to model your exact org structure. All authorization decisions are enforced server-side through policies, so there is no way to bypass a permission restriction from the browser.
+
+## Activity Logs
+
+Every significant action taken in Hitayu — creating an order, changing a status, assigning a lead, updating a payment, logging in — is written to an **immutable activity log**. Each log entry records who performed the action, what record was affected, what the data looked like before and after the change, the timestamp, and the user's IP address. Activity logs serve as your complete audit trail: you can use them to investigate disputes, track down when a status changed, or confirm that a specific action was taken by a specific team member. Logs cannot be edited or deleted, ensuring the integrity of your operational history.

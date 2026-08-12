@@ -1,20 +1,64 @@
 ---
-title: "Introduction"
-description: "Welcome to your project"
+title: "Hitayu CRM / OMS: E-commerce Order Management Platform"
+sidebarTitle: "Home"
+description: "Hitayu is an all-in-one CRM and order management platform for e-commerce teams. Manage orders, payments, shipping, and customer communications from one place."
 ---
 
-Write a short description of your product here. What it does, who it's for, and what they can accomplish with it.
+Hitayu CRM / OMS is a unified platform that manages the complete e-commerce order lifecycle — from the moment a Shopify order arrives to final delivery, returns, and customer notifications. Whether you're running a calling team, handling payments, managing shipments, or communicating with customers over WhatsApp and SMS, Hitayu brings every workflow into a single, streamlined system.
 
-<Tip>
-  Ready to make this your own? Start by editing this page. Update your `docs.json` file to customize your site. Then fill out the [Quickstart](/quickstart) page.
-</Tip>
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Get your team up and running with Hitayu in minutes
+  </Card>
+  <Card title="Key Concepts" icon="lightbulb" href="/key-concepts">
+    Understand orders, leads, statuses, and the core data model
+  </Card>
+  <Card title="Webhook Setup" icon="webhook" href="/webhooks/overview">
+    Connect Shopify, Shiprocket, and payment gateways via webhooks
+  </Card>
+  <Card title="Integrations" icon="plug" href="/admin/integrations">
+    Configure Shopify, Razorpay, WhatsApp, SMS, IVR, and more
+  </Card>
+</CardGroup>
 
-<Card title="Quickstart" icon="rocket" href="/quickstart">
-  This card links to the quickstart page in your project.
-</Card>
-<Card title="Components" icon="puzzle-piece" href="https://mintlify.com/docs/components">
-  Add cards, callouts, steps, tabs, and more to design and structure your pages.
-</Card>
-<Card title="Settings" icon="gear" href="https://mintlify.com/docs/organize/settings">
-  Set your site name, branding, and navigation in the `docs.json` file.
-</Card>
+## What Hitayu Does
+
+Hitayu covers the entire journey from order intake to post-delivery management:
+
+<Steps>
+  <Step title="Orders arrive automatically">
+    Shopify orders are ingested in real time via webhooks and assigned to your team's calling queue with duplicate prevention built in.
+  </Step>
+  <Step title="Calling team confirms and collects payment">
+    Agents work through an IVR-powered queue, confirm orders, and send payment links directly to customers via WhatsApp or SMS.
+  </Step>
+  <Step title="Packing and shipping">
+    Packed orders are pushed to Shiprocket for AWB assignment, label generation, and carrier pickup scheduling — all from within Hitayu.
+  </Step>
+  <Step title="Track delivery and handle returns">
+    Real-time tracking updates, NDR (non-delivery report) management, and RTO (return to origin) workflows keep your operations running smoothly.
+  </Step>
+</Steps>
+
+## Explore by Module
+
+<CardGroup cols={3}>
+  <Card title="Order Management" icon="box" href="/orders/overview">
+    Full lifecycle: intake, status tracking, segmented views
+  </Card>
+  <Card title="Calling & Leads" icon="phone" href="/calling/ivr-queue">
+    IVR queue, call actions, lead follow-ups
+  </Card>
+  <Card title="Payments" icon="credit-card" href="/payments/overview">
+    Payment links, Razorpay, PayU, Cashfree
+  </Card>
+  <Card title="Shipping" icon="truck" href="/shipping/overview">
+    Shiprocket integration, tracking, NDR & RTO
+  </Card>
+  <Card title="Notifications" icon="bell" href="/notifications/whatsapp">
+    WhatsApp & SMS templates and delivery logs
+  </Card>
+  <Card title="Admin & Settings" icon="gear" href="/admin/integrations">
+    Users, roles, integrations, audit logs
+  </Card>
+</CardGroup>

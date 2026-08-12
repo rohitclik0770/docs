@@ -1,0 +1,84 @@
+---
+title: "Payment Links: Send Instant Payment Requests to Customers"
+sidebarTitle: "Payment Links"
+description: "Generate a unique payment link for any order in Hitayu and share it via WhatsApp or SMS so customers can pay instantly from any device."
+---
+
+Payment links let you collect payment for an order without requiring the customer to log into a portal or visit a storefront. You generate the link directly from the order page, send it to the customer over WhatsApp or SMS, and Hitayu automatically updates the order the moment the customer completes the payment — all in under a minute.
+
+## How to generate a payment link
+
+Payment links are powered by the PayU gateway. Before you generate your first link, confirm that your **PayU Merchant Key**, **PayU Merchant Salt**, and **PayU Base URL** are saved under **Settings → Integrations → Payment**. See [Gateways](/payments/gateways) for setup instructions.
+
+<Steps>
+  <Step title="Open the order">
+    Go to **Admin → Orders** and click the order for which you want to collect payment. Confirm the order total shown in the summary — this is the amount the customer will be charged.
+  </Step>
+  <Step title="Generate the payment link">
+    On the order detail page, click **Generate Payment Link**. Hitayu creates a `PaymentLink` record tied to the order, sets its status to **Created**, and builds a unique checkout URL in the format `/payu/checkout/{order_id}`.
+  </Step>
+  <Step title="Send the link to the customer">
+    Choose your delivery channel:
+    - **WhatsApp** — select the configured WhatsApp template and tap **Send**. The link lands as a clickable message in the customer's chat.
+    - **SMS** — tap **Send via SMS**. The link is delivered as a transactional message from your registered Sender ID.
+
+    You can send the same link again at any time if the customer has not acted on it.
+  </Step>
+  <Step title="Customer pays">
+    When the customer taps the link, their browser opens the PayU-hosted checkout page. PayU handles card, UPI, net banking, and wallet payments. The customer does not need an account or app.
+  </Step>
+  <Step title="Hitayu confirms the payment">
+    After the customer submits payment, PayU posts the result to `/payu/response`. Hitayu verifies the response hash and, if the payment is successful, immediately:
+    - Marks the `Payment` record as **Paid**
+    - Updates the `PaymentLink` status to **Paid**
+    - Sets the order's payment status to **Paid**
+    - Advances the order status to **Verification Pending** for your fulfilment team
+  </Step>
+</Steps>
+
+## The PayU checkout flow
+
+Understanding the underlying flow helps when you need to troubleshoot a stuck payment:
+
+```text
+Customer clicks link
+       │
+       ▼
+GET /payu/checkout/{order}
+  └── Hitayu builds a signed checkout payload
+  └── Customer's browser auto-submits to PayU
+       │
+       ▼
+PayU payment page (hosted by PayU)
+  └── Customer completes payment
+       │
+       ▼
+POST /payu/response  ← PayU posts success/failure here
+  └── Hitayu verifies SHA-512 hash
+  └── Marks payment Paid or Failed
+  └── Updates order status
+```
+
+The hash is computed using the `PAYU_MERCHANT_KEY` and `PAYU_MERCHANT_SALT` configured in your integration settings. If the hash does not match, Hitayu records the payment as **Failed** and does not advance the order — this protects against tampered responses.
+
+## Payment link statuses
+
+| Status | What it means |
+|---|---|
+| **Created** | The link has been generated and is ready to send. No payment attempt has been made. |
+| **Pending** | The customer has opened the checkout page but has not completed payment. |
+| **Paid** | PayU confirmed a successful transaction and Hitayu has verified the response. |
+| **Failed** | The customer attempted to pay but the transaction was declined or the hash verification failed. |
+| **Expired** | The link's `expires_at` time has passed. Generate a new link from the order page. |
+
+<Note>
+Payment links require your **PayU Merchant Key** and **PayU Merchant Salt** to be configured in **Settings → Integrations → Payment** before you can generate them. Attempting to generate a link without these credentials will produce an unconfigured checkout page that cannot process payments.
+</Note>
+
+<Tip>
+Set a short expiry window on payment links — 24 hours is a good default for most e-commerce orders. This reduces the risk of a customer paying for an order that has already been cancelled or fulfilled through another channel. Contact your system administrator to configure the default expiry time for new payment links.
+</Tip>
+
+## What the customer sees
+
+When a payment succeeds, the customer is shown a confirmation screen with their order number and the amount paid. If the payment fails, they see a failure screen and can retry using the same link (as long as it has not expired). The result page does not expose any sensitive gateway credentials or internal order data.

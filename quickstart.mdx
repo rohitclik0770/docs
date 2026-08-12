@@ -1,47 +1,109 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get Started with Hitayu CRM / OMS"
+sidebarTitle: "Quickstart"
+description: "Set up Hitayu CRM for your e-commerce operation in five steps: log in, configure integrations, connect Shopify, test webhooks, and onboard your team."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+Getting Hitayu up and running for your team takes about fifteen minutes. By the end of this guide you will have your Shopify store streaming live orders into Hitayu, your payment gateway ready to generate payment links, and your team members invited with the right roles. Work through the steps in order — each one builds on the last.
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
 
-    ```bash
-    npm install your-package
-    ```
-  </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+  <Step title="Log in to Hitayu">
+    Open your browser and navigate to your Hitayu instance at `/login`. Enter your email address and password, then click **Sign In**.
 
-    ```bash
-    your-cli init
-    ```
-  </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+    <Tip>
+      If this is your first time logging in, use the admin credentials created during the initial setup. You can change your password from your profile settings once you are in.
+    </Tip>
 
-    ```bash
-    your-cli start
-    ```
+    After a successful login, you land on the CRM Dashboard. The dashboard shows your key order metrics, recent orders, any failed webhook events, and active shipment exceptions — a quick pulse check on the health of your operation.
   </Step>
+
+  <Step title="Configure integrations">
+    Before orders can flow in, you need to connect your external services. Go to **Settings → Integrations** in the left navigation.
+
+    Add your Shopify store credentials:
+
+    | Field | Where to find it |
+    |---|---|
+    | **Store domain** | Your Shopify admin URL, e.g. `your-store.myshopify.com` |
+    | **Access token** | Shopify Admin → Apps → develop apps → your app → API credentials |
+    | **Webhook secret** | Generated when you create the webhook in Shopify (see Step 3) |
+
+    Click **Save** after entering each credential. Hitayu stores integration settings securely and never exposes them in the UI after saving.
+
+    <Info>
+      You can also add your Shiprocket credentials (email and password), WhatsApp access token, SMS API key, and IVR provider keys on this same page. You do not need all of them active before testing — start with Shopify and add others as you roll out each module.
+    </Info>
+  </Step>
+
+  <Step title="Register Shopify webhooks">
+    Hitayu receives live events from Shopify through webhooks. You must register each webhook URL in your Shopify admin so Shopify knows where to send events.
+
+    In Shopify, go to **Settings → Notifications → Webhooks** and register the following endpoints, replacing `https://your-hitayu-domain.com` with your actual Hitayu URL:
+
+    ```text
+    # Order events
+    POST https://your-hitayu-domain.com/api/webhooks/shopify/orders/create
+    POST https://your-hitayu-domain.com/api/webhooks/shopify/orders/updated
+    POST https://your-hitayu-domain.com/api/webhooks/shopify/orders/cancelled
+    POST https://your-hitayu-domain.com/api/webhooks/shopify/refunds/create
+
+    # Product events
+    POST https://your-hitayu-domain.com/api/webhooks/shopify/products/create
+    POST https://your-hitayu-domain.com/api/webhooks/shopify/products/update
+    POST https://your-hitayu-domain.com/api/webhooks/shopify/products/delete
+    ```
+
+    Set the format to **JSON** for every webhook. Copy the webhook secret Shopify generates and paste it into the **Webhook secret** field you filled in Step 2.
+
+    <Warning>
+      All webhook payloads are verified against the HMAC signature Shopify includes in the request header. If the secret does not match, Hitayu will reject the payload. Double-check that the secret in Hitayu exactly matches the one shown in Shopify.
+    </Warning>
+
+    To confirm things are working, place a test order in your Shopify store (you can immediately cancel it). Navigate to **Orders** in Hitayu — you should see the order appear within a few seconds.
+  </Step>
+
+  <Step title="Configure your payment gateway">
+    To generate and send payment links to customers, connect your payment provider. Go back to **Settings → Integrations** and scroll to the **Payment** section.
+
+    For **Razorpay**, add:
+    - **Key ID** — from your Razorpay Dashboard → Settings → API Keys
+    - **Key Secret** — generated alongside the Key ID
+    - **Webhook secret** — from Razorpay Dashboard → Settings → Webhooks
+
+    For **Cashfree**, add your App ID, Secret Key, and webhook secret in the equivalent fields.
+
+    <Tip>
+      You only need to configure one payment provider to get started. You can add the other later. Hitayu routes payment link generation and webhook verification to whichever provider is active.
+    </Tip>
+
+    Once saved, go to any order in the **Calling & Leads** module and try generating a payment link to verify the connection is live.
+  </Step>
+
+  <Step title="Invite your team">
+    With your integrations live, bring your team members into Hitayu. Go to **Admin → Users & Roles**.
+
+    To create a new user:
+    1. Click **Add User**.
+    2. Enter their name, email address, and a temporary password.
+    3. Assign one or more roles (for example, *Calling Agent*, *Packing Operator*, or *Logistics Manager*).
+    4. Optionally set a reporting manager for the user.
+    5. Click **Save**.
+
+    The user can log in immediately with the credentials you set and change their password from their profile.
+
+    To create a custom role with specific permissions:
+    1. Click **Add Role**, give it a name, and save it.
+    2. Open the role and use the **Permissions** panel to check which actions that role can perform.
+    3. Assign the role to any user who needs it.
+
+    <Tip>
+      Start with your calling team first — they are the first team to touch new orders in the lifecycle. Once they are set up, work your way through packing and logistics roles.
+    </Tip>
+  </Step>
+
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
-
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+<Note>
+  Hitayu uses a queue worker to process incoming webhooks, dispatch notifications, and handle background jobs. If you notice that Shopify orders are not appearing after a webhook fires, or that WhatsApp and SMS messages are not being sent, confirm that the queue worker is running on your server. Your system administrator can start it with `php artisan queue:work`. In production, the queue worker should be managed by a process supervisor so it restarts automatically if it stops.
+</Note>

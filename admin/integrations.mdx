@@ -1,0 +1,148 @@
+---
+title: "Integrations: Connect Shopify, Payments, and More"
+sidebarTitle: "Integrations"
+description: "Configure all third-party integrations in Hitayu from one place — Shopify, Shiprocket, Razorpay, PayU, WhatsApp, SMS, and IVR calling providers."
+---
+
+Hitayu connects your store, logistics, payments, and communication channels through a unified integrations settings screen. Instead of editing environment variables or asking a developer, you enter your credentials directly in the UI — Hitayu encrypts and stores them, then applies them automatically to every outbound API call and incoming webhook.
+
+Navigate to **Settings › Integrations** (`/settings/integrations`) to see the full list of available integrations. Each provider card shows which fields are required and which are optional. Fill in the credentials for the integrations you use, then save — changes take effect immediately.
+
+<Warning>
+  All API keys, secrets, tokens, and passwords are stored encrypted at rest. Even so, treat these values as sensitive — never share them in chat, email, or screenshots. Rotate any key you suspect has been exposed.
+</Warning>
+
+---
+
+## Supported Integrations
+
+<CardGroup cols={2}>
+  <Card title="Shopify" icon="shopify">
+    Syncs storefront orders into Hitayu and verifies incoming webhook payloads.
+  </Card>
+  <Card title="Shiprocket" icon="truck">
+    Creates shipments, manages pickup locations, and receives delivery status callbacks.
+  </Card>
+  <Card title="WhatsApp" icon="whatsapp">
+    Sends customer notifications via WhatsApp templates and handles delivery receipts.
+  </Card>
+  <Card title="SMS" icon="comment-sms">
+    Sends transactional SMS messages through your chosen SMS provider.
+  </Card>
+  <Card title="Payment" icon="credit-card">
+    Connects Razorpay or PayU for checkout links, payment capture, and webhook verification.
+  </Card>
+  <Card title="IVR / Calling" icon="phone">
+    Connects Exotel for outbound IVR calling and inbound status webhooks.
+  </Card>
+</CardGroup>
+
+---
+
+## Configuration Fields by Integration
+
+### Shopify
+
+Hitayu uses Shopify credentials for storefront order sync and webhook signature verification.
+
+| Field | Required | Notes |
+|---|---|---|
+| Store Domain | ✅ Yes | Your `.myshopify.com` domain, e.g. `yourstore.myshopify.com` |
+| Webhook Secret | ✅ Yes | The HMAC secret Shopify uses to sign webhook payloads |
+| Storefront Access Token | ✅ Yes | Grants read access to the Storefront API |
+
+---
+
+### Shiprocket
+
+Hitayu authenticates with Shiprocket using your account email and password to create and track shipments.
+
+| Field | Required | Notes |
+|---|---|---|
+| Email | ✅ Yes | Your Shiprocket account email |
+| Password | ✅ Yes | Your Shiprocket account password |
+| Webhook Token | No | Token Shiprocket uses to sign tracking status callbacks |
+| Pickup Location | ✅ Yes | The pickup location name as configured in your Shiprocket account |
+
+---
+
+### WhatsApp
+
+Configure your WhatsApp Business API provider to enable customer notifications and template messages.
+
+| Field | Required | Notes |
+|---|---|---|
+| Provider | ✅ Yes | Your WhatsApp API provider name (e.g. `meta`) |
+| Access Token | ✅ Yes | Bearer token for WhatsApp API requests |
+| Phone Number ID | ✅ Yes | The numeric Phone Number ID from Meta's Business Manager |
+| Verify Token | ✅ Yes | A secret you choose; Meta sends it back during webhook verification |
+
+---
+
+### SMS
+
+Connect your transactional SMS provider to send order confirmations, OTPs, and status alerts.
+
+| Field | Required | Notes |
+|---|---|---|
+| Provider | ✅ Yes | Your SMS provider's identifier (e.g. `twilio`, `msg91`) |
+| API Key | ✅ Yes | Your provider's API key |
+| API Token | No | Required by some providers alongside the API key |
+| Sender ID | ✅ Yes | The alphanumeric or numeric sender ID registered with your provider |
+
+---
+
+### Payment
+
+Hitayu supports **Razorpay** and **PayU**. Fill in only the fields that apply to your active payment provider.
+
+| Field | Required for | Notes |
+|---|---|---|
+| Provider | ✅ Both | Set to `razorpay` or `payu` |
+| Razorpay Key | Razorpay | Your Razorpay Key ID |
+| Razorpay Secret | Razorpay | Your Razorpay Key Secret |
+| Razorpay Webhook Secret | Razorpay | Used to verify payment webhook signatures |
+| PayU Merchant Key | PayU | Your PayU merchant key |
+| PayU Merchant Salt | PayU | Your PayU salt (used for hash generation) |
+| PayU Base URL | PayU | Payment endpoint URL; defaults to `https://test.payu.in/_payment` for testing |
+
+<Note>
+  Remember to update the **PayU Base URL** to the production endpoint (`https://secure.payu.in/_payment`) before going live.
+</Note>
+
+---
+
+### IVR / Calling (Exotel)
+
+Hitayu uses Exotel for outbound IVR calling. All five fields are required for calling to function.
+
+| Field | Required | Notes |
+|---|---|---|
+| Provider | ✅ Yes | Set to `exotel` (currently the only supported IVR provider) |
+| Exotel API Key | ✅ Yes | Your Exotel API key |
+| Exotel API Token | ✅ Yes | Your Exotel API token |
+| Exotel Account SID | ✅ Yes | Your Exotel account SID |
+| Exotel Caller ID | ✅ Yes | The verified phone number Exotel dials from |
+
+---
+
+## Saving Your Settings
+
+<Steps>
+  <Step title="Open Settings › Integrations">
+    Navigate to `/settings/integrations`. Each integration appears as a collapsible section.
+  </Step>
+  <Step title="Expand the integration you want to configure">
+    Click the provider card to expand its credential fields. Required fields are marked with an asterisk.
+  </Step>
+  <Step title="Enter your credentials">
+    Paste in your keys and tokens. Secret fields (passwords, API secrets, webhook secrets) are masked by default — click the eye icon to reveal what you have typed.
+  </Step>
+  <Step title="Save the integration">
+    Click **Save** on the provider card. Hitayu validates the fields and stores the values encrypted. A success banner confirms the update.
+  </Step>
+</Steps>
+
+<Tip>
+  After saving a webhook-based integration (Shopify, Shiprocket, WhatsApp, or Razorpay), trigger a test webhook from the provider's dashboard and confirm Hitayu processes it without errors. This verifies that your secret or token is correct before you go live with real orders.
+</Tip>

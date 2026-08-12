@@ -1,0 +1,97 @@
+---
+title: "IVR Calling Queue: Managing Your Calling Team in Hitayu"
+sidebarTitle: "IVR Queue"
+description: "Hitayu's IVR calling queue assigns incoming orders to agents using round-robin logic. Learn how to join the queue, set availability, and process calls."
+---
+
+When a customer calls your IVR number, Hitayu captures the call, matches it to a known customer and their most recent order, and instantly routes it to an available agent. The **IVR Calling Queue** is the central workspace where your calling team handles those inbound calls — one card per call, with full customer context right on the screen. No spreadsheets, no Ctrl+F, no digging through order history.
+
+## How round-robin assignment works
+
+Hitayu distributes calls automatically across your available agents using a priority-based round-robin algorithm. Here is the assignment logic in practice:
+
+1. When a call arrives, Hitayu reads the executive number from the IVR payload (Exotel/CNUM field).
+2. If that agent is marked **Available** and has open capacity (below their `max_open_calls` limit), the call is assigned directly to them.
+3. If the agent is unavailable or at capacity, Hitayu falls back to the next available agent ordered by **priority**, then by who was **least recently assigned**.
+4. The system logs a `fallback_from` reference so you can see when a call was rerouted away from the original agent.
+
+This means your team never needs to manually grab calls from a shared pool — distribution happens the moment the webhook fires.
+
+<Note>
+  IVR calling requires your Exotel (or compatible IVR provider) credentials to be configured in **Settings → Integrations**. Without an active integration, inbound call webhooks will not reach Hitayu and the queue will stay empty.
+</Note>
+
+## Setting your availability
+
+Before calls can be routed to you, you must mark yourself as available. Hitayu stores your availability status in your **IVR Agent Profile** alongside your executive number and your maximum concurrent call limit.
+
+<Steps>
+  <Step title="Open the Calling Queue">
+    Navigate to **Calling** in the left sidebar. The queue page loads all open and handled calls filtered to your workspace.
+  </Step>
+  <Step title="Toggle your availability">
+    Locate the **Availability** toggle at the top of the calling console. Flip it to **Available**. Hitayu posts to `POST /ivr/availability` and immediately marks you eligible for new call assignments.
+  </Step>
+  <Step title="Confirm your executive number">
+    If prompted, enter the phone number registered with your IVR provider. This is the number Exotel sends as the `EXENO` field — Hitayu uses it to match incoming calls to your profile.
+  </Step>
+  <Step title="Go unavailable when stepping away">
+    Flip the same toggle to **Unavailable** before you go on break. Hitayu stops routing new calls to you immediately. Any calls already assigned to you remain in your queue.
+  </Step>
+</Steps>
+
+## Queue segments
+
+The calling console exposes several focused views so you can work a specific part of your pipeline without noise from other stages.
+
+<CardGroup cols={2}>
+  <Card title="Calling Queue" icon="phone-volume">
+    All open, unhandled calls assigned to available agents. This is your primary work surface during a live calling shift.
+  </Card>
+  <Card title="Follow-up Reminder" icon="clock">
+    Calls where the previous action was **Follow Up**. These surface again when the scheduled reminder date arrives, keeping nothing from slipping through.
+  </Card>
+  <Card title="Pay Now" icon="credit-card">
+    Calls actioned as **Pay Now** — a PayU payment link has been generated. Use this segment to track which customers received links but have not yet paid.
+  </Card>
+  <Card title="Pay Later" icon="calendar">
+    Calls actioned as **Pay Later** — the order sits in a payment-pending state and the customer agreed to pay at a later time.
+  </Card>
+</CardGroup>
+
+You can also filter the queue by status (`open` / `handled`) and by a specific agent using the **Assigned To** dropdown. Team leads can use this to monitor individual agent queues without switching users.
+
+## What you see on each call card
+
+Every entry in the calling queue surfaces the context you need before you dial back or pick up the phone — no need to open a separate order page.
+
+| Field | What it shows |
+|---|---|
+| **Customer name** | Matched from the customer database using the caller's phone number |
+| **Customer phone** | The number that dialled in, normalised to `+91XXXXXXXXXX` format |
+| **Order** | The customer's most recent relevant order — number, items, and total |
+| **Shipping address** | The delivery address on file for the linked order |
+| **Previous call actions** | All past outcomes recorded for this call (pay now, follow up, cancel, etc.) |
+| **Agent assigned** | The agent currently responsible for this call, including any fallback routing note |
+| **Started at / Duration** | Call timestamp and duration in seconds from the IVR provider |
+| **Recording** | A direct link to the call recording file if your IVR provider returns one |
+
+<Tip>
+  If the customer is not yet in Hitayu's database, the call card will show the raw phone number without a name. You can fill in the customer's details when you record your call action — Hitayu creates or updates the customer record at that point.
+</Tip>
+
+## Filtering and searching calls
+
+The queue supports real-time filtering so you can slice the list to what matters right now.
+
+<Accordion title="Filter by status">
+  Select **Open** to see only calls that have not yet been actioned, or **Handled** to review completed calls. Leave the filter blank to see the full queue.
+</Accordion>
+
+<Accordion title="Filter by agent">
+  Team leads can select any agent from the **Assigned To** dropdown to see just that agent's queue. Useful for daily stand-ups and coverage checks.
+</Accordion>
+
+<Accordion title="Sorting">
+  Calls sort by `started_at` descending by default — newest calls appear at the top. This ensures the most recent inbound calls are always visible first.
+</Accordion>

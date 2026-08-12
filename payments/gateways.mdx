@@ -1,0 +1,135 @@
+---
+title: "Payment Gateways: Configure Razorpay, PayU, and Cashfree"
+sidebarTitle: "Gateways"
+description: "Hitayu supports Razorpay, PayU, and Cashfree. Learn how to configure gateway credentials, webhook secrets, and verify payment callbacks."
+---
+
+Hitayu connects to three payment gateways — Razorpay, PayU, and Cashfree — so you can choose the provider that best fits your business. You configure credentials once inside Hitayu's integration settings, register a webhook URL in the gateway's own dashboard, and Hitayu handles everything else: hash verification, payment status updates, and order workflow transitions happen automatically when a transaction arrives.
+
+## Supported gateways
+
+| Gateway | Use case | Webhook supported |
+|---|---|---|
+| **Razorpay** | Online checkout, subscriptions, refunds | ✅ Yes — `POST /api/webhooks/payment/razorpay` |
+| **PayU** | Payment links sent via WhatsApp or SMS | ✅ Via response callback — `POST /payu/response` |
+| **Cashfree** | Online checkout with Cashfree-hosted page | ✅ Yes — `POST /api/webhooks/payment/cashfree` |
+
+Only one gateway needs to be set as the active **Payment Provider** at a time. You can store credentials for multiple gateways and switch between them from **Settings → Integrations → Payment** without any code changes.
+
+## Configure credentials
+
+All gateway credentials are managed in **Settings → Integrations → Payment**. Navigate there and fill in the fields for your chosen gateway.
+
+<Tabs>
+  <Tab title="Razorpay">
+    Razorpay requires three values. You will find all of them in the **API Keys** section of your [Razorpay dashboard](https://dashboard.razorpay.com/app/keys).
+
+    | Field | Environment variable | Where to find it |
+    |---|---|---|
+    | Razorpay Key | `RAZORPAY_KEY` | Razorpay Dashboard → Settings → API Keys |
+    | Razorpay Secret | `RAZORPAY_SECRET` | Razorpay Dashboard → Settings → API Keys |
+    | Razorpay Webhook Secret | `RAZORPAY_WEBHOOK_SECRET` | Razorpay Dashboard → Settings → Webhooks |
+
+    <Steps>
+      <Step title="Copy your API credentials">
+        Log in to your Razorpay dashboard, go to **Settings → API Keys**, and copy the **Key ID** and **Key Secret**. If you have not generated keys yet, click **Generate Key** first.
+      </Step>
+      <Step title="Paste into Hitayu">
+        In Hitayu, go to **Settings → Integrations → Payment**. Set **Provider** to `razorpay`, then paste your Key ID into **Razorpay Key** and your Key Secret into **Razorpay Secret**. Save the settings.
+      </Step>
+      <Step title="Register the webhook in Razorpay">
+        In your Razorpay dashboard, go to **Settings → Webhooks** and click **Add New Webhook**. Enter the Hitayu webhook URL:
+
+        ```
+        POST https://your-domain.com/api/webhooks/payment/razorpay
+        ```
+
+        Enable the **payment.captured**, **payment.authorized**, and **payment.failed** events. Razorpay will generate a **Webhook Secret** — copy it and paste it into the **Razorpay Webhook Secret** field in Hitayu, then save.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="PayU">
+    PayU powers Hitayu's [payment links](/payments/payment-links) feature. You will find your credentials in the **PayU Dashboard** under **Merchant Panel → Profile → Merchant Details**.
+
+    | Field | Environment variable | Where to find it |
+    |---|---|---|
+    | PayU Merchant Key | `PAYU_MERCHANT_KEY` | PayU Merchant Panel → Profile → Merchant Details |
+    | PayU Merchant Salt | `PAYU_MERCHANT_SALT` | PayU Merchant Panel → Profile → Merchant Details |
+    | PayU Base URL | `PAYU_BASE_URL` | `https://secure.payu.in/_payment` (production) |
+
+    <Steps>
+      <Step title="Get your Merchant Key and Salt">
+        Log in to [PayU Merchant Panel](https://onboardinguat.payu.in/merchant/dashboard), navigate to **Profile → Merchant Details**, and copy your **Merchant Key** and **Merchant Salt**.
+      </Step>
+      <Step title="Set the Base URL">
+        Use `https://secure.payu.in/_payment` for your live production environment. If you are testing, use `https://test.payu.in/_payment`. The default in Hitayu is the test URL — make sure you switch this to the production URL before going live.
+      </Step>
+      <Step title="Paste into Hitayu">
+        In Hitayu, go to **Settings → Integrations → Payment**. Set **Provider** to `payu`, fill in all three PayU fields, and save. Hitayu will now be able to generate signed payment links for your orders.
+      </Step>
+    </Steps>
+
+    <Note>
+      PayU does not use a separate webhook URL for payment links. Instead, PayU posts the payment result directly to `/payu/response` after the customer completes or abandons the checkout page. This callback is handled automatically by Hitayu and does not require any additional configuration in the PayU dashboard.
+    </Note>
+  </Tab>
+  <Tab title="Cashfree">
+    Cashfree integrates with Hitayu via a webhook. Credentials are managed through your [Cashfree Merchant Dashboard](https://merchant.cashfree.com).
+
+    | Field | Where to find it |
+    |---|---|
+    | App ID | Cashfree Dashboard → Developers → API Keys |
+    | Secret Key | Cashfree Dashboard → Developers → API Keys |
+    | Webhook Endpoint | `POST https://your-domain.com/api/webhooks/payment/cashfree` |
+
+    <Steps>
+      <Step title="Get your API credentials">
+        Log in to your Cashfree Merchant Dashboard, go to **Developers → API Keys**, and copy your **App ID** and **Secret Key** for the production environment.
+      </Step>
+      <Step title="Register the webhook in Cashfree">
+        In the Cashfree dashboard, go to **Developers → Webhooks** and add a new webhook endpoint:
+
+        ```
+        POST https://your-domain.com/api/webhooks/payment/cashfree
+        ```
+
+        Select payment events including **PAYMENT_SUCCESS**, **PAYMENT_FAILED**, and **PAYMENT_USER_DROPPED**.
+      </Step>
+      <Step title="Confirm in Hitayu settings">
+        Set **Provider** to `cashfree` in **Settings → Integrations → Payment** and save your credentials. Hitayu will begin processing incoming Cashfree webhook events immediately.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Webhook URLs reference
+
+Register these URLs in your gateway dashboards. Replace `your-domain.com` with your actual Hitayu installation domain.
+
+| Gateway | Webhook URL | Method |
+|---|---|---|
+| Razorpay | `https://your-domain.com/api/webhooks/payment/razorpay` | `POST` |
+| Cashfree | `https://your-domain.com/api/webhooks/payment/cashfree` | `POST` |
+| PayU | `https://your-domain.com/payu/response` *(response callback)* | `POST` |
+
+## How Hitayu processes a webhook
+
+When your gateway sends a payment event to the webhook URL, Hitayu:
+
+1. **Logs the raw request** — the full headers and payload are stored in the webhook log for audit and debugging.
+2. **Deduplicates the event** — if the same event ID arrives twice (a common occurrence with retry logic), Hitayu processes it only once.
+3. **Verifies the payload** — for Razorpay and Cashfree, Hitayu checks the webhook signature against your stored secret. For PayU, the SHA-512 hash is validated using your Merchant Salt.
+4. **Updates the payment record** — the payment status is set to **Paid**, **Authorized**, **Failed**, or **Refunded** based on the event type.
+5. **Advances the order** — when a payment is confirmed as **Paid**, the linked order automatically moves to **Verification Pending** status.
+
+<Warning>
+Always configure a **Webhook Secret** (Razorpay) or validate the **Merchant Salt** (PayU) before processing live transactions. Without signature verification, a malicious actor could send a forged webhook to mark an unpaid order as paid. Hitayu rejects any webhook event that fails signature validation, but this protection only works when the secret is set.
+</Warning>
+
+## Switching gateways
+
+To switch your active payment provider, go to **Settings → Integrations → Payment**, update the **Provider** field to the new gateway name, and save. Existing payment records and historical orders are not affected — only new payment attempts will use the updated provider.
+
+<Tip>
+Run a test transaction on the new gateway using a small order before switching over in production. Confirm that the webhook fires, the payment record updates to **Paid**, and the order advances to **Verification Pending** correctly.
+</Tip>

@@ -1,0 +1,78 @@
+---
+title: "Shiprocket: Create Shipments and Track Orders"
+sidebarTitle: "Shiprocket"
+description: "Connect Hitayu to Shiprocket to automate shipment creation, AWB assignment, label printing, and real-time tracking updates for every order."
+---
+
+Hitayu's Shiprocket integration handles the entire outbound shipping lifecycle without requiring your dispatch team to log in to Shiprocket directly. Once your credentials are configured, Hitayu creates shipments, assigns AWB codes, and ingests live tracking events automatically — giving your team a single place to monitor every parcel from pickup to delivery.
+
+## Prerequisites
+
+Before shipments can be created, a Hitayu admin must configure your Shiprocket credentials under **Settings > Integrations**. Navigate to `/settings/integrations` and fill in the Shiprocket section with the following values:
+
+| Field | Environment key | Required | Notes |
+|---|---|---|---|
+| Email | `SHIPROCKET_EMAIL` | ✅ Yes | The email address you use to log in to Shiprocket |
+| Password | `SHIPROCKET_PASSWORD` | ✅ Yes | Your Shiprocket account password |
+| Webhook Token | `SHIPROCKET_WEBHOOK_TOKEN` | Optional | Used to verify incoming tracking webhooks from Shiprocket |
+| Pickup Location | `SHIPROCKET_PICKUP_LOCATION` | ✅ Yes | The pickup location name exactly as configured in your Shiprocket account |
+
+<Note>
+  The **Pickup Location** value must match the warehouse name in your Shiprocket dashboard character-for-character, including capitalisation. A mismatch causes pickup scheduling to fail silently — your AWB will be assigned but no courier will be booked for collection.
+</Note>
+
+## Creating a shipment
+
+Shipment creation is fully automated once your credentials are in place. Here is the exact sequence that happens for every order:
+
+<Steps>
+  <Step title="Mark the order as Packed">
+    Open the packing queue at `/admin/packing`. Find the order and confirm it has been physically packed. Click **Mark as Packed** to advance the order status to `PACKED`.
+  </Step>
+  <Step title="Hitayu creates the Shiprocket shipment">
+    The moment an order reaches `PACKED` status, Hitayu calls the Shiprocket API and creates a new shipment record. The order status advances to `SHIPMENT_CREATED` and a shipment record appears in Hitayu linked to that order.
+  </Step>
+  <Step title="AWB is assigned by Shiprocket">
+    Shiprocket automatically selects a courier partner based on your settings and assigns an Air Waybill (AWB) number. The order status moves to `AWB_ASSIGNED` and the AWB is stored on the shipment record in Hitayu. You can view it on the shipment detail page at `/shipments/{id}`.
+  </Step>
+  <Step title="Print the label and schedule pickup">
+    With the AWB assigned, open the shipment detail page and click **Print Label** to download the courier label. Then click **Schedule Pickup** to book a collection slot with the courier. The order status advances to `PICKUP_SCHEDULED`.
+  </Step>
+</Steps>
+
+## How tracking updates reach Hitayu
+
+After pickup, the courier partner sends scan events to Shiprocket, which forwards them to Hitayu via webhook. Every incoming event is processed at:
+
+```
+POST /api/webhooks/shiprocket/tracking
+```
+
+Each event carries an AWB code (or shipment ID), a status string, location, courier remarks, and a timestamp. Hitayu normalises the status string into one of its internal shipment statuses and updates both the shipment record and the linked order status in real time. A full history of every scan event is stored as tracking events on the shipment, visible in the timeline on the shipment detail page.
+
+The table below shows how Shiprocket status strings map to Hitayu shipment statuses:
+
+| Shiprocket status (examples) | Hitayu shipment status |
+|---|---|
+| `AWB Assigned`, `AWB_ASSIGNED` | AWB Assigned |
+| `Pickup`, `Picked Up` | Picked Up |
+| `In Transit`, `transit` | In Transit |
+| `Out for Delivery`, `out_for_delivery` | Out for Delivery |
+| `Delivered` | Delivered |
+| `NDR`, `ndr` | NDR |
+| `RTO`, `rto_initiated` | RTO |
+| `Created` | Created |
+
+<Tip>
+  If you have a large batch of orders to pack and ship at the same time, work through the packing queue in sequence rather than opening individual orders. Each time you click **Mark as Packed**, Hitayu queues the Shiprocket API call in the background — your screen stays responsive and the AWBs appear on the shipment records within seconds.
+</Tip>
+
+## Viewing a shipment record
+
+Every order that has passed through shipment creation has a dedicated shipment detail page. To open it, click the shipment link from the order detail page or navigate directly to `/shipments/{id}`. The shipment detail page shows:
+
+- Current status and timestamp of the last update
+- AWB code and courier partner name
+- Full tracking event timeline with locations and courier remarks
+- Any shipment exceptions (NDR or RTO events)
+- Label download and pickup scheduling actions

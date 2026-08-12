@@ -1,0 +1,188 @@
+---
+title: "Payment Webhooks: Razorpay and Cashfree Events in Hitayu"
+sidebarTitle: "Payments"
+description: "Hitayu automatically marks orders as paid when Razorpay or Cashfree payment webhooks arrive. Register the endpoints and configure webhook secrets."
+---
+
+Payment webhooks are the most security-critical integrations in Hitayu. When Razorpay or Cashfree successfully captures a payment, they send a signed event to Hitayu, which verifies the signature, deduplicates the event, and transitions the linked order to `verification_pending` — the first step in your post-payment fulfilment workflow. Never rely on client-side redirects alone to confirm payment; always use webhooks as the authoritative source of truth.
+
+## Supported payment endpoints
+
+| Method | Endpoint | Provider |
+|--------|----------|----------|
+| `POST` | `/api/webhooks/payment/razorpay` | Razorpay |
+| `POST` | `/api/webhooks/payment/cashfree` | Cashfree |
+
+## Razorpay
+
+### Environment variables
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `RAZORPAY_KEY` | Your Razorpay Key ID | ✅ |
+| `RAZORPAY_SECRET` | Your Razorpay Key Secret | ✅ |
+| `RAZORPAY_WEBHOOK_SECRET` | Secret set in Razorpay's webhook dashboard | ✅ |
+
+### Registering the webhook URL
+
+<Steps>
+  <Step title="Open Razorpay Dashboard">
+    Log in to your [Razorpay Dashboard](https://dashboard.razorpay.com) and go to **Account & Settings → Webhooks**.
+  </Step>
+  <Step title="Add the webhook URL">
+    Click **Add New Webhook** and enter:
+
+    ```text
+    https://your-hitayu-domain.com/api/webhooks/payment/razorpay
+    ```
+  </Step>
+  <Step title="Select events">
+    Subscribe to the following events:
+
+    - `payment.captured` — payment successfully captured
+    - `payment.failed` — payment attempt failed
+    - `refund.created` — refund issued against a payment
+  </Step>
+  <Step title="Set the webhook secret">
+    Enter a strong random string as the **Webhook Secret** in Razorpay's form. Copy the same value into `RAZORPAY_WEBHOOK_SECRET` in your Hitayu `.env`.
+  </Step>
+  <Step title="Save and activate">
+    Save the webhook. Razorpay marks it **Active** after a successful test delivery.
+  </Step>
+</Steps>
+
+### Signature verification
+
+Razorpay signs the raw request body with your `RAZORPAY_WEBHOOK_SECRET` using HMAC-SHA256 and sends the hex-encoded digest in the `X-Razorpay-Signature` header. Hitayu recomputes the digest and compares it before processing any event.
+
+```text
+Signature = HEX( HMAC-SHA256( rawBody, RAZORPAY_WEBHOOK_SECRET ) )
+```
+
+### Sample Razorpay payload
+
+```json
+{
+  "entity": "event",
+  "account_id": "acc_XXXXXXXXXX",
+  "event": "payment.captured",
+  "contains": ["payment"],
+  "payload": {
+    "payment": {
+      "entity": {
+        "id": "pay_XXXXXXXXXXXXXX",
+        "entity": "payment",
+        "amount": 129900,
+        "currency": "INR",
+        "status": "captured",
+        "order_id": "order_XXXXXXXXXXXXXX",
+        "method": "upi",
+        "captured": true,
+        "email": "priya.sharma@example.com",
+        "contact": "+919876543210",
+        "created_at": 1721029800
+      }
+    }
+  }
+}
+```
+
+<Info>
+  Razorpay sends `amount` in **paise** (smallest currency unit). Hitayu divides by 100 when storing the payment amount in rupees.
+</Info>
+
+---
+
+## Cashfree
+
+### Environment variables
+
+Cashfree uses the same `PAYMENT_PROVIDER` and shared payment configuration. Set `PAYMENT_PROVIDER=cashfree` in your `.env` when Cashfree is your active gateway.
+
+### Registering the webhook URL
+
+<Steps>
+  <Step title="Open Cashfree Dashboard">
+    Log in to your [Cashfree Dashboard](https://merchant.cashfree.com) and navigate to **Developers → Webhooks**.
+  </Step>
+  <Step title="Add the webhook URL">
+    Click **Add Endpoint** and paste:
+
+    ```text
+    https://your-hitayu-domain.com/api/webhooks/payment/cashfree
+    ```
+  </Step>
+  <Step title="Select events">
+    Enable at minimum: **PAYMENT_SUCCESS**, **PAYMENT_FAILED**, and **REFUND_STATUS_WEBHOOK**.
+  </Step>
+  <Step title="Save">
+    Save the endpoint. Cashfree sends a test event to verify reachability.
+  </Step>
+</Steps>
+
+### Sample Cashfree payload
+
+```json
+{
+  "data": {
+    "order": {
+      "order_id": "HIT-1042",
+      "order_amount": 1299.00,
+      "order_currency": "INR",
+      "order_tags": null
+    },
+    "payment": {
+      "cf_payment_id": 987654321,
+      "payment_status": "SUCCESS",
+      "payment_amount": 1299.00,
+      "payment_currency": "INR",
+      "payment_time": "2024-07-18T10:30:00+05:30",
+      "payment_method": {
+        "upi": {
+          "upi_id": "priya@okaxis"
+        }
+      }
+    }
+  },
+  "event_time": "2024-07-18T10:30:05+05:30",
+  "type": "PAYMENT_SUCCESS_WEBHOOK"
+}
+```
+
+---
+
+## How Hitayu updates payment status
+
+When a valid payment webhook arrives, Hitayu:
+
+1. Logs the raw payload in `webhook_logs`.
+2. Creates a `PaymentWebhookEvent` record (idempotent — duplicate events return the existing record without re-queuing).
+3. Dispatches `ProcessPaymentWebhookJob` to process the event asynchronously.
+4. The job calls `PaymentGatewayService::process()`, which:
+   - Creates or updates the `Payment` record with the amount, currency, provider payment ID, and status.
+   - Maps the event type to an internal `PaymentStatus` (`paid`, `authorized`, `failed`, or `refunded`).
+   - When status is `paid`, updates the linked order's `payment_status` to `paid` and transitions it to `verification_pending` via the order workflow.
+
+The order state after a successful payment looks like this:
+
+```json
+{
+  "status": "queued"
+}
+```
+
+A `"status": "duplicate"` response means Hitayu already processed this event ID and the order was updated earlier.
+
+---
+
+## PayU: redirect-based flow
+
+<Note>
+  PayU is supported in Hitayu but uses a **redirect-based** checkout flow rather than webhooks. Instead of posting to a webhook endpoint, your frontend redirects to `GET /payu/checkout/{order}`, and PayU posts the payment result back to `POST /payu/response`. There is no webhook URL to register in the PayU dashboard for this flow.
+</Note>
+
+---
+
+<Warning>
+  Always verify webhook signatures before updating order or payment status. An attacker who can POST to your webhook endpoint without a valid signature could mark unpaid orders as paid. Hitayu enforces this by default — but if `RAZORPAY_WEBHOOK_SECRET` is empty, signature validation is skipped and the endpoint becomes unauthenticated. Always set all payment webhook secrets in production.
+</Warning>

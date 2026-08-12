@@ -1,0 +1,50 @@
+---
+title: "Hitayu CRM / OMS: Manage Your E-commerce Operations"
+sidebarTitle: "Introduction"
+description: "Hitayu CRM / OMS centralizes e-commerce order management, payments, calling workflows, shipping, and customer notifications in one platform."
+---
+
+Hitayu CRM / OMS is an all-in-one operations platform built for e-commerce teams. It brings your Shopify orders, calling queues, payment collection, packing workflows, Shiprocket shipments, and customer notifications together under one roof — so your team spends less time switching between tools and more time fulfilling orders and delighting customers. Whether you run a small direct-to-consumer brand or a high-volume operation with dedicated calling, packing, and logistics teams, Hitayu gives every role exactly what they need to keep orders moving.
+
+## Core Modules
+
+Hitayu is organized into six interconnected modules, each covering a distinct part of your e-commerce operation.
+
+| Module | What it does |
+|---|---|
+| **Orders** | Receives orders from Shopify webhooks or manual entry, tracks them through 21 lifecycle statuses, and surfaces the full order history in one view. |
+| **Calling & Leads** | Manages inbound IVR calls, abandoned carts, and manual prospects as leads. Automatically assigns leads to agents using round-robin distribution. |
+| **Payments** | Generates and sends payment links, records Razorpay and Cashfree transactions, and tracks COD collections. |
+| **Shipping** | Creates Shiprocket shipments, assigns AWB numbers, schedules pickups, and receives real-time tracking updates including NDR and RTO events. |
+| **Notifications** | Sends WhatsApp and SMS messages to customers using pre-built templates, and logs every delivery and read receipt. |
+| **Admin** | Controls user accounts, role-based permissions, integration credentials, and platform-wide settings. |
+
+## Explore Hitayu
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set up Hitayu in five steps: connect Shopify, configure payments, and onboard your team.
+  </Card>
+  <Card title="Key Concepts" icon="book-open" href="/key-concepts">
+    Learn the core terminology — orders, leads, statuses, shipments, roles, and more.
+  </Card>
+  <Card title="Orders Overview" icon="box" href="/orders/overview">
+    Understand how orders flow through Hitayu from Shopify receipt to delivery.
+  </Card>
+  <Card title="Webhooks Overview" icon="webhook" href="/webhooks/overview">
+    See every webhook endpoint Hitayu exposes and how to register them in Shopify.
+  </Card>
+</CardGroup>
+
+## Order Lifecycle
+
+Every order in Hitayu follows a clear path from the moment it lands in the system to final delivery or resolution. Understanding this flow helps you know where an order stands and what action is needed next.
+
+1. **Shopify receives the order** — Shopify fires a webhook and Hitayu records the raw order payload.
+2. **Order is created** — The system deduplicates the incoming data and creates a structured order record.
+3. **Calling team reviews** — An agent is assigned via round-robin, contacts the customer, and confirms the order details.
+4. **Payment is collected** — A payment link is sent, or the customer pays COD. The order moves to `PAYMENT_PAID` once confirmed.
+5. **Verification and packing** — The team verifies the order, generates a picklist, picks items, and marks the order as packed.
+6. **Shipment is created** — Hitayu pushes the order to Shiprocket, an AWB number is assigned, and a pickup is scheduled.
+7. **Delivery** — The courier picks up the parcel and Hitayu tracks it through `IN_TRANSIT` → `OUT_FOR_DELIVERY` → `DELIVERED`.
+8. **Exception handling** — If delivery fails, the order enters `NDR` for reattempt management, or `RTO_INITIATED` if the parcel is returning. Refunds are captured under `REFUNDED`.

@@ -1,72 +1,98 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Hitayu CRM / OMS",
+  "theme": "almond",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#2E7D4F",
+    "light": "#E8F5EE",
+    "dark": "#1A4D30"
   },
   "favicon": "/favicon.svg",
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/rohitclik0770/Hitayu-holistic"
+    }
+  },
   "navigation": {
-    "pages": [
+    "tabs": [
       {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "key-concepts"
+            ]
+          },
+          {
+            "group": "Order Management",
+            "pages": [
+              "orders/overview",
+              "orders/lifecycle",
+              "orders/shopify-import",
+              "orders/manual-orders"
+            ]
+          },
+          {
+            "group": "Calling & Leads",
+            "pages": [
+              "calling/ivr-queue",
+              "calling/call-actions",
+              "leads/managing-leads"
+            ]
+          },
+          {
+            "group": "Payments",
+            "pages": [
+              "payments/overview",
+              "payments/payment-links",
+              "payments/gateways"
+            ]
+          },
+          {
+            "group": "Shipping",
+            "pages": [
+              "shipping/overview",
+              "shipping/shiprocket",
+              "shipping/ndr-rto"
+            ]
+          },
+          {
+            "group": "Notifications",
+            "pages": [
+              "notifications/whatsapp",
+              "notifications/sms",
+              "notifications/templates"
+            ]
+          },
+          {
+            "group": "Settings & Admin",
+            "pages": [
+              "admin/users-roles",
+              "admin/integrations",
+              "admin/activity-logs"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Webhooks",
+        "groups": [
+          {
+            "group": "Webhook Reference",
+            "pages": [
+              "webhooks/overview",
+              "webhooks/shopify",
+              "webhooks/shiprocket",
+              "webhooks/payments",
+              "webhooks/communications"
+            ]
+          }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
     ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
   }
 }

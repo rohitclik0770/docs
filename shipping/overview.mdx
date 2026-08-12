@@ -1,0 +1,73 @@
+---
+title: "Shipping Overview: From Packed to Delivered"
+sidebarTitle: "Overview"
+description: "Hitayu manages the full shipping workflow via Shiprocket — from shipment creation and AWB assignment to tracking, NDR handling, and RTO management."
+---
+
+Once an order is packed and ready to leave your warehouse, Hitayu takes over the logistics workflow automatically. Every step — from generating a shipment in Shiprocket, assigning an AWB code, scheduling courier pickup, through to final delivery or return — is tracked inside a single dispatch view. Your team never needs to switch between tools to know where an order stands.
+
+## How a shipment moves through Hitayu
+
+An order passes through the following stages between the packing bench and the customer's door. Each stage corresponds to a status that Hitayu records on the shipment record and reflects in your dispatch dashboard.
+
+| Stage | Status | What it means |
+|---|---|---|
+| 1 | **Packed** | Order is physically packed and ready to ship |
+| 2 | **Shipment Created** | Hitayu has created the shipment record in Shiprocket |
+| 3 | **AWB Assigned** | Shiprocket has assigned an Air Waybill number to the courier |
+| 4 | **Pickup Scheduled** | A pickup slot has been booked with the courier partner |
+| 5 | **Picked Up** | The courier has physically collected the parcel |
+| 6 | **In Transit** | The parcel is moving through the courier network |
+| 7 | **Out for Delivery** | The delivery agent has the parcel and is en route |
+| 8 | **Delivered** | The customer has received the order |
+
+If a delivery attempt fails, the shipment enters **NDR** (Non-Delivery Report) status. If the parcel is sent back, it moves through **RTO Initiated** and then **RTO Received**.
+
+## The packing queue
+
+Before any shipment is created, orders must pass through your packing workflow. Navigate to **`/admin/packing`** to see all orders that are verified and ready to be packed. Once your team marks an order as packed, Hitayu automatically triggers shipment creation in Shiprocket — no manual entry required.
+
+<Info>
+  Only orders that have been **Verified** and moved to the **Picking** or **Packed** stage will appear in the packing queue. Orders still awaiting payment confirmation or verification are held back automatically.
+</Info>
+
+## Shiprocket as the logistics layer
+
+Hitayu uses **Shiprocket** as its shipping and courier aggregation partner. Shiprocket connects you to multiple courier companies and handles AWB assignment, label generation, pickup scheduling, and real-time tracking events. All of that data flows back into Hitayu automatically via webhooks — you see live status updates in your dashboard without refreshing or polling.
+
+## Your dispatch dashboard segments
+
+Once a shipment is live, you manage it from the dispatch section of the Hitayu admin. The dashboard is divided into segments so you can focus on exactly the orders that need your attention right now.
+
+| Segment | URL | Orders shown |
+|---|---|---|
+| Pickup Pending | `/dispatch.pickup-pending` | AWB assigned but not yet collected by courier |
+| Pickup Accepted | `/dispatch.pickup-accepted` | Courier has accepted the pickup request |
+| Shipped | `/dispatch.shipped` | Parcel handed over to courier network |
+| In Transit | `/dispatch.in-transit` | Moving through courier hubs |
+| Reached Destination | `/dispatch.reached-destination` | Parcel at the local delivery hub |
+| Out for Delivery | `/dispatch.out-for-delivery` | With the delivery agent today |
+| Delivered | `/dispatch.delivered` | Successfully delivered to customer |
+| Not Delivered | `/dispatch.not-delivered` | Delivery attempt failed (NDR) |
+| Return to Origin | `/dispatch.return-to-origin` | Parcel being returned to your warehouse |
+
+Use the segment tabs to triage your workload. Start each shift by reviewing **Not Delivered** for any open NDRs that need action before the 24-hour window closes.
+
+## Continue reading
+
+<CardGroup cols={2}>
+  <Card
+    title="Shiprocket Integration"
+    icon="truck"
+    href="/shipping/shiprocket"
+  >
+    Set up credentials, create shipments, assign AWBs, print labels, and understand how tracking updates flow into Hitayu.
+  </Card>
+  <Card
+    title="NDR & RTO Management"
+    icon="arrow-rotate-left"
+    href="/shipping/ndr-rto"
+  >
+    Handle failed delivery attempts, schedule re-tries, and process returned parcels when they reach your warehouse.
+  </Card>
+</CardGroup>

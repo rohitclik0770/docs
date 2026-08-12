@@ -1,0 +1,80 @@
+---
+title: "NDR and RTO Management in Hitayu Shipping"
+sidebarTitle: "NDR & RTO"
+description: "Handle non-delivery reports and return-to-origin orders in Hitayu. Review NDR reasons, schedule re-attempts, and process RTO receipts efficiently."
+---
+
+Not every parcel reaches the customer on the first attempt. When a courier cannot complete a delivery, Shiprocket raises a **Non-Delivery Report (NDR)** and notifies Hitayu. If the situation is not resolved in time, the parcel is sent back to your warehouse as a **Return to Origin (RTO)**. Hitayu surfaces both events in your dispatch dashboard and gives your team the tools to act before a costly return is triggered.
+
+## What is an NDR?
+
+An NDR is raised by the courier when a delivery attempt fails. Common reasons include the customer being unavailable at the address, an incorrect or incomplete address, the customer refusing to accept the parcel, or an access issue at the delivery location. Each NDR arrives with a reason code from the courier, which Hitayu stores on the shipment exception record so your team knows exactly what happened.
+
+## What is an RTO?
+
+If an NDR is not actioned within the courier's re-attempt window, the parcel is automatically sent back. Hitayu tracks this through two statuses:
+
+| Status | Meaning |
+|---|---|
+| **RTO Initiated** (`RTO_INITIATED`) | The courier has started the return journey to your warehouse |
+| **RTO Received** (`RTO_RECEIVED`) | The parcel has physically arrived back at your pickup location |
+
+## How NDRs flow into Hitayu
+
+When the courier reports a failed delivery to Shiprocket, Shiprocket immediately sends an event to Hitayu at:
+
+```
+POST /api/webhooks/shiprocket/ndr
+```
+
+Hitayu processes the payload, sets the shipment status to `ndr`, advances the order status to `NDR`, and creates a shipment exception record with the NDR reason. The order appears in the **Not Delivered** segment of your dispatch dashboard (`/dispatch.not-delivered`) within moments.
+
+## Handling an NDR
+
+<Steps>
+  <Step title="Open the Not Delivered segment">
+    Go to your dispatch dashboard and click the **Not Delivered** tab (`/dispatch.not-delivered`). You will see all orders currently in NDR status, sorted with the oldest first so the most urgent cases are at the top.
+  </Step>
+  <Step title="Review the NDR reason">
+    Click on an order to open the shipment detail page. Under **Shipment Exceptions**, you will see the NDR entry with the courier's reason code and any remarks they provided. Common reasons include:
+
+    - **Customer not available** — the customer was not at the address at the time of delivery
+    - **Wrong address** — the address on the label is incorrect or incomplete
+    - **Customer refused** — the customer declined to accept the parcel
+    - **OTP not shared** — the customer did not share the OTP required to release the parcel
+    - **Access issue** — the delivery agent could not reach the delivery address
+  </Step>
+  <Step title="Choose and record your action">
+    Based on the NDR reason, take one of the following actions:
+
+    **Re-attempt delivery** — if the customer was simply unavailable, confirm a new delivery slot and request a re-attempt through the Shiprocket panel or by contacting your account manager. Note the agreed date in the order remarks.
+
+    **Update the delivery address** — if the address is wrong, collect the correct address from the customer, update it on the order, and raise an address-update request with Shiprocket before requesting re-attempt.
+
+    **Initiate RTO** — if the customer refuses the order or cannot be reached after multiple attempts, initiate an RTO from the shipment detail page. The order status will move to `RTO_INITIATED`.
+  </Step>
+</Steps>
+
+<Warning>
+  Act on every NDR within **24 hours** of it appearing in your dashboard. Most courier partners automatically escalate an unactioned NDR to RTO after one business day. Once RTO is initiated by the courier you lose the ability to re-attempt delivery, and the return freight cost is charged to your account.
+</Warning>
+
+## Handling an RTO
+
+When a parcel enters the return journey, Hitayu sets the order to `RTO_INITIATED`. Your team's job is to monitor the **Return to Origin** segment (`/dispatch.return-to-origin`) and mark the parcel received when it arrives at your warehouse.
+
+<Steps>
+  <Step title="Monitor the Return to Origin segment">
+    Open the **Return to Origin** tab in your dispatch dashboard. Orders listed here are currently in transit back to your pickup location. Check this segment daily to anticipate incoming stock.
+  </Step>
+  <Step title="Receive the returned parcel">
+    When the parcel physically arrives at your warehouse, verify the AWB code on the label against the order in Hitayu. Open the shipment detail page and click **Mark as RTO Received**. The order status advances to `RTO_RECEIVED` and the shipment is closed.
+  </Step>
+  <Step title="Process the returned inventory">
+    Once marked as RTO Received, coordinate with your inventory team to inspect the parcel and return the item to stock if it is in sellable condition. Update the order with return notes so the customer service team has a complete record if the customer contacts you.
+  </Step>
+</Steps>
+
+<Tip>
+  Before requesting an NDR re-attempt, send the customer a **WhatsApp notification** via Hitayu to confirm they will be available for the next delivery slot. Customers who confirm via WhatsApp are significantly more likely to accept the parcel, reducing your NDR-to-RTO conversion rate. Use the delivery re-attempt WhatsApp template available in **Settings > Integrations > WhatsApp**.
+</Tip>

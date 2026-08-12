@@ -1,0 +1,82 @@
+---
+title: "Creating Orders Manually in Hitayu CRM"
+sidebarTitle: "Manual Orders"
+description: "Agents can create orders directly in Hitayu for phone-in sales, COD orders, and follow-up conversions without Shopify involvement."
+---
+
+Not every order originates from your Shopify storefront. When a customer calls your support line, when a follow-up call converts a lead, or when you need to create a replacement or COD order on the spot, agents can create an order directly inside Hitayu — no Shopify checkout required. Manual orders go through the same verification, packing, and fulfillment pipeline as Shopify orders and are tracked with the same 21-status lifecycle.
+
+## When to use manual order creation
+
+Use the manual order flow when:
+
+- A customer calls in to place an order and you need to log it immediately.
+- You are following up on an abandoned Shopify order and the customer wants to re-confirm over the phone.
+- You need to create a COD (cash-on-delivery) order that was not placed on the storefront.
+- A previous order was cancelled and the customer wants a replacement on the same call.
+
+## Creating a manual order from the calling queue
+
+<Steps>
+  <Step title="Open the calling queue">
+    Navigate to **Calling Queue** in the Hitayu sidebar (`/ecommerce.calling-queue`). The queue shows all active and recent IVR calls assigned to you or your team.
+  </Step>
+
+  <Step title="Select the customer call">
+    Find the inbound call you want to act on and click it to expand the call record. You'll see the customer's profile, any existing orders, and their address book pulled up automatically.
+  </Step>
+
+  <Step title="Choose your payment path">
+    Before entering order details, decide how the customer will pay:
+
+    - **Pay Now** — Use this path (`/ecommerce.create-order-pay-now`) when the customer wants to pay immediately. Hitayu will generate a payment link (via PayU) that you can send to the customer over WhatsApp or SMS so they can complete payment before the order is confirmed.
+    - **Pay Later** — Use this path (`/ecommerce.create-order-pay-later`) for COD orders or when the customer will pay on delivery or at a later date. The order is created with `PAYMENT_PENDING` status and moves into the Abandoned Orders segment until payment is confirmed.
+  </Step>
+
+  <Step title="Fill in the order details">
+    Complete the order form with the following information:
+
+    | Field | Details |
+    |---|---|
+    | **Customer name** | Auto-filled from the call record; edit if needed |
+    | **Phone number** | Auto-filled from the IVR call; confirm with the customer |
+    | **Email** | Optional but recommended for payment link delivery |
+    | **Shipping address** | Select from the customer's saved addresses or enter a new one |
+    | **Product** | Choose from the product catalog; select the correct variant (size, colour, etc.) |
+    | **Quantity** | Enter the number of units ordered |
+    | **Payment method** | Select `Pay Now` (payment link) or `Pay Later` (COD / deferred) |
+  </Step>
+
+  <Step title="Submit the order">
+    Review the order summary and click **Create Order**. Hitayu creates the order record with status `ORDER_CREATED` and:
+
+    - Assigns the order to you (the acting agent) automatically.
+    - Logs a `pay_now` or `pay_later` action against the IVR call record for audit purposes.
+    - If **Pay Now** was selected, generates a PayU checkout link and displays it on screen for you to share with the customer.
+    - Marks the IVR call as handled once the action is recorded.
+  </Step>
+</Steps>
+
+## What happens after submission
+
+Once the manual order is created, Hitayu handles the rest of the workflow:
+
+- The order appears in the main **Orders** queue and in the **Confirmed Orders** segment once payment is received.
+- Your team lead or fulfilment coordinator can see the assignment and act on the order from the ERP dashboard.
+- If the customer does not pay after a **Pay Later** order, the order surfaces in the **Abandoned Orders** segment for follow-up.
+- All actions taken during the call — the order creation, payment link generation, and any remarks — are saved to the call's activity log.
+
+## Follow-up and cancellation actions
+
+While on a call you can also record other outcomes without creating an order:
+
+| Action | Route | Use case |
+|---|---|---|
+| Follow-up reminder | `/ecommerce.follow-up-reminder` | Schedule a callback for a lead that is not ready to order yet |
+| Cancel with remarks | `/ecommerce.cancel-with-remarks` | Record the reason for cancellation if the customer refuses or returns |
+
+These actions are logged against the IVR call and the linked order (if one exists), keeping your team's activity fully auditable.
+
+<Tip>
+  For COD orders where the customer is hesitant, switch to the **Pay Now** path and send a payment link anyway. Many customers convert when given a direct link over WhatsApp — and a paid order ships faster than a COD order waiting for delivery confirmation. You can always fall back to Pay Later if they decline.
+</Tip>

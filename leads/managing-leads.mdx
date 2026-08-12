@@ -1,0 +1,184 @@
+---
+title: "Managing Leads and Follow-ups in Hitayu CRM"
+sidebarTitle: "Leads"
+description: "Hitayu's lead module tracks prospects, abandoned carts, and conversion opportunities. Assign statuses, schedule follow-ups, and log every interaction."
+---
+
+Not every potential customer places an order immediately. Some abandon their cart on Shopify. Some call in through your IVR number but don't confirm payment. Some reach you via WhatsApp or your website contact form. Hitayu's **Leads module** captures all of these touchpoints in one place, assigns them to agents, and tracks every interaction from first contact to converted order — so nothing slips through.
+
+## How leads enter Hitayu
+
+Leads flow into Hitayu through four channels. You don't need to set up anything for the automatic channels — they work as soon as the relevant integration is active.
+
+<CardGroup cols={2}>
+  <Card title="Shopify Abandoned Carts" icon="shopify">
+    When Shopify fires an `orders/create` or `orders/updated` webhook for an unpaid order, Hitayu automatically creates or updates a lead. The lead status starts as `payment_pending` and is immediately assigned via round-robin.
+  </Card>
+  <Card title="IVR Calls" icon="phone">
+    Every inbound IVR call that lands in the Calling Queue also creates a lead record. The lead is linked to the call and to any order created during call action recording.
+  </Card>
+  <Card title="Webhook Intake" icon="webhook">
+    External tools (WhatsApp bots, website forms) can push leads directly via `POST /api/webhooks/leads/{source}`, where `{source}` is one of `whatsapp` or `website`. The payload must include the customer's name and phone number.
+  </Card>
+  <Card title="Manual Creation" icon="user-plus">
+    Any team member with the `leads.create` permission can create a lead manually from **Leads → New Lead**. Use this for phone enquiries, walk-in customers, or dealer referrals.
+  </Card>
+</CardGroup>
+
+## Viewing and filtering leads
+
+Navigate to **Leads** in the left sidebar to open the leads list. By default you see all open leads ordered by creation date (newest first).
+
+### Lead segments
+
+Use the segment navigation to jump to a focused subset of your pipeline:
+
+| Segment | What it shows |
+|---|---|
+| **All** | Every lead regardless of status |
+| **New** | Leads with status `new` — just arrived, not yet worked |
+| **Assigned** | Open leads that have been assigned to an agent |
+| **Follow-ups** | Leads with status `follow_up` — a callback is scheduled |
+| **Payment Pending** | Leads where payment has not yet been received |
+| **IVR** | Leads that originated from an IVR inbound call |
+| **Shopify** | Leads that originated from a Shopify order webhook |
+| **Converted** | Leads successfully converted to a confirmed order |
+| **Rejected / Cancelled** | Leads closed with status `rejected` or `cancelled` |
+
+Access any segment from the sidebar under **Leads** or directly via the URL `/leads/segment/{segment}`.
+
+### Filters
+
+Within any segment you can narrow the list further using the filter bar:
+
+<Accordion title="Search">
+  Search by lead number, customer name, phone number, source reference, or linked order number. The search runs across all of these fields simultaneously.
+</Accordion>
+
+<Accordion title="Source">
+  Filter by origin channel: **Shopify**, **IVR**, **Manual**, **WhatsApp**, or **Website**.
+</Accordion>
+
+<Accordion title="Status">
+  Filter by the lead's current status — useful when you want to see only `payment_pending` leads within the Shopify segment, for example.
+</Accordion>
+
+<Accordion title="Payment Status">
+  Filter by payment progress: **Pending**, **Pay Later**, **Partial Paid**, **Paid**, or **Failed**.
+</Accordion>
+
+<Accordion title="Assigned To">
+  Team leads can filter by any agent to review their individual pipeline.
+</Accordion>
+
+<Accordion title="Date Range">
+  Limit results to leads created within a specific date window using **Date From** and **Date To**.
+</Accordion>
+
+## Lead statuses
+
+Every lead moves through a status lifecycle. Statuses drive which segment the lead appears in and which actions are available.
+
+<Tabs>
+  <Tab title="Default statuses">
+    | Status | Meaning |
+    |---|---|
+    | `new` | Lead has just arrived — not yet assigned or contacted |
+    | `assigned` | Lead has been assigned to an agent via round-robin or manual reassignment |
+    | `follow_up` | A follow-up has been scheduled; lead resurfaces on the reminder date |
+    | `payment_pending` | The customer is interested but payment has not been received |
+    | `partial_paid` | The customer has paid part of the order value |
+    | `converted` | Lead has been converted to a confirmed order |
+    | `rejected` | Lead closed — customer declined |
+    | `cancelled` | Lead closed — order cancelled with remarks |
+  </Tab>
+  <Tab title="Custom statuses">
+    Your admin can add or customise lead statuses in **Settings → Masters → Lead Statuses**. Custom statuses stack on top of the defaults and appear in all status dropdowns and filters across the leads module.
+
+    To add a custom status, go to **Settings → Masters → Lead Statuses** and click **New Status**. Set a code (used internally), a display label, and a sort order. Mark it **Active** and save — it immediately appears in the leads workflow.
+  </Tab>
+</Tabs>
+
+## Taking action on a lead
+
+Open any lead by clicking its row in the leads list. The lead detail page shows the full customer profile, linked order, IVR call (if any), assignment history, follow-up schedule, and a chronological activity log.
+
+Use the **Actions** panel on the right to move the lead forward. Hitayu routes your action to `POST /leads/{lead}/action` with the appropriate permissions check before saving.
+
+<Steps>
+  <Step title="Open the lead detail page">
+    Click any lead row in the list. The detail page loads all related data: customer info, order items, past follow-ups, and the full activity timeline.
+  </Step>
+  <Step title="Choose an action">
+    Select from the available actions in the Actions panel. The options shown depend on your role permissions.
+  </Step>
+  <Step title="Fill in required fields">
+    Each action has its own inputs — for example, **Follow Up** requires a date, and **Cancel** requires a remark.
+  </Step>
+  <Step title="Save the action">
+    Click **Save**. Hitayu updates the lead status, logs the activity, and (where applicable) triggers downstream steps like generating a payment link or converting to an order.
+  </Step>
+</Steps>
+
+### Available actions and their effects
+
+<CardGroup cols={2}>
+  <Card title="Payment Link" icon="link">
+    Generates a PayU payment link for the full lead amount and updates the lead status to `payment_pending`. Use this when the customer is ready to pay and you want to send them a direct checkout URL.
+  </Card>
+  <Card title="Pay Later" icon="calendar">
+    Marks payment status as `pay_later`. The lead remains open and surfaces in the Payment Pending segment for future follow-up.
+  </Card>
+  <Card title="Partial Payment" icon="percent">
+    Records a partial payment amount and updates payment status to `partial_paid`. A PayU link for the partial amount can be generated if needed.
+  </Card>
+  <Card title="Follow Up" icon="phone-arrow-up-right">
+    Sets a follow-up date and moves the lead to `follow_up` status. The lead reappears in the Follow-ups segment on the scheduled date.
+  </Card>
+  <Card title="Reminder" icon="bell">
+    Similar to Follow Up — adds a reminder timestamp to the lead without changing its current status. Use this for quick nudges alongside an existing follow-up.
+  </Card>
+  <Card title="Complete Follow-up" icon="check">
+    Marks the most recent open follow-up as completed. Use this after you've had the callback conversation before recording the final outcome.
+  </Card>
+  <Card title="Reassign" icon="arrow-right-arrow-left">
+    Transfers ownership of the lead to a different agent. Requires the `leads.assign` permission. The previous assignment is deactivated and the new one is logged in the assignment history.
+  </Card>
+  <Card title="Convert to Order" icon="cart-shopping">
+    Converts the lead to a confirmed order. If no order exists yet, Hitayu creates one using the product, quantity, and pricing stored on the lead. The lead status moves to `converted` and a `converted_at` timestamp is recorded.
+  </Card>
+  <Card title="Add Note" icon="note-sticky">
+    Logs a free-text note on the lead's activity timeline without changing any status. Use this for internal comments that don't warrant a full action.
+  </Card>
+  <Card title="Reject / Cancel" icon="xmark">
+    Closes the lead permanently. Choose **Reject** for a customer who declined, or **Cancel** for an order-level cancellation. Both require a remark. Requires the `leads.cancel` permission.
+  </Card>
+</CardGroup>
+
+## Lead assignments and round-robin distribution
+
+When a new lead arrives (from Shopify, IVR, or webhook), Hitayu automatically assigns it to an eligible agent using **round-robin logic**:
+
+- Hitayu looks at the most recently assigned lead across all agents.
+- It picks the next agent in ID order — wrapping back to the first agent after the last one.
+- Eligible agents are those with the `sales`, `sales_team`, or `admin` role, or with the `leads.assign` permission.
+
+You can also **manually reassign** any lead to a specific agent using the **Reassign** action. Every assignment — automatic or manual — is recorded in the lead's assignment history with a timestamp and the actor who triggered it.
+
+<Info>
+  Hitayu tracks **lead-to-order conversion rates** automatically. When you use the **Convert to Order** action, the lead's `converted_at` timestamp is recorded and linked to the order. Your team lead can view conversion stats per agent and per source from the CRM Dashboard's lead stats panel, which shows totals for new, assigned, follow-up, payment pending, converted, and rejected leads in real time.
+</Info>
+
+## Activity log
+
+Every change to a lead is written to the **Activity Log** at the bottom of the lead detail page. This includes:
+
+- Lead created or updated
+- Agent assigned or reassigned
+- Follow-up added, reminded, or completed
+- Payment link sent
+- Pay later or partial payment marked
+- Notes added
+- Lead converted, rejected, or cancelled
+
+Each entry shows the event type, a description, the agent who triggered it, and the exact timestamp. The activity log is append-only — nothing is ever deleted — giving you a complete, auditable history of every interaction.
