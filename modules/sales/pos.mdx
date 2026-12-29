@@ -1,0 +1,62 @@
+---
+title: "Point of Sale"
+description: "The shop billing counter: quick bills, bills put on hold, receipts, returns and closing the counter at the end of the day."
+---
+
+
+## What it is
+
+The shop billing counter: quick bills, bills put on hold, receipts, returns and closing the counter at the end of the day.
+
+## In detail
+
+Online counter billing, held bills, receipts, returns and outlet day close.
+
+<Info>
+**Where to find it:** Customers & Sales → Counter
+</Info>
+
+## Settings
+
+The company can choose **17 settings** for this feature in **Control Center → Point of Sale → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Counter and bills" icon="sliders">
+    How a bill is priced, numbered and paid at the counter. Every figure is worked out on the server again when a bill is saved.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Bill number format** | Each register has its own series. Tokens: &#123;CODE&#125; the register code · &#123;FY&#125; 26-27 · &#123;YYYY&#125; · &#123;YY&#125; · &#123;MM&#125; · &#123;SEQ&#125; running number (restarts each financial year). The invoice keeps the legal entity's own number as well. | Text | &#123;CODE&#125;/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Digits in the running number** | **Allowed:** 1 to 5 | Number | 5 |
+    | **Counter prices include tax** | Shop prices are what the customer pays; the tax is taken out of them on the invoice. | On / off | On |
+    | **Round the bill total** | **Choices:** Do not round · To the nearest whole amount · Up · Down | Pick one | To the nearest whole amount |
+    | **Never bill above MRP** | The counter bills at the product price or the MRP, whichever is lower; with batches, the lowest MRP of the batches the bill takes. | On / off | Off |
+    | **Largest line discount a cashier may give (%)** | Above it the bill is refused unless the cashier holds the right to override discounts.<br />**Allowed:** 0 to 100 | Number | 10 |
+    | **Payment modes** | One per line as key\|Label\|kind. Kind is cash, card, upi, aggregator or other. Only the cash kind counts in the drawer; an aggregator (Zomato, Swiggy) is money the aggregator owes you. | Long text | cash\|Cash\|cash card\|Card\|card upi\|UPI\|upi |
+    | **Allow holding a bill** | A held bill moves no stock and has no number until it is billed. | On / off | On |
+    | **Name of a held bill** | For example KOT or Parked. | Text | Held bills |
+
+  </Accordion>
+  <Accordion title="Day open and close" icon="sliders">
+    Each register opens with a cash float and closes with a counted drawer.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **A day must be open to bill** | — | On / off | On |
+    | **Cash difference accepted without approval** | A bigger difference between counted and expected cash waits for a second person to approve it.<br />**Allowed:** 0 to 1000000 | Number | 0 |
+
+  </Accordion>
+  <Accordion title="Receipt" icon="sliders">
+    The printed bill. The seller's name, address and tax number come from the register's legal entity.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Paper roll** | The width of the roll in the receipt printer. Bills are laid out to fit it, on the counter, from Last Invoice and in the PDF.<br />**Choices:** 58 mm thermal roll · 75 mm thermal roll · 80 mm thermal roll · Another width (type it below) | Pick one | 80 mm thermal roll |
+    | **Roll width (mm)** | Between 40 and 120 mm. Measure the roll, not the printed strip.<br />**Allowed:** 40 to 120<br />*Shown only when* *Paper roll* is Another width (type it below) | Number | 80 |
+    | **Side margin (mm)** | Space kept free at each edge. Raise it if the right edge of the bill is cut off; most printers cannot print the full roll width.<br />**Allowed:** 0 to 10 | Number | 3 |
+    | **Text size (px)** | Make it smaller for a 58 mm roll with long item names, larger for an 80 mm roll that looks too small. In the browser's print window choose the receipt printer and set margins to None.<br />**Allowed:** 9 to 18 | Number | 12 |
+    | **Footer line** | — | Text | Thank you. Please visit again. |
+    | **Open the receipt for printing after every bill** | — | On / off | Off |
+
+  </Accordion>
+</AccordionGroup>

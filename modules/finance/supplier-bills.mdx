@@ -1,0 +1,47 @@
+---
+title: "Supplier Bills & Payments"
+description: "Supplier invoices checked against the purchase order and goods received ('three-way match'); a difference needs approval. Payments to suppliers above a…"
+---
+
+
+## What it is
+
+Supplier invoices checked against the purchase order and goods received ("three-way match"); a difference needs approval. Payments to suppliers above a limit need a second approver.
+
+## In detail
+
+Supplier invoices entered against purchase orders and goods receipts (three-way match within a tolerance, a second person approves a variance), payments to suppliers with a second approver above a limit, and what is owed by due date. Posted bills are never edited or deleted.
+
+<Info>
+**Where to find it:** Finance & Accounts → Supplier Bills, Recurring bills, Supplier Payments, Payables
+</Info>
+
+<Note>**Needs first:** Suppliers. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **7 settings** for this feature in **Control Center → Supplier Bills & Payments → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Bills" icon="sliders">
+    How supplier bills are numbered and checked against the purchase order and goods receipt.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Recurring bills** | Off: the Recurring bills screen is not offered. | On / off | On |
+    | **Our voucher number format** | Given when a bill is posted. The supplier's own invoice number is kept as entered. | Text | BILL/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Digits in the running number** | **Allowed:** 1 to 8 | Number | 4 |
+    | **Debit note number format** | Given to a debit note raised to a supplier on a posted bill. | Text | SDN/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Days until payment is due** | Used when a bill has no due date of its own.<br />**Allowed:** 0 to 365 | Number | 30 |
+    | **Match tolerance (%)** | A bill may exceed the goods received or the PO price by this much. More than that needs a second person to approve before it is posted.<br />**Allowed:** 0 to 50 | Number | 2 |
+
+  </Accordion>
+  <Accordion title="Payments" icon="sliders">
+    Money paid to suppliers.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Payments above this amount need a second approver** | 0 means every payment needs a second person.<br />**Allowed:** 0 to 999999999 | Number | 50000 |
+
+  </Accordion>
+</AccordionGroup>

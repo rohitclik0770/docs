@@ -1,0 +1,57 @@
+---
+title: "AMC Contracts"
+description: "Annual Maintenance Contracts per customer or unit: dates, cover, response time, visits included and used, and renewals due. The year's visits can be…"
+---
+
+
+## What it is
+
+Annual Maintenance Contracts per customer or unit: dates, cover, response time, visits included and used, and renewals due. The year's visits can be booked when the contract is made.
+
+## In detail
+
+Annual maintenance contracts per customer or installed unit: dates, type of cover, response time, visits included and used, renewals due. Optionally the year's visits are booked when the contract is made, and the value is split into instalments by billing cycle, each paid by a customer receipt in Finance. No invoice is raised from here.
+
+<Info>
+**Where to find it:** Service & Support → AMC Contracts
+</Info>
+
+## Settings
+
+The company can choose **13 settings** for this feature in **Control Center → AMC Contracts → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Cover" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Contract types** | One per line, e.g. "Comprehensive (parts + labour)". Empty: no type on the contract. | Long text | Blank |
+    | **List warranties with the contracts** | One list of AMC and warranty contracts with a Type filter (needs Warranty Management on). | On / off | Off |
+    | **Default response time (hours)** | 0 = not stated.<br />**Allowed:** 0 to 720 | Number | 0 |
+
+  </Accordion>
+  <Accordion title="Visits" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Book the year's visits when a contract is made** | Visits are spread evenly over the term at the time below, for the technician chosen on the contract. | On / off | Off |
+    | **Book visits before a technician is chosen** | Without a technician on the contract or the unit, the visits are booked as "Not assigned"; choose the technician later in the planner.<br />*Shown only when* *Book the year's visits when a contract is made* is On | On / off | Off |
+    | **Visits a year to choose from** | — | Text | 4, 6, 12, 24 |
+    | **Time of a booked visit** | 24-hour, e.g. 10:00. | Text | 10:00 |
+
+  </Accordion>
+  <Accordion title="Payment schedule" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Split the value into instalments** | By the billing cycle chosen on the contract. An instalment is paid by recording a customer receipt (Finance, same approval as the ledger); no invoice is raised. | On / off | Off |
+    | **Default billing cycle** | **Choices:** Monthly · Quarterly · Half-yearly · Yearly | Pick one | Yearly |
+
+  </Accordion>
+  <Accordion title="Renewal reminders" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Remind before a contract ends** | Checked every morning. Each reminder is sent once; a contract already renewed or cancelled is skipped. | On / off | Off |
+    | **Days before the end date** | Comma-separated, e.g. 30, 7, 3, 0 (0 = on the last day). | Text | 30, 7, 3, 0 |
+    | **Tell the person who made the contract (bell)** | — | On / off | On |
+    | **Message the customer** | Through Communications → Notification Rules, event "AMC ending soon": nothing is sent until a channel is connected and that rule is on. | On / off | Off |
+
+  </Accordion>
+</AccordionGroup>

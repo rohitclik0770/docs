@@ -1,0 +1,44 @@
+---
+title: "Order Outcomes & Timeline"
+description: "What happened after a call with the customer: paid now, part payment, pay on delivery (COD), follow up later, cancelled or rejected by the customer,…"
+---
+
+
+## What it is
+
+What happened after a call with the customer: paid now, part payment, pay on delivery (COD), follow up later, cancelled or rejected by the customer, with remarks. Every step is kept on a timeline.
+
+## In detail
+
+What happens to an order after a call or review: pay now, part payment, pay later (COD), follow-up, cancel or customer-rejected with remarks, back to pending, resend the payment link, call the customer. Every action and status change is kept on the order timeline. Order segments with counts, bulk cancel of abandoned orders and a customer history search.
+
+<Info>
+**Where to find it:** Customers & Sales → Customer history
+</Info>
+
+<Note>**Needs first:** Sales Orders, Order Ownership & Follow-up. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **4 settings** for this feature in **Control Center → Order Outcomes & Timeline → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Pay later (COD)" icon="sliders">
+    A cash-on-delivery order carries return cost, so a person may check it before the courier gets it.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Offer "Pay later (COD)" on an order** | Off for a business that does not collect payment on its orders (the Sales type without Finance): the order keeps its timeline, follow-up and cancel actions. | On / off | On |
+    | **A COD order must be confirmed before it goes to the courier** | On: "Pay later" parks the order as COD awaiting confirmation; a second action confirms it. Off: it is confirmed straight away.<br />*Shown only when* *Offer "Pay later (COD)" on an order* is On | On / off | On |
+    | **Send a confirmed COD order to the courier by itself** | Needs Courier Integration. Off: use the courier card on the order.<br />*Shown only when* *Offer "Pay later (COD)" on an order* is On | On / off | On |
+
+  </Accordion>
+  <Accordion title="Abandoned orders" icon="sliders">
+    An unpaid, non-COD order nobody followed up for a while counts as abandoned and can be cancelled in bulk.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Abandoned after (hours)** | Unpaid orders older than this, with no follow-up set in the future and not parked.<br />**Allowed:** 1 to 8760 | Number | 24 |
+
+  </Accordion>
+</AccordionGroup>

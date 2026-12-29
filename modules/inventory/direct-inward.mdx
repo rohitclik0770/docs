@@ -1,0 +1,42 @@
+---
+title: "Direct Inward (no PO)"
+description: "Receive goods without a purchase order. A reason and a second person's approval are needed."
+---
+
+
+## What it is
+
+Receive goods without a purchase order. A reason and a second person's approval are needed.
+
+## In detail
+
+Goods received without a purchase order: a reason and a second person approval are required, then the stock is posted like any goods receipt.
+
+<Info>
+**Where to find it:** Inventory & Warehouse → Direct Inward
+
+**New button:** *New Direct Inward*, also in the **+ Create** menu
+</Info>
+
+<Note>**Needs first:** Stock Overview. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **2 settings** for this feature in **Control Center → Direct Inward (no PO) → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Approval" icon="sliders">
+    Whether goods received without a purchase order wait for a second person before the stock is added.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Approval before stock is added** | With None the goods are posted at once (goods receipt, stock ledger and audit log as usual) and the reason is optional.<br />**Choices:** Required: another person approves, and a reason is needed · None: stock is added as soon as it is saved | Pick one | Required: another person approves, and a reason is needed |
+
+  </Accordion>
+  <Accordion title="Numbering" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Direct inward number format** | Use &#123;FY&#125; for the financial year and &#123;SEQ&#125; for the running number. | Text | DIN/&#123;FY&#125;/&#123;SEQ&#125; |
+
+  </Accordion>
+</AccordionGroup>

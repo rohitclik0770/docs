@@ -1,0 +1,54 @@
+---
+title: "Specification Sheet"
+description: "For technical sales: add your own sections of technical details (such as size, power, options) and a **scope of work** that shows what you do and what…"
+---
+
+
+## What it is
+
+For technical sales: add your own sections of technical details (such as size, power, options) and a **scope of work** that shows what you do and what the customer does. It prints with the quote.
+
+## In detail
+
+A techno-commercial quotation: your own sections of technical fields (text, number, choice, tick list) and a scope-of-work list split between you and the customer, filled in on the quotation, kept with it as saved and printed on it. Installations can copy the matching fields to the units they hand over.
+
+<Note>**Needs first:** Quotations. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **12 settings** for this feature in **Control Center → Specification Sheet → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Specification" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Heading on the quotation** | — | Text | Technical specification |
+    | **Sections and fields** | A line "# Section" starts a section. Then one field per line: "Label \| type \| choices" — type text, number, select (choices separated by commas) or check (a tick box, printed as a list of what is included). | Long text | Blank |
+
+  </Accordion>
+  <Accordion title="Scope of work" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Scope items** | One per line as "Item \| ours" or "Item \| customer" (who does it by default). Each quotation can change it. | Long text | Blank |
+    | **Our column** | — | Text | Our scope |
+    | **Customer column** | — | Text | Customer scope |
+
+  </Accordion>
+  <Accordion title="Commercial terms" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Payment stages** | One stage per line, e.g. "Advance with Purchase Order". Each quotation gives each stage its share; printed only, nothing is invoiced from it. | Long text | Blank |
+    | **Payment presets** | One per line as shares of the stages, e.g. "40 / 50 / 10". The first one fills a new quotation. | Long text | Blank |
+    | **Other terms** | One per line as "Term \| choice; choice; …", e.g. "Delivery \| Within 30–35 days; Within 45–60 days". The first choice fills a new quotation; a term without choices is free text, "Term \| = text" gives it a starting text. | Long text | Blank |
+    | **A quotation can name its own signatory and bank details** | Empty on the quotation: the ones in Quotations → Printed document are printed. | On / off | Off |
+    | **Covering letter** | Printed under the subject. Tokens: &#123;contact&#125;, &#123;customer&#125;, &#123;count&#125; (in words, e.g. "one (01)"), &#123;units&#125;, &#123;city&#125;, &#123;state&#125;. Each quotation can write its own instead. Empty: no letter. | Long text | Blank |
+
+  </Accordion>
+  <Accordion title="Where it is used" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Print on the quotation / proforma** | — | On / off | On |
+    | **Fill installed units from it at handover** | Fields whose label matches a specification field of the installed unit (e.g. "Stops") are copied to each unit an installation hands over. | On / off | On |
+
+  </Accordion>
+</AccordionGroup>

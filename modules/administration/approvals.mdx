@@ -1,0 +1,42 @@
+---
+title: "Approvals"
+description: "Decide which actions need a second person (stock adjustment, price override, discount, cancellation, large payment), who approves them and above what…"
+---
+
+
+## What it is
+
+Decide which actions need a second person (stock adjustment, price override, discount, cancellation, large payment), who approves them and above what amount. Requests wait in one inbox. Admins do not need a second approval.
+
+## In detail
+
+Say which actions need a second person (a stock adjustment, a price override, a discount, a cancellation, a large payment), who approves them and above what amount. Requests wait in one inbox with who asked, who decided, why and when. Replaces e-mailed OTPs and shared passwords; the author never approves their own request.
+
+<Info>
+**Where to find it:** Administration & Access → Approvals Inbox, Approval Rules
+</Info>
+
+## Settings
+
+The company can choose **4 settings** for this feature in **Control Center → Approvals → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Who may decide" icon="sliders">
+    Whether the person who asked may also decide, for every approval in the workspace (counts, adjustments, direct inward, returns, refunds, cash differences, expenses).
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **A second person must decide** | On: the person who asked can never decide their own request. Off: anyone holding the approve right may decide their own request (each decision is still recorded with who and when). | On / off | On |
+    | **Administrators need no approval** | On: what an administrator does goes ahead at once, and they may decide their own requests (each action is still recorded with who and when). Everyone else still follows the approval rules. | On / off | On |
+
+  </Accordion>
+  <Accordion title="Inbox" icon="sliders">
+    How the approvals inbox treats requests that wait.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Mark a request as waiting too long after (days)** | Only changes how the request is shown; it never approves or expires by itself.<br />**Allowed:** 1 to 90 | Number | 3 |
+    | **Ask for a note on approval too** | A rejection always needs a reason. Switch this on to ask for a note when approving as well. | On / off | Off |
+
+  </Accordion>
+</AccordionGroup>

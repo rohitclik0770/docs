@@ -1,0 +1,38 @@
+---
+title: "Customer Tax & Controls"
+description: "The customer's GST type and number history, a manual 'stop credit' block, minimum shelf life, whether part deliveries are allowed, and approval before…"
+---
+
+
+## What it is
+
+The customer's GST type and number history, a manual "stop credit" block, minimum shelf life, whether part deliveries are allowed, and approval before a new customer's first order. A manager can override a block, and the reason is recorded.
+
+## In detail
+
+GST registration type, LUT number and the GSTIN history with the date each took effect; a manual credit block, minimum shelf life, partial delivery, and customers that wait for approval before their first order. A block can be overridden by someone with the right, and that is recorded.
+
+<Info>
+**Where to find it:** Customers & Sales → Pending Customers
+</Info>
+
+<Note>**Needs first:** Customers. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **2 settings** for this feature in **Control Center → Customer Tax & Controls → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="GST details" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **A registered customer must have a GSTIN** | Off: the GSTIN is optional. A GSTIN that is entered is always checked for the right shape. | On / off | Off |
+
+  </Accordion>
+  <Accordion title="Giving a customer a new order" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **A customer over the credit limit or overdue** | Block: a new order from the back office is refused unless someone with the credit override right goes ahead, and that is recorded. A customer blocked by hand, or awaiting approval, is always refused.<br />**Choices:** Warn only · Block the order | Pick one | Warn only |
+
+  </Accordion>
+</AccordionGroup>

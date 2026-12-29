@@ -1,0 +1,174 @@
+---
+title: "Quotations"
+description: "Make a price offer for a customer. Totals, tax and discounts work themselves out as you type; you print or e-mail it, and later turn it into a proforma…"
+---
+
+
+## What it is
+
+Make a price offer for a customer. Totals, tax and discounts work themselves out as you type; you print or e-mail it, and later turn it into a proforma invoice or an order with one click.
+
+## In detail
+
+One workspace for quotations and proforma invoices: builder, live totals, print, convert to PI and order.
+
+<Info>
+**Where to find it:** Customers & Sales → Quotations
+
+**New button:** *New Quotation*, also in the **+ Create** menu
+</Info>
+
+## Settings
+
+The company can choose **73 settings** for this feature in **Control Center → Quotations → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="List layout" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Quotations list** | Side by side on a laptop or desktop; a phone always shows the list and opens a quotation on its own page.<br />**Choices:** A table, each quotation on its own page · A list on the left, the open quotation beside it | Pick one | A table, each quotation on its own page |
+
+  </Accordion>
+  <Accordion title="Columns" icon="sliders">
+    What the item table shows on screen and on the printed quotation / proforma.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Product category** | — | On / off | On |
+    | **HSN / SAC code** | — | On / off | On |
+    | **Product code / barcode** | — | On / off | Off |
+    | **Product description** | — | On / off | On |
+    | **Product image** | — | On / off | Off |
+    | **Discount column** | *Shown only when* *Line discount* is Percentage (%) or Amount per unit | On / off | On |
+    | **Tax rate and tax amount per line** | — | On / off | On |
+    | **Line remarks** | — | On / off | Off |
+    | **Specifications under each product** | Each product’s own fields (e.g. rating, phase, voltage) and specification lines, listed under its name. | On / off | Off |
+
+  </Accordion>
+  <Accordion title="Prices & discounts" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Prices are entered** | **Choices:** Including tax (tax is worked out of the price) · Excluding tax (tax is added on top) | Pick one | Including tax (tax is worked out of the price) |
+    | **Starting price of a product** | **Choices:** Customer / dealer price (price lists, customer prices) · Product list price | Pick one | Customer / dealer price (price lists, customer prices) |
+    | **Sales staff may change the unit price** | — | On / off | On |
+    | **Line discount** | **Choices:** Percentage (%) · Amount per unit · No line discount | Pick one | Percentage (%) |
+    | **Second discount (%) on top of the first** | Trade + scheme discount, applied one after the other.<br />*Shown only when* *Line discount* is Percentage (%) or Amount per unit | On / off | Off |
+    | **Maximum line discount (%)** | **Allowed:** 0 to 100<br />*Shown only when* *Line discount* is Percentage (%) | Number | 100 |
+    | **Overall discount (%) on the whole document** | — | On / off | Off |
+    | **Decimal places for amounts** | **Allowed:** 0 to 4 | Number | 2 |
+
+  </Accordion>
+  <Accordion title="Tax" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **GST presentation** | **Choices:** CGST + SGST within the home state, IGST outside it · Always IGST · One "GST" line | Pick one | CGST + SGST within the home state, IGST outside it |
+    | **Home state** | Leave blank to take it from the company GSTIN in Company Settings.<br />*Shown only when* *GST presentation* is CGST + SGST within the home state, IGST outside it | Text | Blank |
+    | **Ask for the buyer's state on the quote** | When neither the customer nor the chosen address has a state, the quote asks for it (and saves it on the customer), so CGST + SGST or IGST is right from the first quote.<br />*Shown only when* *GST presentation* is CGST + SGST within the home state, IGST outside it | On / off | Off |
+    | **Cess per product** | Uses the cess rate of the product master. | On / off | Off |
+
+  </Accordion>
+  <Accordion title="Charges" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Freight** | **Choices:** Amount added to the total · Terms only (e.g. "Extra on actual basis") · Not used | Pick one | Amount added to the total |
+    | **GST on freight** | *Shown only when* *Freight* is Amount added to the total | On / off | Off |
+    | **GST rate on freight (%)** | **Allowed:** 0 to 28<br />*Shown only when* *GST on freight* is On | Number | 18 |
+    | **TCS** | **Choices:** Amount · Percentage of the invoice value · Not used | Pick one | Amount |
+    | **TCS rate (%)** | **Allowed:** 0 to 10<br />*Shown only when* *TCS* is Percentage of the invoice value | Number | 0.1 |
+    | **Bank charges** | For export / foreign-currency quotations. | On / off | Off |
+    | **Round the grand total to the nearest rupee** | — | On / off | On |
+
+  </Accordion>
+  <Accordion title="Currency" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Default currency** | — | Text | INR |
+    | **Quote in other currencies** | — | On / off | Off |
+    | **Currencies offered** | Comma separated ISO codes.<br />*Shown only when* *Quote in other currencies* is On | Text | INR,USD,EUR |
+
+  </Accordion>
+  <Accordion title="Workflow" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Quotation requests from leads** | Leads marked "quote requested" wait in the Requested list. | On / off | On |
+    | **Quotation valid for (days)** | **Allowed:** 0 to 365 | Number | 15 |
+    | **Convert quotations to proforma invoices** | — | On / off | On |
+    | **Convert proforma invoices to sales orders** | *Shown only when* *Convert quotations to proforma invoices* is On | On / off | On |
+    | **When a proforma becomes an order, the lead …** | **Choices:** moves to the won stage automatically · must already be in a won stage · is left as it is<br />*Shown only when* *Convert proforma invoices to sales orders* is On | Pick one | moves to the won stage automatically |
+    | **Mark quotations as lost** | — | On / off | On |
+
+  </Accordion>
+  <Accordion title="Sold quotations and stock" icon="sliders">
+    A user marks a quotation sold: the stock of its products goes out. Cancelling a sold quotation puts it back.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Import quotations from a file (for example from Tally)** | — | On / off | Off |
+    | **Quotations can be marked sold** | — | On / off | Off |
+
+  </Accordion>
+  <Accordion title="Proforma approval" icon="sliders">
+    An approver checks each proforma invoice before it can become a sales order.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Proforma invoices need approval before conversion to order** | Approvers approve or reject (with a reason) from the "Awaiting approval" list; Convert to order stays locked until approved. | On / off | Off |
+    | **Approver roles** | Leave roles and users empty to let anyone with the "Approve Quotations / PI" action approve.<br />**Choices:** Admin · Vice President · Sales manager · Sales coordinator · Sales executive · Staff<br />*Shown only when* *Proforma invoices need approval before conversion to order* is On | Pick several | Blank |
+    | **Approver users** | *Shown only when* *Proforma invoices need approval before conversion to order* is On | Pick several, from your users | Blank |
+    | **A reason is required to reject** | *Shown only when* *Proforma invoices need approval before conversion to order* is On | On / off | On |
+    | **Editing an approved proforma needs approval again** | *Shown only when* *Proforma invoices need approval before conversion to order* is On | On / off | On |
+
+  </Accordion>
+  <Accordion title="Revisions" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Revise quotations as new versions** | Revise copies the quotation into the next version; earlier versions stay read-only in the version history. | On / off | On |
+    | **Revision number suffix** | Added to the quotation / proforma number of each revision. &#123;N&#125; = revision number (2, 3…).<br />*Shown only when* *Revise quotations as new versions* is On | Text | -R&#123;N&#125; |
+
+  </Accordion>
+  <Accordion title="Sharing" icon="sliders">
+    Send the document link by e-mail or WhatsApp. Tokens: &#123;title&#125; &#123;number&#125; &#123;customer&#125; &#123;amount&#125; &#123;link&#125; &#123;company&#125; &#123;sender&#125; &#123;valid_until&#125;.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Share by e-mail** | — | On / off | On |
+    | **How the e-mail goes out** | Sent by the ERP: from the workspace's address, with the company's logo and a View button; recorded in the quotation's activity.<br />**Choices:** Opens the user's own mail app · Sent by the ERP in the company layout<br />*Shown only when* *Share by e-mail* is On | Pick one | Opens the user's own mail app |
+    | **Share on WhatsApp** | — | On / off | On |
+    | **Country code for 10-digit mobiles** | *Shown only when* *Share on WhatsApp* is On | Text | 91 |
+    | **Customer can accept or decline online** | The shared link shows Accept / Decline with a signature. A response orders nothing: your team reviews it and converts the quotation as usual. | On / off | On |
+    | **Document link valid for (days)** | 0 = the link never expires. The link opens the document without signing in.<br />**Allowed:** 0 to 365 | Number | 30 |
+    | **E-mail subject** | *Shown only when* *Share by e-mail* is On | Text | &#123;title&#125; &#123;number&#125; from &#123;company&#125; |
+    | **Message** | — | Long text | Dear &#123;customer&#125;,  Please find our &#123;title&#125; &#123;number&#125; for &#123;amount&#125;. View or download: &#123;link&#125;  Regards, &#123;sender&#125; &#123;company&#125; |
+
+  </Accordion>
+  <Accordion title="Numbering" icon="sliders">
+    Tokens: &#123;FY&#125; financial year (26-27), &#123;YYYY&#125; year, &#123;MM&#125; month, &#123;SEQ&#125; running number (restarts each financial year).
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Quotation number** | — | Text | QT/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Proforma invoice number** | — | Text | PI/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Digits in the running number** | **Allowed:** 1 to 8 | Number | 4 |
+
+  </Accordion>
+  <Accordion title="Printed document" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Quotation title** | — | Text | Quotation |
+    | **Proforma title** | — | Text | Proforma Invoice |
+    | **Company logo** | — | On / off | On |
+    | **Sales person and contact** | — | On / off | On |
+    | **Amount in words** | — | On / off | On |
+    | **Bank details** | — | On / off | Off |
+    | **Bank details** | Bank, account name and number, IFSC, branch.<br />*Shown only when* *Bank details* is On | Long text | Blank |
+    | **Default terms & conditions** | Pre-filled on new quotations; editable per quotation. | Long text | Blank |
+    | **Terms templates** | Named sets of terms (e.g. "Export", "Government tender") picked in the quotation builder. | Ready texts | Blank |
+    | **Payment and delivery terms** | Short "Payment" and "Delivery" lines in the builder and on the document. | On / off | On |
+    | **Signature block** | — | On / off | On |
+    | **Signature caption** | *Shown only when* *Signature block* is On | Text | Authorised Signatory |
+    | **Signatory name** | The person who signs off quotations, printed under the caption. Empty: not printed.<br />*Shown only when* *Signature block* is On | Text | Blank |
+    | **Signatory phone** | *Shown only when* *Signature block* is On | Text | Blank |
+    | **Footer note** | — | Text | This is a computer generated document. |
+
+  </Accordion>
+</AccordionGroup>

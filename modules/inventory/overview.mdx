@@ -1,0 +1,128 @@
+---
+title: "Inventory & Warehouse"
+description: "What you have, where it is, and every movement in and out."
+icon: "boxes-stacked"
+sidebarTitle: "Overview"
+---
+
+
+<Info>**Who uses it:** Store keepers, warehouse staff, branch staff and managers who approve stock changes.</Info>
+
+## How it works
+
+<Steps>
+  <Step title="Set up warehouses and the racks or bins inside them, and the products with…">
+    Set up **warehouses** and the racks or bins inside them, and the **products** with their units.
+  </Step>
+  <Step title="Enter opening stock once when you start" />
+  <Step title="Stock comes in through goods receipts, purchase entries, returns and production">
+    It goes out through deliveries, transfers and issues. Every movement is in the **stock ledger**.
+  </Step>
+  <Step title="Move goods between places with a stock transfer">
+    The receiving place confirms what actually arrived.
+  </Step>
+  <Step title="Count stock regularly (count schedules / stock counts)">
+    Only the differences change stock, after approval.
+  </Step>
+  <Step title="Damaged goods go to defective / scrap stock">
+    Small corrections are **manual adjustments** with a reason and approval.
+  </Step>
+  <Step title="Watch low stock alerts and hand the suggested quantities to Procurement" />
+</Steps>
+
+## Features
+
+This module has **26 features**. Each one can be switched on or off in the Control Center.
+
+### Inventory
+
+<CardGroup cols={2}>
+  <Card title="Stock Overview" href="/modules/inventory/stock">
+    Current stock in each warehouse. Changes are protected by a one-time code (OTP).
+  </Card>
+  <Card title="Products & Variants" href="/modules/inventory/products">
+    Your product list with categories, sub-categories and units (piece, kg, litre …). Sizes or colours can be variants.
+  </Card>
+  <Card title="Barcode Labels" href="/modules/inventory/barcode-labels">
+    Print stickers with name, code, MRP and a barcode. Printing never changes stock.
+  </Card>
+  <Card title="Stock Transfers" href="/modules/inventory/transfers">
+    Move goods from one warehouse or rack to another, issue samples, and make delivery challans. A transfer can also turn one item into another, such…
+  </Card>
+  <Card title="Direct Outward" href="/modules/inventory/direct-outward">
+    Send goods to a customer without an order, such as samples or replacements, with a challan.
+  </Card>
+  <Card title="Purchase Entry" href="/modules/inventory/purchase-entry">
+    Type in a supplier's bill as the goods arrive and the stock goes up at once, with batch, expiry and MRP. Useful for shops and pharmacies that do…
+  </Card>
+  <Card title="Direct Inward (no PO)" href="/modules/inventory/direct-inward">
+    Receive goods without a purchase order. A reason and a second person's approval are needed.
+  </Card>
+  <Card title="Direct Purchase Return" href="/modules/inventory/direct-purchase-return">
+    Send goods back to a supplier without a PO or GRN, with a printable return note.
+  </Card>
+  <Card title="Direct Sale Return" href="/modules/inventory/direct-sale-return">
+    Take goods back from a customer without an order or invoice. Good items go back on sale; damaged ones go to the defective list.
+  </Card>
+  <Card title="Receive Stock Transfers" href="/modules/inventory/transfer-receipts">
+    Goods "in transit" wait until the receiving place confirms them, in full or with short or damaged quantities. Differences go back to the sender,…
+  </Card>
+  <Card title="Returns to Main Warehouse" href="/modules/inventory/outlet-returns">
+    A branch asks to send expired or damaged goods back. They leave the branch only when the main warehouse accepts them.
+  </Card>
+  <Card title="Stock Adjustments" href="/modules/inventory/stock-counts">
+    Count a warehouse. Only the differences change stock, and only after someone with the right approves the count. A posted count is reversed, never…
+  </Card>
+  <Card title="Defective & Scrap Stock" href="/modules/inventory/scrap">
+    Move damaged goods out of saleable stock and keep track of scrap.
+  </Card>
+  <Card title="Stock Ledger" href="/modules/inventory/stock-ledger">
+    Every movement of an item at a place, with the balance after each one and a link to the document that caused it. It is the full history of your stock.
+  </Card>
+  <Card title="Batch, Expiry & Serial Tracking" href="/modules/inventory/batch-serial">
+    Follow batches (with expiry dates) and serial numbers through receipts, sales, returns and recalls. When the system picks a batch, the one that…
+  </Card>
+  <Card title="Count Schedules" href="/modules/inventory/count-schedules">
+    Make a count sheet for a warehouse or rack every few days and hand it to a counter. The schedule itself never changes stock.
+  </Card>
+  <Card title="Put-away" href="/modules/inventory/putaway">
+    Goods that just arrived wait as "unplaced" until someone puts them on a rack. The total does not change; every move is recorded.
+  </Card>
+  <Card title="Manual Stock Adjustments" href="/modules/inventory/stock-adjustments">
+    Correct one item at one place (found, damaged, expired, lost) with a reason. A second person approves before the stock changes; small changes can…
+  </Card>
+  <Card title="Stock Valuation" href="/modules/inventory/stock-valuation">
+    What your stock is worth: quantity × average cost, by item or by warehouse. For information only; it does not post to the accounts.
+  </Card>
+  <Card title="Opening Stock" href="/modules/inventory/opening-stock">
+    The starting quantity of each item when you begin using the system, entered once.
+  </Card>
+  <Card title="Stock Reservation" href="/modules/inventory/reservations">
+    Hold stock for confirmed orders without moving it, so you see Total, Reserved and Available. The hold is released if the order is cancelled.
+  </Card>
+</CardGroup>
+
+### Warehouse Operations
+
+<CardGroup cols={2}>
+  <Card title="Warehouses & Locations" href="/modules/inventory/warehouses">
+    Your warehouses and the places inside them: sub-stores, sections, racks and bins.
+  </Card>
+</CardGroup>
+
+### Insights
+
+<CardGroup cols={2}>
+  <Card title="Low Stock & Reorder Alerts" href="/modules/inventory/reorder">
+    Items at or below their reorder level, what is already on order and how much to buy. It buys nothing by itself; buying is done in Procurement.
+  </Card>
+  <Card title="Stock Ageing · shortcut" href="/modules/inventory/stock-ageing">
+    Stock on hand by how long it has been held (0–30, 31–60, 61–90, 91–180, over 180 days), first in first out, per item and place, with the value…
+  </Card>
+  <Card title="Serial Stock Ageing · shortcut" href="/modules/inventory/serial-ageing">
+    Serial units in stock by how long they have been held, in age bands set in Configure, with their value, slow-moving units and a one-step give out.…
+  </Card>
+  <Card title="Stock by Category · shortcut" href="/modules/inventory/stock-by-category">
+    Stock on hand grouped by category and sub-category (for example a brand and its series), with the value at purchase price, and every serial…
+  </Card>
+</CardGroup>

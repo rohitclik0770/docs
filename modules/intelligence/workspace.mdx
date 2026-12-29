@@ -1,0 +1,57 @@
+---
+title: "AI Workspace"
+description: "A daily business brief, a business health score, recommended actions and answers to questions such as 'who owes me the most?'. It only uses data the…"
+---
+
+
+## What it is
+
+A daily business brief, a business health score, recommended actions and answers to questions such as "who owes me the most?". It only uses data the person asking may see. **It recommends; it never makes changes by itself.**
+
+## In detail
+
+Daily business brief, business health score, recommended actions and answers to business questions from the data each user may see. It recommends; transactions stay with their screens, permissions and approvals.
+
+<Info>
+**Where to find it:** Clikoz Intelligence → Ask Clikoz Intelligence, Daily Business Brief, Business Health Score, Recommended Actions
+</Info>
+
+## Settings
+
+The company can choose **14 settings** for this feature in **Control Center → AI Workspace → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Business questions" icon="sliders">
+    The thresholds the built-in questions use. Each answer says which rule it applied.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **A customer is inactive after (days without an order)** | **Allowed:** 7 to 730 | Number | 60 |
+    | **Demand is averaged over the last (days)** | Used to work out how many days the current stock will last.<br />**Allowed:** 7 to 365 | Number | 30 |
+    | **Warn when stock covers fewer than (days)** | **Allowed:** 1 to 120 | Number | 7 |
+    | **Rows shown per answer** | **Allowed:** 5 to 100 | Number | 15 |
+
+  </Accordion>
+  <Accordion title="Business health score" icon="sliders">
+    The score is the weighted average of the parts the user can see. Set a weight to 0 to leave a part out.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Weight · sales momentum** | **Allowed:** 0 to 100 | Number | 30 |
+    | **Weight · pending work under control** | **Allowed:** 0 to 100 | Number | 30 |
+    | **Weight · orders dispatched on time** | **Allowed:** 0 to 100 | Number | 20 |
+    | **Weight · stock above reorder level** | **Allowed:** 0 to 100 | Number | 20 |
+    | **Healthy from (score)** | **Allowed:** 1 to 100 | Number | 75 |
+    | **Needs watching from (score)** | **Allowed:** 1 to 100 | Number | 50 |
+
+  </Accordion>
+  <Accordion title="Header assistant" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Assistant name** | The name the assistant introduces itself with. Empty: your company name followed by AI (e.g. Elevate Lifts AI).<br />**Allowed:** at most 40 | Text | Blank |
+    | **Reply language** | How the assistant talks. A question written in Hindi or another script is answered in that script.<br />**Choices:** Automatic (Hinglish for a company in India) · Hinglish · English · Same as the question | Pick one | Automatic (Hinglish for a company in India) |
+    | **Show the AI assistant icon in the header** | Opens a quick panel to ask a question without leaving the screen. | On / off | On |
+    | **Show pending work as notifications (bell)** | The Action Center items the user is responsible for. | On / off | On |
+
+  </Accordion>
+</AccordionGroup>

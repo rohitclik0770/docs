@@ -1,0 +1,64 @@
+---
+title: "Integrations & Compliance"
+description: "Connecting Clikoz to outside services and government checks."
+icon: "plug"
+sidebarTitle: "Overview"
+---
+
+
+<Info>**Who uses it:** The administrator or IT person.</Info>
+
+## How it works
+
+<Steps>
+  <Step title="Add a connection to a service (courier, payment gateway, WhatsApp, Shopify,…">
+    Add a **connection** to a service (courier, payment gateway, WhatsApp, Shopify, Masters India) with its keys. They are stored encrypted.
+  </Step>
+  <Step title="Test it">
+    From then on, calls are logged in **integration logs**.
+  </Step>
+  <Step title="Messages that services send back arrive in the webhook inbox and are…">
+    Messages that services send back arrive in the **webhook inbox** and are processed in the background.
+  </Step>
+  <Step title="To tell your own software about events, add an outbound webhook; to let it…">
+    To tell your own software about events, add an **outbound webhook**; to let it read data, make an **API key**.
+  </Step>
+  <Step title="Check GST and PAN numbers from the GST and PAN checks screen or right inside…">
+    Check GST and PAN numbers from the **GST and PAN checks** screen or right inside the customer form.
+  </Step>
+</Steps>
+
+## Features
+
+This module has **7 features**. Each one can be switched on or off in the Control Center.
+
+### Compliance
+
+<CardGroup cols={2}>
+  <Card title="GST API" href="/modules/integrations/gst-api">
+    Check a GST number. The format and check character are always checked; the registered name and status are fetched online through your own Masters…
+  </Card>
+  <Card title="PAN API" href="/modules/integrations/pan-api">
+    Check a PAN. The format and holder type (person, company, firm …) are always checked; the name is fetched online.
+  </Card>
+</CardGroup>
+
+### Platform
+
+<CardGroup cols={2}>
+  <Card title="Connections" href="/modules/integrations/connections">
+    Connect couriers, payment gateways, messaging providers and online stores. Passwords and keys are stored encrypted and shown masked.
+  </Card>
+  <Card title="Integration Logs" href="/modules/integrations/logs">
+    Every call to and from a connected service, with secrets hidden. Old entries are removed after a set period.
+  </Card>
+  <Card title="Webhook Inbox & Retries" href="/modules/integrations/webhooks">
+    Messages that outside services send to Clikoz (for example "payment received") are checked, stored and processed in the background. Failed ones…
+  </Card>
+  <Card title="Outbound Webhooks & API Keys" href="/modules/integrations/outbound">
+    Tell your other software when something happens here (quote accepted, invoice issued, payment received, order shipped, lead created). API keys let…
+  </Card>
+  <Card title="Sales Channels" href="/modules/integrations/sales-channels">
+    Connect Shopify stores and websites that send orders, customers and abandoned carts. Clikoz stays the master of stock and can send stock and…
+  </Card>
+</CardGroup>

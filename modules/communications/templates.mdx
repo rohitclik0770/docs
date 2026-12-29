@@ -1,0 +1,42 @@
+---
+title: "Message Templates"
+description: "Ready messages with blanks such as `{customer_name}` or `{amount}`, for SMS, WhatsApp and e-mail. Also the events that send them automatically (order…"
+---
+
+
+## What it is
+
+Ready messages with blanks such as `&#123;customer_name&#125;` or `&#123;amount&#125;`, for SMS, WhatsApp and e-mail. Also the events that send them automatically (order received, payment received …) and the list of people who asked not to be messaged.
+
+## In detail
+
+Messages with &#123;placeholders&#125; for SMS, WhatsApp and e-mail, the events that send them (payment link sent, order received, payment received …) and the people who asked not to be messaged.
+
+<Info>
+**Where to find it:** Communications → Message Templates, Notification Rules
+</Info>
+
+## Settings
+
+The company can choose **4 settings** for this feature in **Control Center → Message Templates → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Sending" icon="sliders">
+    Protection against sending the same message twice, and the ready-made notification rules.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Do not repeat the same message within (minutes)** | The same event for the same record to the same person on the same channel is sent once in this time. 0 turns it off.<br />**Allowed:** 0 to 1440 | Number | 10 |
+    | **Switch on the ready-made SMS and WhatsApp rules** | Payment link sent, order received and payment received. They still need a connected provider. | On / off | Off |
+    | **Events whose ready-made SMS and WhatsApp rules start on** | Comma-separated event keys, e.g. unit_breakdown, service_visit_completed, amc_expiring. Used when the rules are first made; change a rule afterwards in Notifications. They still need a connected provider. | Text | Blank |
+
+  </Accordion>
+  <Accordion title="Keeping the message log" icon="sliders">
+    Every message sent to a customer is logged. Old entries can be removed automatically (the logs:prune command).
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Keep message logs for (days)** | 0 keeps everything.<br />**Allowed:** 0 to 3650 | Number | 0 |
+
+  </Accordion>
+</AccordionGroup>

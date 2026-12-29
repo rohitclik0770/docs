@@ -1,0 +1,47 @@
+---
+title: "Stock Adjustments"
+description: "Count a warehouse. Only the differences change stock, and only after someone with the right approves the count. A posted count is reversed, never edited."
+---
+
+
+## What it is
+
+Count a warehouse. Only the differences change stock, and only after someone with the right approves the count. A posted count is reversed, never edited.
+
+## In detail
+
+Count a warehouse or sub-location: only the differences change stock, and only after the count is approved by someone with that right. A posted count is reversed, never edited.
+
+<Info>
+**Where to find it:** Inventory & Warehouse → Stock Adjustments
+
+**New button:** *New Stock Count*, also in the **+ Create** menu
+</Info>
+
+<Note>**Needs first:** Stock Overview. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **5 settings** for this feature in **Control Center → Stock Adjustments → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Approval" icon="sliders">
+    Counted differences change stock only after someone with the approval right accepts the count.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Require approval before stock changes** | Off: submitting a finished count posts its differences at once. | On / off | On |
+    | **The approver must be a different person** | Nobody approves the count they submitted themselves. | On / off | On |
+    | **Count number format** | Use &#123;FY&#125; for the financial year and &#123;SEQ&#125; for the running number. | Text | SC/&#123;FY&#125;/&#123;SEQ&#125; |
+
+  </Accordion>
+  <Accordion title="E-mail code" icon="sliders">
+    A lightweight safeguard where there is no approval step: before a count that posts at once is saved, the signed-in person enters a 6-digit code e-mailed to their own account address. Each code works once, for one document.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Ask for an e-mail code before this posts** | Off: nothing changes. On: posting a stock count needs a code sent to the e-mail address of the person posting (a user without an e-mail address cannot post). A step that someone else approves is not asked for a code. | On / off | Off |
+    | **Code is valid for (minutes)** | Between 5 and 30 minutes. Five wrong tries cancel the code; a new one can be asked for after 30 seconds, five times an hour.<br />**Allowed:** 5 to 30 | Number | 10 |
+
+  </Accordion>
+</AccordionGroup>

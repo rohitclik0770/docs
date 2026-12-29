@@ -1,0 +1,62 @@
+---
+title: "Customer Invoices"
+description: "Tax invoices: draft, then issue. On issue the figures are frozen and the invoice gets a number from your series. Cancelling needs a reason and a second…"
+---
+
+
+## What it is
+
+Tax invoices: draft, then issue. On issue the figures are frozen and the invoice gets a number from your series. Cancelling needs a reason and a second person. An issued invoice is never edited.
+
+## In detail
+
+Tax invoices for customers: drafts, issue with a frozen tax calculation and a number from the own series of each legal entity, cancellation with a reason and a second person. Issued invoices are never edited or deleted.
+
+<Info>
+**Where to find it:** Finance & Accounts → Invoices, Recurring invoices, Receivables, Invoice Delivered Orders, Legal Entities
+
+**New button:** *New Invoice*, also in the **+ Create** menu
+</Info>
+
+<Note>**Needs first:** Customer Ledger & Payments. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **15 settings** for this feature in **Control Center → Customer Invoices → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="How invoices start" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Invoices can be created on their own** | Off: an invoice is only made from orders (Invoice Delivered Orders) or a project; no blank invoice. | On / off | On |
+    | **Recurring invoices** | Off: the Recurring invoices screen is not offered. | On / off | On |
+    | **TCS on invoices** | Tax collected at source on the sale of goods. Off: invoices have no TCS box and carry no TCS (a services business never collects it). | On / off | On |
+
+  </Accordion>
+  <Accordion title="Numbering and dates" icon="sliders">
+    Each legal entity has its own series. Issued numbers are never reused; a cancelled number stays on record.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Invoice number format** | Tokens: &#123;FY&#125; 26-27 · &#123;YYYY&#125; · &#123;YY&#125; · &#123;MM&#125; · &#123;SEQ&#125; running number (restarts each financial year). | Text | INV/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Digits in the running number** | **Allowed:** 1 to 8 | Number | 4 |
+    | **Credit note number format** | — | Text | CN/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Debit note number format** | — | Text | DN/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Days until payment is due** | Used when an invoice has no due date of its own.<br />**Allowed:** 0 to 365 | Number | 30 |
+
+  </Accordion>
+  <Accordion title="Rules" icon="sliders">
+    What may change after an invoice is issued.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Days an issued invoice can be cancelled** | 0 means never: correct it with a credit note.<br />**Allowed:** 0 to 365 | Number | 7 |
+    | **Days an invoice may be back-dated** | 0 means the invoice date is today or later. Older dates are refused.<br />**Allowed:** 0 to 90 | Number | 0 |
+    | **Round the total** | **Choices:** Do not round · To the nearest whole amount · Up · Down | Pick one | Do not round |
+    | **A credit or debit note is issued by someone other than its author** | — | On / off | On |
+    | **Prices include tax** | — | On / off | Off |
+    | **Payments recorded on an order settle that order's invoices** | Oldest invoice first. What is left stays as the customer's credit. | On / off | On |
+    | **Payments recorded on the customer settle their open invoices** | Oldest invoice first, once the payment is approved, and again when a new invoice is issued. Payments recorded on an order follow the rule above. What is left stays as the customer's credit; any allocation can still be reversed on the invoice. | On / off | Off |
+
+  </Accordion>
+</AccordionGroup>

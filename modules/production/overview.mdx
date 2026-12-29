@@ -1,0 +1,127 @@
+---
+title: "Production"
+description: "Making products: putting parts together (assembly) or making them through steps on machines (manufacturing)."
+icon: "industry"
+sidebarTitle: "Overview"
+---
+
+
+<Info>**Who uses it:** Production planners, supervisors, store keepers who issue material, and costing staff.</Info>
+
+## How it works
+
+<Steps>
+  <Step title="Write the BOM (recipe) for each product you make and make it active">
+    For manufacturing, add the **routing** (steps and work centers).
+  </Step>
+  <Step title="Make an assembly order or a work order for a quantity, often with the Make…">
+    Make an **assembly order** or a **work order** for a quantity, often with the Make button on a sales order.
+  </Step>
+  <Step title="Check material requirements">
+    what is in stock, what is on order, what is short. Buy what is short.
+  </Step>
+  <Step title="Release the order, then issue material from the store to it" />
+  <Step title="For manufacturing, record progress at each step, with the minutes taken and…">
+    For manufacturing, record progress at each step, with the minutes taken and units rejected.
+  </Step>
+  <Step title="Record the output">
+    good units go into stock; rejected units and scrap are recorded with a reason.
+  </Step>
+  <Step title="Mistakes are reversed, never edited">
+    When done, the order is completed or closed short.
+  </Step>
+  <Step title="See what it cost (material plus machine time) and how it differed from the plan" />
+</Steps>
+
+## Features
+
+This module has **23 features**. Each one can be switched on or off in the Control Center.
+
+### Common
+
+<CardGroup cols={2}>
+  <Card title="Bill of Materials (BOM)" href="/modules/production/bom">
+    The list of stock items a sold product is made of, shipped together with the sale. Can be imported from a spreadsheet.
+  </Card>
+  <Card title="Production BOMs" href="/modules/production/production-boms">
+    The "recipe" for making one unit (or a batch) of an item: which components and how much. Kept as versions (draft, active, archived), so old…
+  </Card>
+  <Card title="Production Overview" href="/modules/production/production-overview">
+    Running and late orders with their progress, and the last 30 days of output and rejects.
+  </Card>
+  <Card title="Material Requirements · shortcut" href="/modules/production/material-requirements">
+    Components still to issue for open orders against stock and open purchase orders.
+  </Card>
+  <Card title="Material Issue & Return · shortcut" href="/modules/production/material-issue-return">
+    Material issued to production orders and returned to the store.
+  </Card>
+  <Card title="Finished Goods · shortcut" href="/modules/production/finished-goods">
+    Good and rejected output recorded against production orders.
+  </Card>
+  <Card title="Scrap & Rejection · shortcut" href="/modules/production/scrap-rejection">
+    Material written off from production, with the reason.
+  </Card>
+  <Card title="Approved Substitutes" href="/modules/production/production-substitutes">
+    Which other material may replace a component, and in what ratio. You can swap a line on a production order before material is issued; stock and…
+  </Card>
+  <Card title="Production Change Requests" href="/modules/production/production-change-requests">
+    Ask to reduce, close early or change a running order. Someone else approves, and the order's history is kept.
+  </Card>
+  <Card title="Production Costing · shortcut" href="/modules/production/production-costing">
+    What each order cost: material at the weighted-average cost it left stock at plus work-centre time (minutes worked × cost per hour), the cost per…
+  </Card>
+</CardGroup>
+
+### Assembly
+
+<CardGroup cols={2}>
+  <Card title="Assembly Orders" href="/modules/production/assembly-orders">
+    Build items from their BOM: release the order, issue parts, record good and rejected output and scrap, reverse mistakes, or close the order short.
+  </Card>
+  <Card title="Component Consumption · shortcut" href="/modules/production/component-consumption">
+    Components used by each output, from the production entries.
+  </Card>
+  <Card title="Disassembly" href="/modules/production/disassembly">
+    Take an item apart and put its parts back into stock. The cost is shared among the parts. It can be reversed.
+  </Card>
+</CardGroup>
+
+### Manufacturing
+
+<CardGroup cols={2}>
+  <Card title="Production Planning / MRP" href="/modules/production/production-planning-mrp">
+    For all open orders: material still to issue, what is in stock, what is on order and what is short.
+  </Card>
+  <Card title="Capacity Planning" href="/modules/production/capacity-planning">
+    Hours of work still to do against the hours each machine or line can give, with shifts, working days and holidays. The system proposes start and…
+  </Card>
+  <Card title="Rework Orders" href="/modules/production/rework-orders">
+    Units that failed a check go to a small rework order with its own steps and cost, then return to the main line.
+  </Card>
+  <Card title="Routing & Work Centers" href="/modules/production/routing-work-centers">
+    Work centers are machines, lines or manual cells, each with hours, cost per hour and breakdowns. A routing is the order of steps, kept with each…
+  </Card>
+  <Card title="Work Orders" href="/modules/production/work-orders">
+    Make products from a recipe and its steps: progress per step, material issue, output (including by-products), work in progress and the difference…
+  </Card>
+  <Card title="Work-in-Progress (WIP) · shortcut" href="/modules/production/work-in-progress-wip">
+    What is waiting at each operation of every open work order, by work center.
+  </Card>
+  <Card title="Production Entries · shortcut" href="/modules/production/production-entries">
+    Material issues and returns, output, scrap and reversals of every order.
+  </Card>
+  <Card title="Rework & Production Variance · shortcut" href="/modules/production/rework-variance">
+    Material each order should have used for the units it made against what it used, with yield and rejects (Reports Centre), next to the rework…
+  </Card>
+</CardGroup>
+
+### Department Production
+
+<CardGroup cols={2}>
+  <Card title="Department Work Orders" href="/modules/production/department-orders">
+    Orders due on a date are planned into one work order per department (for example the bakery's cake section). The department records what it made…
+  </Card>
+  <Card title="Issue to Departments" href="/modules/production/department-issues">
+    Material taken from a store for a department to use. It can be reversed if it was a mistake.
+  </Card>
+</CardGroup>

@@ -1,0 +1,64 @@
+---
+title: "Sales Orders"
+description: "The confirmed order book, from new to completed, including cancelled orders."
+---
+
+
+## What it is
+
+The confirmed order book, from new to completed, including cancelled orders.
+
+## In detail
+
+Order book from new to completed, including cancellations.
+
+<Info>
+**Where to find it:** Customers & Sales → Orders
+
+**New button:** *New Order*, also in the **+ Create** menu
+</Info>
+
+## Settings
+
+The company can choose **12 settings** for this feature in **Control Center → Sales Orders → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="How orders start" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Orders can be created directly** | Off: an order is only made from an accepted quotation or proforma, the way the sales flow runs. | On / off | On |
+    | **Paste orders from a spreadsheet** | A "Paste" button on the order list: rows of Client · Order (part number or name) · Qty · Rate · Remark, one order per row. Clients and parts must already exist. | On / off | Off |
+
+  </Accordion>
+  <Accordion title="Create Order form" icon="sliders">
+    Choose which optional fields this workspace collects. Hiding a field does not clear its saved value when an existing order is edited.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Field sequence** | Bakery follows the old Classic Bakery order form: customer type, customer, order date, order type, expected delivery date, description.<br />**Choices:** Standard (party, owner, category, addresses) · Bakery (customer, dates, order type, description, then products) | Pick one | Standard (party, owner, category, addresses) |
+    | **Customer types on new orders** | This limits new orders only. Existing orders can still be edited for their current party type.<br />**Choices:** Customers and dealers · Customers only · Dealers only | Pick one | Customers and dealers |
+    | **Ask for the Sales Manager / Executive** | When off, a new order belongs to the person who creates it. | On / off | On |
+    | **Ask for the Business Category** | Its list comes from the chosen Sales Manager / Executive, so it is asked only while that field is on. | On / off | On |
+    | **Collect a billing address** | — | On / off | On |
+    | **Collect a shipping address** | — | On / off | On |
+    | **Show order type** | Shown when Department Production is enabled and order types are configured. | On / off | On |
+    | **Collect an order description** | — | On / off | On |
+
+  </Accordion>
+  <Accordion title="Tax details" icon="sliders">
+    What an order must carry so that it can be invoiced later.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Require the buyer's state on new orders (India GST)** | Taken from the delivery address, the billing address or the customer. Orders from sales channels and imports are not refused. | On / off | On |
+
+  </Accordion>
+  <Accordion title="Order list" icon="sliders">
+    The columns of the sales order list. Lead, PI and category columns also need their feature switched on (and the form field shown), so a workspace never sees columns from another project setup.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Columns** | The order number and the actions are always shown.<br />**Choices:** Order date · Lead · Proforma / quotation · Order source · Created by · Business category · Customer · City · Description · Sales person · Order qty · Dispatched qty · Pending qty · Status | Pick several | Order date, Customer, City, Sales person, Order qty, Dispatched qty, Pending qty, Status |
+
+  </Accordion>
+</AccordionGroup>

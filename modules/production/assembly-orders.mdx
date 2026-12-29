@@ -1,0 +1,35 @@
+---
+title: "Assembly Orders"
+description: "Build items from their BOM: release the order, issue parts, record good and rejected output and scrap, reverse mistakes, or close the order short."
+---
+
+
+## What it is
+
+Build items from their BOM: release the order, issue parts, record good and rejected output and scrap, reverse mistakes, or close the order short.
+
+## In detail
+
+Build items from their production BOM: release, issue material, record good and rejected output, scrap, reverse and close short.
+
+<Info>
+**Where to find it:** Production → Assembly Orders, Production Entries
+
+**New button:** *New Assembly Order*, also in the **+ Create** menu
+</Info>
+
+<Note>**Needs first:** Production BOMs, Stock Overview. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **2 settings** for this feature in **Control Center → Assembly Orders → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Material" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **How output uses material** | Issue first keeps every unit traceable to an issue document. Consume at output saves a step where material is issued as it is used.<br />**Choices:** Issue first — output uses material already issued to the order · Consume at output — output takes what is still needed from the component store | Pick one | Issue first — output uses material already issued to the order |
+    | **Overrun tolerance (%)** | Output and material issue may go this far over the planned quantity. More needs someone with "Approve production overrun".<br />**Allowed:** 0 to 100 | Number | 0 |
+
+  </Accordion>
+</AccordionGroup>

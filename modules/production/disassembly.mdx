@@ -1,0 +1,34 @@
+---
+title: "Disassembly"
+description: "Take an item apart and put its parts back into stock. The cost is shared among the parts. It can be reversed."
+---
+
+
+## What it is
+
+Take an item apart and put its parts back into stock. The cost is shared among the parts. It can be reversed.
+
+## In detail
+
+Take an item apart and put its parts back into stock from its active BOM; parts carry a share of the cost of the item by BOM cost, the rest shows as disassembly loss. Reversible; optional approval. Not for batch or serial items yet.
+
+<Info>
+**Where to find it:** Production → Disassembly
+</Info>
+
+<Note>**Needs first:** Production BOMs, Stock Overview. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **1 settings** for this feature in **Control Center → Disassembly → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Disassembly" icon="sliders">
+    Taking items apart moves stock: the item out, its parts in.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Disassembly needs approval** | On: stock moves only when a second person with the Disassemble right approves. | On / off | Off |
+
+  </Accordion>
+</AccordionGroup>

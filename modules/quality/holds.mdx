@@ -1,0 +1,34 @@
+---
+title: "Quality Holds"
+description: "Stock that failed is blocked. It cannot be issued, moved or dispatched until a second person releases it, or it is scrapped or returned to the supplier."
+---
+
+
+## What it is
+
+Stock that failed is blocked. It cannot be issued, moved or dispatched until a second person releases it, or it is scrapped or returned to the supplier.
+
+## In detail
+
+Stock that failed inspection is held: it cannot be issued, transferred or dispatched until a second person releases it, or it is scrapped or returned to the supplier. Release goes through the approvals engine.
+
+<Info>
+**Where to find it:** Quality → Quality Holds
+</Info>
+
+<Note>**Needs first:** Stock Overview. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **1 settings** for this feature in **Control Center → Quality Holds → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Releasing held stock" icon="sliders">
+    Stock that failed inspection cannot be issued, transferred or dispatched until a second person releases or disposes of it. With the Approvals feature on, the release is an approval request (Administration → Approvals); otherwise the person who releases must hold the release right and must not be the person who placed the hold.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Hold number format** | Use &#123;FY&#125; for the financial year and &#123;SEQ&#125; for the running number. | Text | QH/&#123;FY&#125;/&#123;SEQ&#125; |
+
+  </Accordion>
+</AccordionGroup>

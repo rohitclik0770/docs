@@ -1,0 +1,55 @@
+---
+title: "Sales Channels"
+description: "Connect Shopify stores and websites that send orders, customers and abandoned carts. Clikoz stays the master of stock and can send stock and prices…"
+---
+
+
+## What it is
+
+Connect Shopify stores and websites that send orders, customers and abandoned carts. Clikoz stays the master of stock and can send stock and prices back to the store.
+
+## In detail
+
+Shopify stores and websites that send orders, customers and abandoned checkouts; Clikoz stays the stock master and can push stock and prices back.
+
+<Info>
+**Where to find it:** Integrations & Compliance → Sales Channels, Channel Orders, Abandoned Checkouts, Stock Differences, Sync Log
+</Info>
+
+<Note>**Needs first:** Connections, Sales Orders. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **8 settings** for this feature in **Control Center → Sales Channels → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Web orders" icon="sliders">
+    What happens to orders that arrive from a Shopify store or a website.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Abandoned checkouts become leads** | A checkout with a phone number or e-mail becomes a lead (source "Abandoned checkout") with the products and the recovery link in its notes, until the order arrives. | On / off | Off |
+    | **Unpaid web orders also become a lead** | An order that is not paid and not cash on delivery is kept as an order and also opens a lead for a call. The lead is closed as won when the order is paid. | On / off | Off |
+    | **Link an order to an abandoned-checkout lead within (hours)** | When the order arrives for the same phone number inside this window, the lead is converted instead of duplicated.<br />**Allowed:** 1 to 720 | Number | 72 |
+    | **Shopify Admin API version** | Used when Clikoz calls the store (prices, stock, locations, catalogue). | Text | 2024-10 |
+
+  </Accordion>
+  <Accordion title="Stock" icon="sliders">
+    Clikoz is the stock master. A store's own stock changes are never written to Clikoz.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Stock between Clikoz and the store** | Pushing replaces the quantity shown on the store for every mapped product of a channel whose stock policy is "Clikoz pushes stock levels". Leave on "Log only" unless Clikoz is the only place stock is managed.<br />**Choices:** Log only: show the store's stock next to ours as a difference (recommended) · Push Clikoz available stock to the store (overwrites the stock the store shows) | Pick one | Log only: show the store's stock next to ours as a difference (recommended) |
+
+  </Accordion>
+  <Accordion title="Products and customers" icon="sliders">
+    How "Sync products" brings the store's catalogue in. One product per variant; stock is never touched.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Refresh products already linked to the store** | On: later syncs update the name, price, MRP, HSN, weight and active flag from the store. Off: only new variants are added. | On / off | On |
+    | **GST / tax rate for new products (%)** | The store does not send a tax rate per product; new products start with this rate and can be edited.<br />**Allowed:** 0 to 100 | Number | 0 |
+    | **Store prices include tax** | Marks new products as "price includes tax". | On / off | Off |
+
+  </Accordion>
+</AccordionGroup>

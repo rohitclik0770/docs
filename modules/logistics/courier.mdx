@@ -1,0 +1,58 @@
+---
+title: "Courier Integration"
+description: "Send orders to a courier company (Shiprocket first), get the tracking number (AWB), label and pickup, follow each parcel and handle failed deliveries…"
+---
+
+
+## What it is
+
+Send orders to a courier company (Shiprocket first), get the tracking number (AWB), label and pickup, follow each parcel and handle failed deliveries and returns.
+
+## In detail
+
+Send orders to a courier (Shiprocket first), get the AWB, label and pickup, follow every parcel to delivery and handle failed deliveries and returns.
+
+<Info>
+**Where to find it:** Logistics → Courier Shipments, Failed Deliveries & Returns, Carriers
+</Info>
+
+<Note>**Needs first:** Sales Orders. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **8 settings** for this feature in **Control Center → Courier Integration → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Hand-off to the courier" icon="sliders">
+    When an order goes to the courier by itself. Cash-on-delivery orders always wait for a person to confirm.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Send orders to the courier** | **Choices:** Only when someone clicks Ship · When the order is confirmed · When the order is fully paid | Pick one | Only when someone clicks Ship |
+
+  </Accordion>
+  <Accordion title="Parcel defaults" icon="sliders">
+    Used when the order does not say: the courier needs a weight and a size to quote and book.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Use the product weight and box size** | When every product on the order has a weight and size (Product details), the parcel is built from them; otherwise the defaults below are used. | On / off | On |
+    | **Weight (kg)** | **Allowed:** 0.01 to 500 | Number | 0.5 |
+    | **Length (cm)** | **Allowed:** 1 to 500 | Number | 10 |
+    | **Breadth (cm)** | **Allowed:** 1 to 500 | Number | 10 |
+    | **Height (cm)** | **Allowed:** 1 to 500 | Number | 10 |
+
+  </Accordion>
+  <Accordion title="Stage boards" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Show shipments of the last (days)** | The default for the days filter on the stage tabs (New, Ready to ship, In transit …).<br />**Allowed:** 1 to 365 | Number | 30 |
+
+  </Accordion>
+  <Accordion title="Tracking" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Refresh tracking every (minutes)** | A safety net for missed webhooks: parcels not updated for this long are checked with the courier.<br />**Allowed:** 10 to 1440 | Number | 30 |
+
+  </Accordion>
+</AccordionGroup>

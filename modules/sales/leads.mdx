@@ -1,0 +1,156 @@
+---
+title: "Leads"
+description: "A lead is a possible customer, someone who has shown interest. Capture leads, decide which are serious, give them to a salesperson and follow them…"
+---
+
+
+## What it is
+
+A lead is a possible customer, someone who has shown interest. Capture leads, decide which are serious, give them to a salesperson and follow them through stages such as *New → Contacted → Quote sent → Won / Lost*. You design the lead form yourself. You can plan calls, meetings and visits, see today's work in **My Day**, and send messages from ready templates.
+
+*Example: an enquiry from IndiaMart comes in, goes to Ravi, and Ravi gets a reminder to call tomorrow at 11.*
+
+## In detail
+
+Capture, qualify, assign and follow up leads through stages and a form each company designs; plan calls, meetings and visits, see the work for today in My Day, and message leads from templates.
+
+<Info>
+**Where to find it:** Customers & Sales → Leads, My Day, Pipeline, Nurture, New Lead, Stages & Form
+
+**New button:** *New Lead*, also in the **+ Create** menu
+</Info>
+
+## Settings
+
+The company can choose **47 settings** for this feature in **Control Center → Leads → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Capturing leads" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Who a lead is for** | Project and B2B businesses usually pick a customer; enquiry-driven businesses start with a name and a mobile number.<br />**Choices:** Always an existing customer (pick or create one) · A customer, or just contact details · Contact details; the customer is created on conversion | Pick one | A customer, or just contact details |
+    | **Search the lead's products by category and sub-category** | Adds Category and Sub-category lists beside the product search, for businesses with a long catalogue. | On / off | Off |
+    | **Picking a customer also fills the lead's title with the customer's name** | For a form whose title is the customer's name (e.g. "Company / Customer Name"). | On / off | Off |
+    | **Lead number format** | Tokens: &#123;YYYY&#125; year, &#123;FY&#125; Indian financial year, &#123;SEQ&#125; running number. | Text | LD-&#123;YYYY&#125;-&#123;SEQ&#125; |
+    | **Duplicate open leads (same mobile or customer)** | **Choices:** Allow · Warn, then allow · Do not allow | Pick one | Warn, then allow |
+    | **New leads are owned by** | **Choices:** The person who adds them · Sales users in turn (round robin) · Whoever is chosen on the form · Nobody: they wait unallocated (needs allocation) | Pick one | The person who adds them |
+
+  </Accordion>
+  <Accordion title="Capture tools" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Enable the cold lead data pool** | Keep unqualified records separate until a person qualifies them. | On / off | Off |
+    | **Enable the reception register** | Record walk-in visits and link them to an open lead when possible. | On / off | Off |
+
+  </Accordion>
+  <Accordion title="Lead merge" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Days to undo a lead merge** | **Allowed:** 1 to 90 | Number | 7 |
+
+  </Accordion>
+  <Accordion title="Allocation" icon="sliders">
+    For teams where a coordinator hands out leads: unallocated leads wait in a pool, people with the "Assign leads" right allocate them (one by one or in bulk), and owners can hand a lead back.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Allocate and unallocate leads** | — | On / off | Off |
+    | **Owners can release a lead back to the pool** | They give a reason; it is logged on the lead.<br />*Shown only when* *Allocate and unallocate leads* is On | On / off | On |
+
+  </Accordion>
+  <Accordion title="Assignment rules" icon="sliders">
+    Hand new leads to the right person automatically. The rules themselves (who, how, under which conditions) are set in Leads → Stages & Form → Assignment.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **How new leads get an owner** | **Choices:** Simply, by the "New leads are owned by" choice above · By the assignment rules (first matching rule wins) | Pick one | Simply, by the "New leads are owned by" choice above |
+    | **A lead no rule matches goes to** | **Choices:** The unallocated pool (needs allocation; otherwise the simple choice) · The person who added it · The simple choice above<br />*Shown only when* *How new leads get an owner* is By the assignment rules (first matching rule wins) | Pick one | The unallocated pool (needs allocation; otherwise the simple choice) |
+
+  </Accordion>
+  <Accordion title="First contact and idle leads" icon="sliders">
+    A lead nobody has touched is handed to someone else, then escalated. The first contact is the owner's first note, call or stage change on it.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Owner must contact a new lead within (minutes)** | 0 switches this off. Counted in clock minutes, from when the owner received the lead.<br />**Allowed:** 0 to 10080 | Number | 0 |
+    | **Reassign at most (times)** | Never to someone who already had the lead. After this the lead is escalated.<br />**Allowed:** 0 to 10 | Number | 2 |
+    | **Escalate to people with the role** | Without a role, the owner's reporting manager is told. | Pick one, from your roles | Blank |
+    | **Tell the owner when an open lead has had no activity for (days)** | 0 switches this off.<br />**Allowed:** 0 to 365 | Number | 0 |
+
+  </Accordion>
+  <Accordion title="Follow-up" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **A remark is required when the stage changes** | — | On / off | On |
+    | **Lost reasons** | One per line. Offered when a lead moves to a lost stage. | Long text | Price too high Bought from a competitor Requirement dropped No response Not a genuine enquiry Duplicate |
+
+  </Accordion>
+  <Accordion title="Opportunities and pipeline" icon="sliders">
+    For businesses that work deals after a lead is qualified: a qualified lead becomes an opportunity with its value, probability, expected close and its own stages. The opportunity stages and which lead fields copy to the customer are set in Leads → Stages & Form → Pipeline.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **How leads are worked** | Switching back to "Leads only" hides the pipeline; opportunities are kept and come back when it is switched on again.<br />**Choices:** Leads only (won or lost on the lead) · Lead, then opportunity (qualify a lead into a deal) | Pick one | Leads only (won or lost on the lead) |
+    | **A customer is created from the lead** | An existing customer with the same mobile or e-mail is linked instead of creating a second one.<br />**Choices:** When the opportunity is won · When the lead is qualified · Only by hand ("Make customer")<br />*Shown only when* *How leads are worked* is Lead, then opportunity (qualify a lead into a deal) | Pick one | When the opportunity is won |
+    | **Probability of a deal** | **Choices:** From its stage · Typed on each opportunity (the stage's when left empty)<br />*Shown only when* *How leads are worked* is Lead, then opportunity (qualify a lead into a deal) | Pick one | From its stage |
+    | **Opportunity number format** | *Shown only when* *How leads are worked* is Lead, then opportunity (qualify a lead into a deal) | Text | OPP-&#123;FY&#125;-&#123;SEQ&#125; |
+    | **Offer lost leads and deals for another try after (days)** | They appear in Leads → Nurture and can be reopened. 0 switches this off.<br />**Allowed:** 0 to 3650 | Number | 0 |
+
+  </Accordion>
+  <Accordion title="Lead scoring" icon="sliders">
+    A rules-based signal to help people sort their follow-up. It never changes an owner, stage, quotation, order, price, credit or approval.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Calculate lead scores** | — | On / off | Off |
+    | **Hot from score** | **Allowed:** 0 to 100<br />*Shown only when* *Calculate lead scores* is On | Number | 70 |
+    | **Warm from score** | **Allowed:** 0 to 100<br />*Shown only when* *Calculate lead scores* is On | Number | 40 |
+
+  </Accordion>
+  <Accordion title="Activities and My Day" icon="sliders">
+    Calls, meetings, visits and other activities planned on a lead and finished with an outcome. Each person sees theirs in My Day. Activity types and their outcomes are set in Leads → Stages & Form → Activities.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Log call-centre calls on the lead** | An answered or missed call from or to a lead's number is written on the lead as a finished call, once. | On / off | On |
+    | **Open My Day after signing in** | People who may not work leads are not affected. Activities can also be planned on customers, quotations and orders.<br />**Choices:** For people who would open the Leads list (no dashboard of their own) · For everyone who works leads, before any dashboard · Never: keep the dashboard or the Leads list | Pick one | For people who would open the Leads list (no dashboard of their own) |
+
+  </Accordion>
+  <Accordion title="Messages to leads" icon="sliders">
+    Send a message template (Communications → Message Templates) from a lead by WhatsApp, SMS or e-mail. Only templates that use lead merge fields are offered: &#123;customer_name&#125;, &#123;lead_no&#125;, &#123;lead_title&#125;, &#123;stage&#125;, &#123;owner_name&#125;, &#123;owner_phone&#125;, &#123;owner_email&#125;, &#123;follow_up_date&#125;, &#123;company&#125;.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Hold messages during quiet hours** | A message written in quiet hours is kept and sent when they end. | On / off | On |
+    | **Quiet from (24-hour, HH:MM)** | *Shown only when* *Hold messages during quiet hours* is On | Text | 21:00 |
+    | **Quiet until (24-hour, HH:MM)** | *Shown only when* *Hold messages during quiet hours* is On | Text | 09:00 |
+    | **Send a message when a lead enters a stage** | Each stage names its template (Stages → edit a stage). Off: nothing is sent automatically. | On / off | Off |
+
+  </Accordion>
+  <Accordion title="Form sections" icon="sliders">
+    What each part of the lead form is called. Fields are arranged in Leads → Stages & Form.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Order of the sections** | Comma-separated: customer, lead, property, influencers, location, products, more. Sections not named follow in this order. | Text | Blank |
+    | **Customer section** | — | Text | Customer |
+    | **Lead section** | — | Text | Lead details |
+    | **Site section** | — | Text | Site / property |
+    | **Partners section** | — | Text | Partners & referrers |
+    | **Location section** | — | Text | Location |
+    | **Products section** | — | Text | Products |
+    | **Other section** | — | Text | More details |
+
+  </Accordion>
+  <Accordion title="Workspace" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Board view (stages as columns)** | — | On / off | On |
+    | **Opens in** | **Choices:** List · Board<br />*Shown only when* *Board view (stages as columns)* is On | Pick one | List |
+    | **Cards per board column** | More load when the person asks for them, so a long stage stays fast.<br />**Allowed:** 5 to 100<br />*Shown only when* *Board view (stages as columns)* is On | Number | 20 |
+    | **Create sales orders straight from a lead** | For businesses that sell without a quotation: the lead's products become the order, the customer is created from the contact if needed, and the lead is marked won. | On / off | Off |
+    | **A lead is won when** | Second option keeps the lead open while the order waits for payment: it shows Payment Pending, Partial Paid or Follow Up as the order moves.<br />**Choices:** It gets an order · Its order is paid or confirmed as COD<br />*Shown only when* *Create sales orders straight from a lead* is On | Pick one | It gets an order |
+    | **Create quotations from a lead** | Needs Quotations switched on. | On / off | On |
+
+  </Accordion>
+</AccordionGroup>

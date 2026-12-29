@@ -1,0 +1,50 @@
+---
+title: "Customer Portal"
+description: "Customers sign in to see your catalogue at their own prices, place and repeat orders, follow their orders, and see their invoices, balance and…"
+---
+
+
+## What it is
+
+Customers sign in to see your catalogue at their own prices, place and repeat orders, follow their orders, and see their invoices, balance and statement. Each customer sees only their own data.
+
+## In detail
+
+Customers sign in to their own area at /portal: catalogue at their own prices, place and reorder, follow order status, see their invoices and balance, download a statement. Each customer sees only their own data; minimum order and credit-limit rules come from the settings.
+
+<Note>**Needs first:** Customer Portal Users, Sales Orders, Order Edit & Price Control, Customer Ledger & Payments. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **14 settings** for this feature in **Control Center → Customer Portal → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Ordering rules" icon="sliders">
+    What a customer may do when placing an order. Prices always come from the customer's own price list; the customer cannot type a price or a discount.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Minimum order value (before tax)** | 0 means no minimum. An order below it is refused with a message.<br />**Allowed:** 0 to 999999999 | Number | 0 |
+    | **Order that takes the customer over the credit limit** | Needs Credit Limits & Terms on the customer. No limit on the customer means no check.<br />**Choices:** Hold for approval (becomes an order when a person approves it) · Refuse it · Place it and warn the team | Pick one | Hold for approval (becomes an order when a person approves it) |
+    | **Hold an order for approval when the customer has overdue bills** | Overdue is measured against the customer's payment terms. | On / off | On |
+    | **Every portal order waits for approval before it becomes an order** | Use this when staff must look at each order first. The approval inbox is Orders → Approvals. | On / off | Off |
+    | **Staff user the order is assigned to (user id)** | 0 means the customer's own owner, else the first active administrator.<br />**Allowed:** 0 to 999999999 | Number | 0 |
+
+  </Accordion>
+  <Accordion title="What customers see" icon="sliders">
+    Each part can be switched off for a company that does not want customers to see it.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Invoices (needs Customer Invoices)** | — | On / off | On |
+    | **Balance, ledger and statement** | — | On / off | On |
+    | **Reorder from a past order** | — | On / off | On |
+    | **Pay online (needs Payment Links & Gateways)** | Starts the company's normal hosted payment for the order's open balance. The portal never records a receipt: it appears only after the gateway confirms. | On / off | On |
+    | **Support tickets (needs Support Desk)** | Customers raise, answer and close tickets that staff work in the Support Desk. | On / off | On |
+    | **Upload the customer's purchase order against a quotation** | Keeps the file with the quotation and alerts its owner. It never creates an order: staff convert the quotation through the normal flow. | On / off | On |
+    | **Largest purchase order file (MB)** | **Allowed:** 1 to 10 | Number | 5 |
+    | **Delivery tracking and proof of delivery** | Read-only status of the customer's own dispatches. | On / off | On |
+    | **Rows per page** | **Allowed:** 5 to 50 | Number | 20 |
+
+  </Accordion>
+</AccordionGroup>

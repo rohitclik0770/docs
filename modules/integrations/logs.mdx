@@ -1,0 +1,34 @@
+---
+title: "Integration Logs"
+description: "Every call to and from a connected service, with secrets hidden. Old entries are removed after a set period."
+---
+
+
+## What it is
+
+Every call to and from a connected service, with secrets hidden. Old entries are removed after a set period.
+
+## In detail
+
+Every call to and from a connected service, with secrets masked; old entries are removed after the retention period.
+
+<Info>
+**Where to find it:** Integrations & Compliance → Integration Logs
+</Info>
+
+<Note>**Needs first:** Connections. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **1 settings** for this feature in **Control Center → Integration Logs → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Keeping logs" icon="sliders">
+    Log entries and processed webhooks older than this are removed every night. Failed webhooks are kept until they are handled.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Keep for (days)** | **Allowed:** 7 to 3650 | Number | 90 |
+
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,37 @@
+---
+title: "Mobile API"
+description: "A secure connection for the mobile apps (sales, dispatch, leads), one token per device."
+---
+
+
+## What it is
+
+A secure connection for the mobile apps (sales, dispatch, leads), one token per device.
+
+## In detail
+
+A versioned token API (/api/v1) for the sales, dispatch and lead apps: one token per device (hashed, expiring, limited to scopes), my leads and customers, catalogue with prices, sales orders, deliveries with a photo as proof. Devices are listed and signed out here.
+
+<Info>
+**Where to find it:** Administration & Access → Mobile Devices
+</Info>
+
+<Note>**Needs first:** User Management. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **4 settings** for this feature in **Control Center → Mobile API → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Tokens and limits" icon="sliders">
+    A phone signs in once and keeps a token. Tokens are stored hashed, expire, and can be signed out here at any time.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **A token is valid for (days)** | After this the app signs in again. The app may refresh a token before it expires.<br />**Allowed:** 1 to 365 | Number | 30 |
+    | **Devices per user** | Signing in on one more device signs out the one used longest ago.<br />**Allowed:** 1 to 20 | Number | 5 |
+    | **Requests per minute per device** | **Allowed:** 20 to 1200 | Number | 120 |
+    | **Largest delivery photo (MB)** | JPG, PNG or WebP.<br />**Allowed:** 1 to 10 | Number | 5 |
+
+  </Accordion>
+</AccordionGroup>

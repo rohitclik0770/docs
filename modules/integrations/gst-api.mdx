@@ -1,0 +1,44 @@
+---
+title: "GST API"
+description: "Check a GST number. The format and check character are always checked; the registered name and status are fetched online through your own Masters India…"
+---
+
+
+## What it is
+
+Check a GST number. The format and check character are always checked; the registered name and status are fetched online through your own Masters India connection.
+
+## In detail
+
+Check a GSTIN: its format, state code and check character always; the registered name and status online through the workspace's own Masters India connection (paid by the workspace).
+
+<Info>
+**Where to find it:** Integrations & Compliance → GST and PAN Checks
+</Info>
+
+## Settings
+
+The company can choose **10 settings** for this feature in **Control Center → GST API → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Lookup tools" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **E-invoice status** | Is this GSTIN under e-invoicing? | On / off | On |
+    | **Return filing status** | Which returns a GSTIN filed, and when, for a financial year. | On / off | On |
+    | **Filing preference (monthly / quarterly)** | — | On / off | On |
+    | **GSTINs of a PAN** | Every GST registration of one PAN, in all states. | On / off | On |
+    | **Find by legal name** | Look a business up by name when its GSTIN is not at hand. | On / off | On |
+    | **PAN details** | Name, holder type and validity of a PAN. | On / off | On |
+    | **Usage count** | How many calls the account has made. | On / off | On |
+
+  </Accordion>
+  <Accordion title="Behaviour" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Remember an answer for (hours)** | The same lookup inside this time is answered from memory and is not counted again. 0 asks every time.<br />**Allowed:** 0 to 168 | Number | 12 |
+    | **Verify GSTINs on entry forms** | When a GST verification connection is active, verify entered GSTINs on customer, supplier, company and legal-entity forms. Results are advisory; saving is not blocked. | On / off | On |
+    | **Also show the e-invoice status there** | Needs the E-invoice status tool above. | On / off | On |
+
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,48 @@
+---
+title: "Payment Links & Gateways"
+description: "Send a customer a secure link to pay online (full, part or advance for COD) through a gateway such as PayU. The payment shows up by itself in the…"
+---
+
+
+## What it is
+
+Send a customer a secure link to pay online (full, part or advance for COD) through a gateway such as PayU. The payment shows up by itself in the customer's account.
+
+## In detail
+
+Send customers a secure payment link for an order (full, part or COD advance), take the money through a gateway such as PayU and see it land as a receipt in the customer ledger; refunds are asked for and approved by different people.
+
+<Info>
+**Where to find it:** Finance & Accounts → Gateway Payments
+</Info>
+
+<Note>**Needs first:** Customer Ledger & Payments, Sales Orders. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **8 settings** for this feature in **Control Center → Payment Links & Gateways → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Gateway and link life" icon="sliders">
+    Which connected gateway takes the money and for how long a link stays open. Keys are entered in Integrations &gt; Connections.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Payment gateway** | **Choices:** PayU | Pick one | PayU |
+    | **A link stays open for (hours)** | **Allowed:** 1 to 720 | Number | 48 |
+    | **Allow several open links of the same kind for one order** | Off: cancel the open link before making another. The amount can still never exceed what is left to pay. | On / off | Off |
+    | **The person who asked for a refund may approve it** | Off: someone else with the right to approve refunds decides. | On / off | Off |
+
+  </Accordion>
+  <Accordion title="Part payment and COD advance" icon="sliders">
+    How much of an order must be paid first when the customer pays in parts.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Offer part payment** | — | On / off | On |
+    | **Minimum part payment by order value** | Pairs of "order value from : minimum %". 0 means any amount; "full" means the whole amount must be paid. Example: 0:30, 3000:0, 4000:50, 5000:full - 30 % below 3,000, any amount from 3,000, 50 % from 4,000, full payment from 5,000.<br />*Shown only when* *Offer part payment* is On | Text | 0:30, 3000:0, 4000:50, 5000:full |
+    | **Ask for an advance on cash-on-delivery orders** | — | On / off | Off |
+    | **Least advance (% of the order)** | **Allowed:** 0 to 100<br />*Shown only when* *Ask for an advance on cash-on-delivery orders* is On | Number | 0 |
+
+  </Accordion>
+</AccordionGroup>

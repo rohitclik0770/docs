@@ -1,0 +1,44 @@
+---
+title: "Installations"
+description: "The job of installing equipment at a site, usually from a won quotation, moved through your own stages. Each stage can carry a share of the price as a…"
+---
+
+
+## What it is
+
+The job of installing equipment at a site, usually from a won quotation, moved through your own stages. Each stage can carry a share of the price as a billing milestone.
+
+## In detail
+
+The job of installing equipment at a site, usually from a won quotation: number of units, site, technician and target date, moved through your own stages. Each stage can carry a share of the price as a payment schedule, with what was received read from the customer's receipts in Finance. When the last stage is done, the units go into the Installed Units register. Nothing is invoiced, posted or moved from stock here.
+
+<Info>
+**Where to find it:** Service & Support → Installations
+
+**New button:** *New Installation*, also in the **+ Create** menu
+</Info>
+
+<Note>**Needs first:** Installed Units. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **6 settings** for this feature in **Control Center → Installations → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Stages and numbering" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Installation number format** | Tokens: &#123;SEQ&#125;, &#123;FY&#125;, &#123;YYYY&#125;, &#123;YY&#125;. | Text | INS/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Installation form** | The single form keeps the price from the quotation or lead and the stages from the setting above.<br />**Choices:** Full: quotation, price, several units, technician, stages · One elevator: site, elevator ID / type / capacity / floors, order date, expected completion | Pick one | Full: quotation, price, several units, technician, stages |
+    | **Lead field that holds the number of units** | The key of a lead form field, e.g. number_of_lifts. A new installation from that lead or its quotation starts with this many units. | Text | Blank |
+    | **Digits in the running number** | **Allowed:** 1 to 8 | Number | 4 |
+    | **Stages, in order** | One per line as "Stage \| % of the price due when it is reached". The % is optional; the shares should add up to 100. Each installation can change its own. | Long text | Order confirmed \| 40 Site ready Material delivered \| 50 Installation Testing Handed over \| 10 |
+
+  </Accordion>
+  <Accordion title="When the last stage is done" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Free service after handover (months)** | Each unit handed over goes into the Installed Units register with free service until this many months later. 0 = none.<br />**Allowed:** 0 to 120 | Number | 12 |
+
+  </Accordion>
+</AccordionGroup>

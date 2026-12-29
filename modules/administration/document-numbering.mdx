@@ -1,0 +1,39 @@
+---
+title: "Document Numbering"
+description: "The number format for orders, purchase orders, challans and dispatch notes (prefix, financial year, running number), for example `SO/26-27/0001`."
+---
+
+
+<Tip>This feature is **always on**.</Tip>
+
+## What it is
+
+The number format for orders, purchase orders, challans and dispatch notes (prefix, financial year, running number), for example `SO/26-27/0001`.
+
+## In detail
+
+Number formats for sales orders, purchase orders, stock challans and dispatch notes — prefixes, financial year, date and time parts, running number.
+
+## Settings
+
+The company can choose **10 settings** for this feature in **Control Center → Document Numbering → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Document numbers" icon="sliders">
+    How new documents are numbered. Existing documents keep their numbers; a new format continues after the highest number already used.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Sales orders** | Tokens: &#123;FY&#125; 26-27 · &#123;YYYY&#125; · &#123;YY&#125; · &#123;MM&#125; · &#123;DD&#125; · &#123;HH&#125; · &#123;MI&#125; · &#123;SS&#125; · &#123;SEQ&#125; running number (restarts each financial year). | Text | SO/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Purchase orders** | — | Text | PO/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Stock transfers** | — | Text | TRF/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Direct outwards** | — | Text | DO/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Sample issues** | — | Text | SMP/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Dispatch notes** | — | Text | DN/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Assembly orders** | — | Text | AO/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Production entries** | — | Text | PE/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Work orders** | — | Text | WO/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Digits in the running number** | 3 gives 001, 002 …; 1 gives 1, 2 …<br />**Allowed:** 1 to 8 | Number | 3 |
+
+  </Accordion>
+</AccordionGroup>

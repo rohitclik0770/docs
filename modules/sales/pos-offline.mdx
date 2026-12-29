@@ -1,0 +1,33 @@
+---
+title: "Offline POS"
+description: "Lets the counter keep billing when the internet drops. Bills are kept on the device and sent when the connection is back. Each device has its own bill…"
+---
+
+
+## What it is
+
+Lets the counter keep billing when the internet drops. Bills are kept on the device and sent when the connection is back. Each device has its own bill numbers, and every bill is still checked by the system.
+
+## In detail
+
+Counter devices that keep a copy of the register's catalogue and queue bills while the connection is down. Each device has its own bill series; queued bills are replayed through the normal checks, and any the server cannot post wait for a manager to retry or discard them.
+
+<Info>
+**Where to find it:** Customers & Sales → Offline Bills
+</Info>
+
+<Note>**Needs first:** Point of Sale. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **2 settings** for this feature in **Control Center → Offline POS → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Rules for offline bills" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Oldest bill the server will post (hours)** | A bill older than this when it reaches the server is held for review instead of posted.<br />**Allowed:** 1 to 720 | Number | 48 |
+    | **Price difference allowed (amount)** | The server prices every bill again. If its total differs from what the counter charged by more than this, the bill is held for review. The server never posts a bill at the counter's own prices.<br />**Allowed:** 0 to 100 | Number | 1 |
+
+  </Accordion>
+</AccordionGroup>

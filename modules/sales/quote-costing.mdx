@@ -1,0 +1,42 @@
+---
+title: "Quotation Costing"
+description: "An internal sheet, never shown to the customer. It adds up parts at purchase price, labour, transport and overheads, then shows your **margin**. It…"
+---
+
+
+## What it is
+
+An internal sheet, never shown to the customer. It adds up parts at purchase price, labour, transport and overheads, then shows your **margin**. It also tells you what price would reach your target margin.
+
+## In detail
+
+An internal costing sheet on each quotation: parts from the item master at their purchase price, labour, transport and overhead rows, total cost against the price before tax, margin and the price that would reach the target margin. Seen only with the "See and edit quotation costing" right; ticked rows can print on the quotation as included (description only). Copied to a new revision.
+
+<Note>**Needs first:** Quotations. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **5 settings** for this feature in **Control Center → Quotation Costing → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Cost rows" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Kinds of cost** | One per line. Rows picked from the item master are always "Material" (the first kind). | Long text | Material Labour Transport Overhead Other |
+    | **Ready-made rows** | Added to a new costing sheet, one per line: "Kind \| Description \| Qty \| Unit cost", e.g. "Labour \| Installation team \| 1 \| 45000". Unit cost may be empty. | Long text | Blank |
+
+  </Accordion>
+  <Accordion title="Margin" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Target margin (%)** | Margin on the price before tax. The sheet shows the price that would reach it; the quotation is changed only by editing it.<br />**Allowed:** 0 to 95 | Number | 25 |
+
+  </Accordion>
+  <Accordion title="On the quotation" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Print ticked rows as "included" (description only)** | — | On / off | On |
+    | **Heading** | — | Text | Included in this offer |
+
+  </Accordion>
+</AccordionGroup>

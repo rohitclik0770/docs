@@ -1,0 +1,51 @@
+---
+title: "Statutory Reports (GST)"
+description: "GSTR-1 data, the GSTR-3B working sheet, input-credit, purchase and sales registers, and the TCS report for a month, quarter or year."
+---
+
+
+## What it is
+
+GSTR-1 data, the GSTR-3B working sheet, input-credit, purchase and sales registers, and the TCS report for a month, quarter or year.
+
+## In detail
+
+GSTR-1 data (B2B, B2C, credit / debit notes, exports, HSN summary, document series), the GSTR-3B working sheet, the input-credit, purchase and sales registers and the TCS report for a month, quarter or financial year and a legal entity. Totals are checked against the invoices; CSV downloads.
+
+<Info>
+**Where to find it:** Finance & Accounts → Overview, GSTR-1, GSTR-3B, Input Credit, Registers, TCS
+</Info>
+
+<Note>**Needs first:** Customer Invoices. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **11 settings** for this feature in **Control Center → Statutory Reports (GST) → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="GST reports" icon="sliders">
+    Limits the GST reports use to sort invoices. Confirm them with your chartered accountant: the law changes them from time to time.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Large B2C invoice: inter-state invoice value above** | An inter-state invoice to a buyer without a GSTIN above this value is listed one by one (GSTR-1 "B2C large"); the rest are summed by state and rate ("B2C small"). Check the current limit with your CA before filing.<br />**Allowed:** 0 to 999999999 | Number | 100000 |
+
+  </Accordion>
+  <Accordion title="Tally export" icon="sliders">
+    The ledger and group names written in the Tally vouchers CSV. Use the names your Tally company already has. &#123;rate&#125; stands for the GST rate of the line.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Customer ledger group** | — | Text | Sundry Debtors |
+    | **Supplier ledger group** | — | Text | Sundry Creditors |
+    | **Sales ledger name** | — | Text | Sales @ &#123;rate&#125;% |
+    | **Sales ledger group** | — | Text | Sales Accounts |
+    | **Purchase ledger name** | — | Text | NET PURCHASE @ &#123;rate&#125;% |
+    | **Purchase ledger group** | — | Text | Purchase Accounts |
+    | **Tax ledger group (CGST / SGST / IGST / cess / TCS)** | — | Text | Duties & Taxes |
+    | **TCS ledger name** | — | Text | TCS |
+    | **Round-off ledger name** | — | Text | Round Off |
+    | **Round-off ledger group** | — | Text | Indirect Expenses |
+
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,67 @@
+---
+title: "Security Policies"
+description: "Password rules (special character, no common passwords, expiry, no reuse), two-step sign-in, allowed networks, and single sign-on."
+---
+
+
+## What it is
+
+Password rules (special character, no common passwords, expiry, no reuse), two-step sign-in, allowed networks, and single sign-on.
+
+## In detail
+
+Password rules (special character, no common passwords, expiry, history), two-factor sign-in, allowed sign-in networks, sign-in history retention and single sign-on enforcement.
+
+## Settings
+
+The company can choose **12 settings** for this feature in **Control Center → Security Policies → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Password rules" icon="sliders">
+    Rules for the passwords people choose. They apply when a password is set or changed; existing passwords are not read or reset.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Require a special character (such as ! @ # $)** | — | On / off | Off |
+    | **Refuse very common passwords (password, 123456, qwerty …)** | — | On / off | On |
+    | **Passwords expire after (days)** | 0 switches expiry off. After this many days a person can only open their profile to choose a new password, or sign out. Counted from the last change (from today for passwords set before this was switched on).<br />**Allowed:** 0 to 3650 | Number | 0 |
+    | **Refuse the last N passwords** | 0 switches it off. A person cannot go back to one of their last N passwords. Only a one-way hash of each is kept.<br />**Allowed:** 0 to 24 | Number | 0 |
+
+  </Accordion>
+  <Accordion title="Two-factor sign-in" icon="sliders">
+    A six-digit code from an authenticator app (Google Authenticator, Microsoft Authenticator, Authy, 1Password) after the password. Anyone can switch it on for themselves from their profile; this sets who must.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Who must use two-factor sign-in** | **Choices:** Nobody (optional) · Administrators (users with every right) · Everyone | Pick one | Nobody (optional) |
+    | **Grace period (days)** | People who must use it can keep signing in without it for this many days from the day the rule starts to apply; after that they are taken to the set-up screen and can do nothing else until it is done. 0 means at once.<br />**Allowed:** 0 to 90 | Number | 7 |
+    | **Remember this device (days)** | 0 (the default) never asks to remember a device. Above 0, the code screen offers "trust this device" for that many days.<br />**Allowed:** 0 to 90 | Number | 0 |
+
+  </Accordion>
+  <Accordion title="Where people may sign in from" icon="sliders">
+    Limit sign-in to company networks. Leave empty to allow any address.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Allowed addresses (one per line)** | IPv4 or IPv6 addresses or ranges such as 203.0.113.7 or 203.0.113.0/24. Once there is at least one line, nobody can sign in from anywhere else. If you lock yourself out, the Clikoz console (Workspace → Security) can clear the list. | Long text | Blank |
+    | **Administrators may sign in from any address** | A break-glass: users with every right ignore the list. Switch it on only if you accept that an administrator password alone then opens the workspace from anywhere. | On / off | Off |
+
+  </Accordion>
+  <Accordion title="Sign-in history" icon="sliders">
+    Every sign-in, failure, two-factor step and lockout is recorded with the address and device (Administration → Sign-in History).
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Keep sign-in history for (days)** | Older rows are deleted nightly.<br />**Allowed:** 30 to 3650 | Number | 365 |
+
+  </Accordion>
+  <Accordion title="Single sign-on" icon="sliders">
+    Connect Google, Microsoft or another OpenID Connect provider under Integrations. People are matched to an existing active user by verified e-mail.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Enforce single sign-on** | Staff can only sign in through the provider; the password form is refused except for administrators when the break-glass below is on. | On / off | Off |
+    | **Administrators may still use a password** | — | On / off | On |
+
+  </Accordion>
+</AccordionGroup>

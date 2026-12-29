@@ -1,0 +1,48 @@
+---
+title: "Manual Stock Adjustments"
+description: "Correct one item at one place (found, damaged, expired, lost) with a reason. A second person approves before the stock changes; small changes can pass…"
+---
+
+
+## What it is
+
+Correct one item at one place (found, damaged, expired, lost) with a reason. A second person approves before the stock changes; small changes can pass under a limit.
+
+## In detail
+
+Stock found, damaged, expired, lost or put right for one item at one place, with a reason. A second person approves it before stock changes (small ones may be let through by a limit); a posted adjustment is reversed, never edited.
+
+<Info>
+**Where to find it:** Inventory & Warehouse → Manual Adjustments
+
+**New button:** *New Stock Adjustment*, also in the **+ Create** menu
+</Info>
+
+<Note>**Needs first:** Stock Overview. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **6 settings** for this feature in **Control Center → Manual Stock Adjustments → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Approval" icon="sliders">
+    A manual adjustment changes stock only after a second person with the approval right accepts it. Set a limit to let small ones through; with no limit every adjustment waits.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **The approver must be a different person** | Nobody approves the adjustment they asked for themselves. | On / off | On |
+    | **Quantity up to which no approval is needed** | 0 means no quantity limit. An adjustment above this quantity always waits for approval.<br />**Allowed:** 0 to 999999999 | Number | 0 |
+    | **Value up to which no approval is needed** | 0 means no value limit. With both limits at 0 every adjustment waits for approval. Value is quantity x the item's average cost.<br />**Allowed:** 0 to 999999999 | Number | 0 |
+    | **Adjustment number format** | Use &#123;FY&#125; for the financial year and &#123;SEQ&#125; for the running number. | Text | ADJ/&#123;FY&#125;/&#123;SEQ&#125; |
+
+  </Accordion>
+  <Accordion title="E-mail code" icon="sliders">
+    A lightweight safeguard where there is no approval step: before an adjustment that posts at once is saved, the signed-in person enters a 6-digit code e-mailed to their own account address. Each code works once, for one document.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Ask for an e-mail code before this posts** | Off: nothing changes. On: posting a manual stock adjustment needs a code sent to the e-mail address of the person posting (a user without an e-mail address cannot post). A step that someone else approves is not asked for a code. | On / off | Off |
+    | **Code is valid for (minutes)** | Between 5 and 30 minutes. Five wrong tries cancel the code; a new one can be asked for after 30 seconds, five times an hour.<br />**Allowed:** 5 to 30 | Number | 10 |
+
+  </Accordion>
+</AccordionGroup>

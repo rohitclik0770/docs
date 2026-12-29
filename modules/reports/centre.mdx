@@ -1,0 +1,52 @@
+---
+title: "Reports Centre"
+description: "One place for the standard reports (orders, staff and customer performance, payments, stock, leads, support, calls, attendance) with filters and a…"
+---
+
+
+## What it is
+
+One place for the standard reports (orders, staff and customer performance, payments, stock, leads, support, calls, attendance) with filters and a spreadsheet download.
+
+## In detail
+
+One place for the standard reports — orders, staff and customer performance, payments, inventory, leads, support, calls, agent scorecard and attendance — with filters, paging and a limited CSV download. A report appears once its module has data.
+
+<Info>
+**Where to find it:** Reports & Analytics → Reports Centre
+</Info>
+
+## Settings
+
+The company can choose **7 settings** for this feature in **Control Center → Reports Centre → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Export" icon="sliders">
+    CSV downloads are limited so a report cannot be used to take the whole database.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Rows in one CSV download** | A longer report is cut at this many rows and says so.<br />**Allowed:** 100 to 50000 | Number | 5000 |
+
+  </Accordion>
+  <Accordion title="Reports shown" icon="sliders">
+    Leave empty to show every report the modules you use offer. Choose some to show only those.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Show only these reports** | — | Pick several, from your reports | Blank |
+
+  </Accordion>
+  <Accordion title="Reports by e-mail every day" icon="sliders">
+    The chosen reports are e-mailed as CSV files once a day after the set time, run with the rights of an administrator. Data leaves the company: send only to people who may see it.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **E-mail reports every day** | — | On / off | Off |
+    | **Send to** | One e-mail address per line (up to 20). Nothing is sent while this is empty.<br />*Shown only when* *E-mail reports every day* is On | Long text | Blank |
+    | **Reports** | *Shown only when* *E-mail reports every day* is On | Pick several, from your reports | Blank |
+    | **Send after (HH:MM, workspace time)** | *Shown only when* *E-mail reports every day* is On | Text | 17:30 |
+    | **Days covered, ending today** | Reports with a date filter cover this many days; 1 is today only, 7 the last week.<br />**Allowed:** 1 to 31<br />*Shown only when* *E-mail reports every day* is On | Number | 1 |
+
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,35 @@
+---
+title: "Receive Stock Transfers"
+description: "Goods 'in transit' wait until the receiving place confirms them, in full or with short or damaged quantities. Differences go back to the sender, and…"
+---
+
+
+## What it is
+
+Goods "in transit" wait until the receiving place confirms them, in full or with short or damaged quantities. Differences go back to the sender, and late receipts are flagged.
+
+## In detail
+
+Transfers wait in transit until the receiving place confirms them, in full or with short / damaged quantities and a reason. Differences go back to the sender as a list; challans not received in time are flagged.
+
+<Info>
+**Where to find it:** Inventory & Warehouse → Receive Stock Transfers
+</Info>
+
+<Note>**Needs first:** Stock Transfers. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **2 settings** for this feature in **Control Center → Receive Stock Transfers → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Receipt of transfers" icon="sliders">
+    A transfer to a place that confirms receipt leaves the sender at dispatch and waits in transit until the receiving place confirms it, line by line, as received, damaged or short.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Transfers that wait in transit** | Other transfers keep arriving at once, as before. Batch or serial tracked items cannot wait in transit.<br />**Choices:** Transfers to an outlet · Every transfer to another place | Pick one | Transfers to an outlet |
+    | **Warn when a transfer is not received after (days)** | Challans waiting longer are marked overdue in the list.<br />**Allowed:** 1 to 60 | Number | 2 |
+
+  </Accordion>
+</AccordionGroup>

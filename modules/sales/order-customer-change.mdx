@@ -1,0 +1,29 @@
+---
+title: "Change Order Customer"
+description: "Move an order made for the wrong customer to the right one, with a reason kept in the history. This is only allowed while nothing has been picked,…"
+---
+
+
+## What it is
+
+Move an order made for the wrong customer to the right one, with a reason kept in the history. This is only allowed while nothing has been picked, billed or paid on it.
+
+## In detail
+
+Move an order raised for the wrong customer to the right one, with a reason that stays in the order history and the audit log. Only a pending order with no pick ticket, invoice or payment can move; nothing else on the order changes.
+
+<Note>**Needs first:** Sales Orders. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **2 settings** for this feature in **Control Center → Change Order Customer → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Moving an order to another customer" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Use the new customer's billing and delivery addresses** | Off: the order keeps the addresses it has. | On / off | On |
+    | **Allow it after money was collected or asked for** | Off (safer): an order with a payment or a live payment link cannot move, because the money belongs to the old customer. | On / off | Off |
+
+  </Accordion>
+</AccordionGroup>

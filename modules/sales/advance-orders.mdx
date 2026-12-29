@@ -1,0 +1,38 @@
+---
+title: "Advance Orders"
+description: "Made-to-order items, such as birthday cakes, priced from a rate chart (for example by flavour and weight). The customer pays an advance; at hand-over…"
+---
+
+
+## What it is
+
+Made-to-order items, such as birthday cakes, priced from a rate chart (for example by flavour and weight). The customer pays an advance; at hand-over the bill is made and the advance is set against it.
+
+## In detail
+
+Made-to-order cakes priced from a flavour rate grid. When Finance is enabled, advances and approved refunds post to the customer ledger; hand-over creates a draft invoice whose issue applies available receipts. Advance orders do not move stock.
+
+<Info>
+**Where to find it:** Customers & Sales → Advance Orders
+
+**New button:** *New Advance Order*, also in the **+ Create** menu
+</Info>
+
+<Note>**Needs first:** Custom Orders. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **3 settings** for this feature in **Control Center → Advance Orders → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Order rules" icon="sliders">
+    What a cashier may do when taking, paying and handing over a made-to-order cake. Every rule is checked again on the server.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Smallest advance (% of the price)** | The least a customer must pay when the order is taken. 0 means an order can be taken with no advance.<br />**Allowed:** 0 to 100 | Number | 0 |
+    | **Largest line discount a cashier may give (%)** | Above it the order is refused unless the person holds the right to allow bigger discounts.<br />**Allowed:** 0 to 100 | Number | 10 |
+    | **Hand over only when fully paid** | When on, an order with a balance cannot be marked delivered until the balance is collected. | On / off | Off |
+
+  </Accordion>
+</AccordionGroup>

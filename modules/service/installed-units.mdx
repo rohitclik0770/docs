@@ -1,0 +1,69 @@
+---
+title: "Installed Units"
+description: "The register of equipment at customers' sites (lifts, RO plants, generators …): site and map link, specification, commissioning date, free service…"
+---
+
+
+## What it is
+
+The register of equipment at customers' sites (lifts, RO plants, generators …): site and map link, specification, commissioning date, free service period, service cycle, next due date and the technician.
+
+## In detail
+
+The register of equipment installed at customers' sites (lifts, RO plants, gensets …): site and map link, specification, commissioning, free service, service cycle and next due date, assigned technician, and whether it is working, with every status change kept. Warranties, AMC contracts, visits and service jobs can belong to a unit. Records only; nothing is billed or moved from stock.
+
+<Info>
+**Where to find it:** Service & Support → Installed Units
+
+**New button:** *New Installed unit*, also in the **+ Create** menu
+</Info>
+
+## Settings
+
+The company can choose **18 settings** for this feature in **Control Center → Installed Units → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="What the units are called and how they are numbered" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Name of one unit** | Shown on every screen, e.g. Elevator, RO plant, Genset. | Text | Installed unit |
+    | **Name of several units** | — | Text | Installed units |
+    | **Unit number format** | Tokens: &#123;SEQ&#125; running number, &#123;FY&#125;, &#123;YYYY&#125;, &#123;YY&#125;. A number already used gets -2, -3 … | Text | UNIT-&#123;SEQ&#125; |
+    | **Digits in the running number** | **Allowed:** 1 to 8 | Number | 4 |
+    | **Unit types to choose from** | One per line, e.g. Passenger, Freight, Home lift. Empty: no type field. | Long text | Blank |
+
+  </Accordion>
+  <Accordion title="Specification kept for each unit" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Specification fields** | One per line as "Label \| type \| choices". Types: text, number, select (choices separated by commas). Example: Machine \| select \| Gearless, Geared, Hydraulic | Long text | Blank |
+
+  </Accordion>
+  <Accordion title="Service cycle" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Unit form** | Fields the short form leaves out keep what was saved.<br />**Choices:** Full: make, model, serial, address, technician, specification · Short: customer, number, location, site, city, type, dates, service cycle, notes | Pick one | Full: make, model, serial, address, technician, specification |
+    | **Service cycles offered (days)** | Comma separated. The next service falls due this many days after the last completed visit. | Text | 30, 60, 90, 180, 365 |
+    | **Default service cycle (days)** | 0 = no cycle.<br />**Allowed:** 0 to 3650 | Number | 90 |
+
+  </Accordion>
+  <Accordion title="Messages to the customer" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Message the customer on WhatsApp from a unit's current issue** | A button on a unit that is not working opens WhatsApp with the "Unit breakdown reported" text. The person pressing it sends the message. | On / off | On |
+    | **Send the customer a message when a unit goes down** | When a unit becomes not working or critical. Sent by the "Unit breakdown reported" rules in Communications → Notifications, only on a connected channel; nothing is sent while those rules are off. | On / off | Off |
+
+  </Accordion>
+  <Accordion title="QR page" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **A QR code on each unit opens a page to report a problem** | No sign-in. The customer reports an emergency or another problem; the unit's status changes and its technician is told. No service job or charge is created. | On / off | Off |
+    | **Name shown on the page** | Empty: the company name. | Text | Blank |
+    | **Phone to call (emergency button)** | — | Text | Blank |
+    | **Emergency button** | — | Text | Emergency — someone is stuck |
+    | **Report button** | — | Text | Report an issue — other problems |
+    | **Show the last service visits** | — | On / off | On |
+    | **Show the maintenance contract status** | — | On / off | On |
+
+  </Accordion>
+</AccordionGroup>

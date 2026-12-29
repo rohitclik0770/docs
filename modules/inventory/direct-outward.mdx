@@ -1,0 +1,57 @@
+---
+title: "Direct Outward"
+description: "Send goods to a customer without an order, such as samples or replacements, with a challan."
+---
+
+
+## What it is
+
+Send goods to a customer without an order, such as samples or replacements, with a challan.
+
+## In detail
+
+Goods out to a customer without a sales order — samples kept, replacements — taken from stock with a challan.
+
+<Info>
+**Where to find it:** Inventory & Warehouse → Direct Outward
+
+**New button:** *New Direct Outward*, also in the **+ Create** menu
+</Info>
+
+<Note>**Needs first:** Stock Overview. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **9 settings** for this feature in **Control Center → Direct Outward → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Issue to an installed unit" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Ask whether the goods go to an installed unit / site** | A reason "Issued to &lt;unit&gt; / Site" with the unit to pick: its customer and site fill the challan, and the challan names the unit. Needs Installed Units. | On / off | Off |
+
+  </Accordion>
+  <Accordion title="Customer" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **A customer name is required** | On: every goods-out entry must name who it went to (picked from the list or typed). Off: the customer may be left empty and the entry is saved as a walk-in. | On / off | Off |
+
+  </Accordion>
+  <Accordion title="Sales person" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Ask for the sales person** | **Choices:** No · Yes, optional · Yes, required | Pick one | No |
+    | **Offer only these user types** | User types separated by commas, e.g. "Sales, Store". Empty: every active staff member. | Text | Blank |
+    | **Choose the person entering it by default** | — | On / off | On |
+
+  </Accordion>
+  <Accordion title="Quick goods out of one serial unit" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **A serial number in stock found in the search opens a quick goods out** | Asks only for the customer, the phone and a description. Off: the search opens the unit's details. | On / off | On |
+    | **Ask for the price** | Filled in with the product's sale price; it can be changed. | On / off | On |
+    | **The phone number is required** | — | On / off | Off |
+    | **The description is required** | — | On / off | Off |
+
+  </Accordion>
+</AccordionGroup>

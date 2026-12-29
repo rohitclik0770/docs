@@ -1,0 +1,42 @@
+---
+title: "Purchase Entry"
+description: "Type in a supplier's bill as the goods arrive and the stock goes up at once, with batch, expiry and MRP. Useful for shops and pharmacies that do not…"
+---
+
+
+## What it is
+
+Type in a supplier's bill as the goods arrive and the stock goes up at once, with batch, expiry and MRP. Useful for shops and pharmacies that do not use purchase orders.
+
+## In detail
+
+Key in a supplier's bill as the goods arrive: stock in at once, with batch, expiry and MRP for batch-tracked items (a shop or pharmacy without purchase orders).
+
+<Info>
+**Where to find it:** Inventory & Warehouse → Purchase Entry
+
+**New button:** *New Purchase Entry*, also in the **+ Create** menu
+</Info>
+
+<Note>**Needs first:** Stock Overview. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **2 settings** for this feature in **Control Center → Purchase Entry → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Receive form" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Short receive form** | Vendor (required), bill / invoice number, notes and the part lines with quantity and price. The goods go into the only warehouse (a choice appears when there are several) on today's date; no bill date, sub-location, free quantity or MRP. | On / off | Off |
+
+  </Accordion>
+  <Accordion title="Suppliers and their items" icon="sliders">
+    Whether a purchase entry may hold items that are not allocated to the chosen supplier.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Items not allocated to the supplier** | Block refuses the save on the server too, so a supplier must have its items allocated before it can be bought from.<br />**Choices:** Allowed (no check) · Show the supplier's items first; others only on request · Allowed, with a warning on the line · Not allowed: only the supplier's items, and a supplier is required | Pick one | Allowed (no check) |
+
+  </Accordion>
+</AccordionGroup>

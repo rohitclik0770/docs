@@ -1,0 +1,35 @@
+---
+title: "Stock Reservation"
+description: "Hold stock for confirmed orders without moving it, so you see Total, Reserved and Available. The hold is released if the order is cancelled."
+---
+
+
+## What it is
+
+Hold stock for confirmed orders without moving it, so you see Total, Reserved and Available. The hold is released if the order is cancelled.
+
+## In detail
+
+Hold stock for confirmed orders without moving it, and show Total, Reserved, Out and Available per product. A hold follows the order: out when the parcel leaves, consumed when delivered, released when cancelled or returned.
+
+<Info>
+**Where to find it:** Inventory & Warehouse → Stock Position, Reservations
+</Info>
+
+<Note>**Needs first:** Stock Overview, Sales Orders. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **2 settings** for this feature in **Control Center → Stock Reservation → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="When stock is held" icon="sliders">
+    An order promises stock to a customer. Unpaid and abandoned orders hold nothing unless you choose otherwise.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Hold stock when** | The order flow calls the reservation at that moment; a hold fails with an "insufficient stock" message when there is not enough available.<br />**Choices:** The order is confirmed (paid, part-paid or cash on delivery accepted) · The order is created (released again if not confirmed in time) | Pick one | The order is confirmed (paid, part-paid or cash on delivery accepted) |
+    | **Release an unconfirmed hold after (hours)** | **Allowed:** 1 to 720<br />*Shown only when* *Hold stock when* is The order is created (released again if not confirmed in time) | Number | 24 |
+
+  </Accordion>
+</AccordionGroup>

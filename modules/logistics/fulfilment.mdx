@@ -1,0 +1,77 @@
+---
+title: "Order Fulfilment"
+description: "Every order from confirmation to delivery on one board (picking, packing, dispatch, invoice, shipping, proof), using only the steps your business needs."
+---
+
+
+## What it is
+
+Every order from confirmation to delivery on one board (picking, packing, dispatch, invoice, shipping, proof), using only the steps your business needs.
+
+## In detail
+
+Every order from confirmation to delivery on one board: picking, packing, dispatch, invoice, shipping and proof of delivery, with the steps each business uses.
+
+<Info>
+**Where to find it:** Logistics → Fulfilment Board
+</Info>
+
+<Note>**Needs first:** Sales Orders. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **32 settings** for this feature in **Control Center → Order Fulfilment → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Steps from order to delivery" icon="sliders">
+    Switch on the steps this business uses and call them what the team calls them.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Confirm / approve the order first** | Orders wait for a manager before stock is picked. | On / off | Off |
+    | **Name** | *Shown only when* *Confirm / approve the order first* is On | Text | Confirmed |
+    | **Pick ticket / outward challan (stock is booked)** | — | On / off | On |
+    | **Name** | *Shown only when* *Pick ticket / outward challan (stock is booked)* is On | Text | Picked |
+    | **Packing** | Number of boxes and who packed. | On / off | Off |
+    | **Name** | *Shown only when* *Packing* is On | Text | Packed |
+    | **Dispatch planning (vehicle, transporter)** | — | On / off | On |
+    | **Name** | *Shown only when* *Dispatch planning (vehicle, transporter)* is On | Text | Dispatch planned |
+    | **Invoice** | — | On / off | On |
+    | **Name** | *Shown only when* *Invoice* is On | Text | Invoiced |
+    | **Invoice before dispatch planning** | *Shown only when* *Invoice* is On | On / off | Off |
+    | **Shipping (courier / transporter, tracking number)** | — | On / off | Off |
+    | **Name** | *Shown only when* *Shipping (courier / transporter, tracking number)* is On | Text | Shipped |
+    | **Last step name** | — | Text | Delivered |
+
+  </Accordion>
+  <Accordion title="Delivery" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Proof of delivery** | **Choices:** Not needed · Name of who received it · Signed copy / photo (file) · Receiver name and file | Pick one | Signed copy / photo (file) |
+    | **Couriers and transporters** | One per line; offered when shipping. | Long text | By hand Own vehicle DTDC Blue Dart Delhivery V-Trans |
+    | **Expected delivery in (days)** | Proposed when shipping; 0 leaves it blank.<br />**Allowed:** 0 to 60 | Number | 3 |
+
+  </Accordion>
+  <Accordion title="Dispatch documents and details" icon="sliders">
+    Choose which documents and transport details this workspace collects before a pick ticket moves to dispatch planning.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Allow dispatch document uploads** | Turn off when this workspace does not collect documents on pick tickets. | On / off | On |
+    | **Require a dispatch document before planning** | *Shown only when* *Allow dispatch document uploads* is On | On / off | On |
+    | **Dispatch document types** | Up to 12 types, one per line (for example Invoice, E-Way Bill, or Packing Slip). Leave blank to use Invoice. | Long text | Invoice E-Invoicing E-Way Billing Others |
+    | **Allow multiple dispatch documents** | *Shown only when* *Allow dispatch document uploads* is On | On / off | On |
+    | **Allow vehicle allocation from pick tickets** | — | On / off | On |
+    | **Require vehicle allocation before dispatch** | *Shown only when* *Allow vehicle allocation from pick tickets* is On | On / off | Off |
+    | **Require a dispatch date** | *Shown only when* *Allow vehicle allocation from pick tickets* is On | On / off | On |
+    | **Collect the number of boxes** | *Shown only when* *Allow vehicle allocation from pick tickets* is On | On / off | On |
+    | **Require the number of boxes** | *Shown only when* *Collect the number of boxes* is On | On / off | Off |
+    | **Collect a transport ID for an outside vehicle** | *Shown only when* *Allow vehicle allocation from pick tickets* is On | On / off | On |
+    | **Require the transport ID for an outside vehicle** | *Shown only when* *Collect a transport ID for an outside vehicle* is On | On / off | Off |
+    | **Allow a second vehicle** | *Shown only when* *Allow vehicle allocation from pick tickets* is On | On / off | On |
+    | **Collect dispatch remarks** | *Shown only when* *Allow vehicle allocation from pick tickets* is On | On / off | On |
+    | **Require dispatch remarks** | *Shown only when* *Collect dispatch remarks* is On | On / off | Off |
+    | **Allow service allocation from delivered pick tickets** | When disabled, staff cannot create a service request from a delivered ticket. | On / off | On |
+
+  </Accordion>
+</AccordionGroup>

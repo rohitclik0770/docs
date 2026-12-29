@@ -1,0 +1,50 @@
+---
+title: "Inspections (Incoming, In-Process, Final)"
+description: "Check goods against the plan: a result for each check, photos, and a decision (accept, accept with deviation, reject). Inspections can start by…"
+---
+
+
+## What it is
+
+Check goods against the plan: a result for each check, photos, and a decision (accept, accept with deviation, reject). Inspections can start by themselves at goods receipt or at a production step.
+
+## In detail
+
+Inspect goods received, work in process and finished goods against a plan: a result per parameter, photos, and a decision (accept, accept with deviation, reject). Gates can start inspections from goods receipt, production stages and dispatch.
+
+<Info>
+**Where to find it:** Quality → Inspections
+
+**New button:** *New Inspection*, also in the **+ Create** menu
+</Info>
+
+<Note>**Needs first:** Stock Overview. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **8 settings** for this feature in **Control Center → Inspections (Incoming, In-Process, Final) → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Gates in the existing flows" icon="sliders">
+    Each gate starts an inspection (or stops a step) at a point of an existing flow. All are off: switch on only the ones this company uses. A gate needs an active inspection plan for the item (and stage).
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Goods receipt gate** | When stock is received against a purchase order, every line whose item has an active goods-receipt plan gets a pending inspection. | On / off | Off |
+    | **Hold received stock until it is inspected** | Needs the Quality Holds feature. The received quantity cannot be issued or dispatched until the inspection accepts it; a rejected part stays on hold. | On / off | Off |
+    | **Production stage gate** | When progress is logged at a production stage, a pending in-process inspection is raised if a plan exists for that stage (matched by stage name) or the item. | On / off | Off |
+    | **Stage must be inspected before the next stage** | The next stage of the work order cannot log progress while the previous stage has an inspection that is not decided yet. | On / off | Off |
+    | **Dispatch gate** | An item with an active final-inspection plan cannot be dispatched while a final inspection of it is undecided, or before any final inspection of it was accepted. | On / off | Off |
+
+  </Accordion>
+  <Accordion title="Rules" icon="sliders">
+    How decisions are taken and numbered.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Raise a non-conformance report when an inspection rejects** | Needs the Non-Conformance feature. The report is opened for you to add the cause and the disposition. | On / off | On |
+    | **A rejection needs a photo or file** | The inspector must attach at least one photo or document before rejecting. | On / off | Off |
+    | **Inspection number format** | Use &#123;FY&#125; for the financial year and &#123;SEQ&#125; for the running number. | Text | QI/&#123;FY&#125;/&#123;SEQ&#125; |
+
+  </Accordion>
+</AccordionGroup>

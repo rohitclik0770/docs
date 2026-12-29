@@ -1,0 +1,32 @@
+---
+title: "Audit Logs"
+description: "A permanent record of sensitive actions: who, when, from where, and what changed. Entries cannot be edited or deleted."
+---
+
+
+## What it is
+
+A permanent record of sensitive actions: who, when, from where, and what changed. Entries cannot be edited or deleted.
+
+## In detail
+
+An append-only trail of sensitive actions — who, when, from where, before and after. Entries cannot be edited or deleted; an optional retention period removes old ones.
+
+<Info>
+**Where to find it:** Administration & Access → Audit Logs
+</Info>
+
+## Settings
+
+The company can choose **1 settings** for this feature in **Control Center → Audit Logs → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Retention" icon="sliders">
+    The audit log is append-only: nobody can edit or delete an entry. Old entries can be removed automatically after a period.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Keep entries for (days)** | 0 keeps everything. Entries older than this are removed by the audit:prune command.<br />**Allowed:** 0 to 3650 | Number | 0 |
+
+  </Accordion>
+</AccordionGroup>

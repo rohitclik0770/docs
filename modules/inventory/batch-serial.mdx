@@ -1,0 +1,56 @@
+---
+title: "Batch, Expiry & Serial Tracking"
+description: "Follow batches (with expiry dates) and serial numbers through receipts, sales, returns and recalls. When the system picks a batch, the one that expires…"
+---
+
+
+## What it is
+
+Follow batches (with expiry dates) and serial numbers through receipts, sales, returns and recalls. When the system picks a batch, the one that expires first goes first.
+
+## In detail
+
+Track batches and serial units through receipts, issues, returns and recalls. Automatic batch picks use first-expiry-first-out.
+
+<Info>
+**Where to find it:** Inventory & Warehouse → Batch & Serial Tracking
+</Info>
+
+<Note>**Needs first:** Stock Overview. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **15 settings** for this feature in **Control Center → Batch, Expiry & Serial Tracking → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Receiving rules" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Track new products automatically** | Every product created from now on starts with this tracking. Products already there keep theirs: Batch & Serial Tracking → Which products are tracked → Apply to all.<br />**Choices:** Off (choose tracking per product) · On: by batch and expiry · On: by serial number | Pick one | Off (choose tracking per product) |
+    | **Require batch details on batch-tracked receipts** | Serial numbers remain required for each serial-tracked unit until an assignment workflow is available. | On / off | On |
+    | **Require an expiry date on every batch** | — | On / off | Off |
+    | **When expired stock is issued** | **Choices:** Block the movement · Allow it and show a warning | Pick one | Block the movement |
+    | **Days before expiry to show an alert** | **Allowed:** 1 to 3650 | Number | 90 |
+    | **Minimum shelf life for automatic batch picks** | 0 means no minimum. A manual override still needs a reason and may need approval.<br />**Allowed:** 0 to 3650 | Number | 0 |
+    | **Allow issues from stock that has no batch assigned** | — | On / off | Off |
+    | **A recalled batch must be released by a second person** | — | On / off | On |
+
+  </Accordion>
+  <Accordion title="Stock age of serial units" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Age bands (days)** | Upper limit of each band, separated by commas. "30,60,90,180" gives 0–30, 31–60, 61–90, 91–180 and over 180 days. | Text | 30,60,90,180 |
+    | **Show a unit as slow-moving after (days)** | **Allowed:** 1 to 3650 | Number | 90 |
+
+  </Accordion>
+  <Accordion title="Serial units made in production" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Serial numbers of the units made** | A number is given when good output is recorded and is never used again.<br />**Choices:** Number each unit automatically · Entered by whoever records the output | Pick one | Number each unit automatically |
+    | **Automatic number format** | &#123;ITEM&#125; is the item code and &#123;SEQ&#125; the running number of that item; &#123;FY&#125;, &#123;YYYY&#125;, &#123;YY&#125; and &#123;MM&#125; are also available. | Text | &#123;ITEM&#125;-&#123;SEQ&#125; |
+    | **Digits in the running number** | **Allowed:** 1 to 10 | Number | 5 |
+    | **When a part of a built unit is changed** | Either way the change needs a reason and is kept in the history of the unit.<br />**Choices:** Move stock: the new part is issued, the old one returns to stock or goes to defective stock · Only record the change on the unit (no stock moves) | Pick one | Move stock: the new part is issued, the old one returns to stock or goes to defective stock |
+    | **Part change number format** | — | Text | PC/&#123;FY&#125;/&#123;SEQ&#125; |
+
+  </Accordion>
+</AccordionGroup>

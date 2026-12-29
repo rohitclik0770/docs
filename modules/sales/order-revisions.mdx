@@ -1,0 +1,51 @@
+---
+title: "Order Edit & Price Control"
+description: "Change an order without losing the old one. The system keeps each version. If the new total is lower than what was already collected, it records a…"
+---
+
+
+## What it is
+
+Change an order without losing the old one. The system keeps each version. If the new total is lower than what was already collected, it records a refund due. Discount and price limits can need a manager's approval.
+
+## In detail
+
+Create orders from a call and edit them as revisions: the old version is kept, open payment links expire and a refund due is recorded when the new total is lower than what was collected. Discount and price limits with approval by people who hold the approve-discount right, and order-value slab discounts. No edit once the order is with the courier.
+
+<Info>
+**Where to find it:** Customers & Sales → Discount approvals
+</Info>
+
+<Note>**Needs first:** Sales Orders, Order Outcomes & Timeline. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **4 settings** for this feature in **Control Center → Order Edit & Price Control → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Discount and price limits" icon="sliders">
+    Beyond these an order line needs approval from someone who holds the "Approve order discounts" right (separate from the right to edit).
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Largest line discount without approval (%)** | A discount the customer's price list already gives is always allowed.<br />**Allowed:** 0 to 100 | Number | 10 |
+    | **Allow a unit price below the customer's list price** | Off: a price below the list price needs approval. | On / off | Off |
+
+  </Accordion>
+  <Accordion title="Order-value discounts" icon="sliders">
+    A discount on the whole order that depends on its value (after line discounts, before tax).
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Discount by order value** | Pairs of "order value from : discount %". Example: 0:5, 4000:8 gives 5 % below 4,000 and 8 % from 4,000. Leave empty for none. | Text | Blank |
+
+  </Accordion>
+  <Accordion title="Editing an order" icon="sliders">
+    An edit makes a new revision; the old one is kept. Not possible once the order is with the courier or a challan exists.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **A reason is required for every edit** | — | On / off | On |
+
+  </Accordion>
+</AccordionGroup>

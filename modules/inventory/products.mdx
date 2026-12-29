@@ -1,0 +1,72 @@
+---
+title: "Products & Variants"
+description: "Your product list with categories, sub-categories and units (piece, kg, litre …). Sizes or colours can be variants."
+---
+
+
+<Tip>This feature is **always on**.</Tip>
+
+## What it is
+
+Your product list with categories, sub-categories and units (piece, kg, litre …). Sizes or colours can be variants.
+
+## In detail
+
+Product master, categories, sub categories and units of measure.
+
+<Info>
+**Where to find it:** Inventory & Warehouse → Products, Product Categories, Product Sub Categories, Units of Measure, Brands
+
+**New button:** *New Product*, also in the **+ Create** menu
+</Info>
+
+## Settings
+
+The company can choose **20 settings** for this feature in **Control Center → Products & Variants → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="How stock is kept" icon="sliders">
+    Purchases, goods receipts, stock, transfers and dispatch all work on stock items. Choose how products relate to them.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Stock is kept for** | With "each product", every stocked product gets its own stock item automatically.<br />**Choices:** Each product — the product you buy, stock and sell is one item (trading, finished goods, raw material) · Components — products are made of stock items, and a sale ships the items linked to the product (assembly) | Pick one | Components — products are made of stock items, and a sale ships the items linked to the product (assembly) |
+    | **Kinds of items you keep** | Finished, trading goods, goods with untracked stock, services and product ranges can be sold; services, untracked goods and ranges are not stocked. A product can be marked as a variant of a range.<br />**Choices:** Finished goods · Trading goods · Goods (stock not tracked) · Raw material · Components · Consumables · Packing material · Services · Product ranges (sold by specification, variant fixed later) | Pick several | Finished goods, Components |
+    | **Name of the item code** | e.g. Catalogue no., SKU, Part no. | Text | Item code |
+    | **Product sub categories** | Hide the sub categories master and tab when products are only filed under categories.<br />**Choices:** Show the sub categories master · Hide it | Pick one | Show the sub categories master |
+    | **How products are organised** | With just products, the product form and the menu leave categories and brands out; a product is still filed under one general category behind the scenes.<br />**Choices:** Business categories, categories, sub categories and brands · Just products: no categories, sub categories or brands | Pick one | Business categories, categories, sub categories and brands |
+
+  </Accordion>
+  <Accordion title="Product details" icon="sliders">
+    Optional details the product master asks for. Read through App\Support\ProductDetails.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Brands** | Each product can have a brand from the Brands master. | On / off | Off |
+    | **MRP / list price** | The printed or list price, next to the selling price. | On / off | Off |
+    | **Drug schedule (H / H1 / X)** | A product with a schedule is billed at the counter only with the patient, the doctor and the prescription number; those bills are listed in the Schedule H1 register. | On / off | Off |
+    | **Pack size (sell packs and loose units)** | e.g. a strip of 10: stock is kept in single units, the counter sells a whole pack at the product price or single units at the pack price divided by the pack size (rounded down). | On / off | Off |
+    | **Name in a local language** | — | On / off | Off |
+    | **Storage location (shelf / rack)** | Where the item is usually kept, e.g. Rack A / Shelf 2, shown with the item so people find it. A note only: stock by bin is kept with sub-locations and put-away. | On / off | Off |
+    | **Label of the local name** | e.g. Hindi name, Arabic name. | Text | Local name |
+    | **Reorder rules** | Reorder quantity, order in multiples of, and days of consumption it covers. | On / off | Off |
+    | **Made by department** | The production department (section or team) that makes the product; orders are split into work by department. | On / off | Off |
+    | **Parcel weight and box size** | Weight (kg) and box size (L x B x H, cm) of each product; the courier order uses them as the package. | On / off | Off |
+    | **Specifications** | One per line, e.g. Wattage, Colour temperature, IP rating. Each becomes a field on the product. | Long text | Blank |
+
+  </Accordion>
+  <Accordion title="Product form" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Form layout** | **Choices:** Sections with titles · One plain form (no section titles or notes) | Pick one | Sections with titles |
+    | **More pictures** | Pictures after the main photo. Off: only the main photo. | On / off | On |
+    | **Current stock on a new product** | A new product can be saved with the stock already in hand: it is posted as opening stock (stock ledger) into the first warehouse at the cost price. Only when every product is its own stock item. | On / off | Off |
+
+  </Accordion>
+  <Accordion title="Menu" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Hide from the menu** | For a business that does not work with products. Nothing is deleted. | On / off | Off |
+
+  </Accordion>
+</AccordionGroup>

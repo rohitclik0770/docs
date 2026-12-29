@@ -1,0 +1,39 @@
+---
+title: "Rework Orders"
+description: "Units that failed a check go to a small rework order with its own steps and cost, then return to the main line."
+---
+
+
+## What it is
+
+Units that failed a check go to a small rework order with its own steps and cost, then return to the main line.
+
+## In detail
+
+Units a quality-hold operation sends to rework travel on a rework order of their own: a short routing with its own work centers, minutes, labour and material, then good units return to the original operation (optionally for a second inspection) and rejected units are scrapped there. Cost joins the rework cost of the original order; nothing is edited, a mistake is reversed.
+
+<Info>
+**Where to find it:** Production → Rework Orders
+</Info>
+
+<Note>**Needs first:** Work Orders. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **3 settings** for this feature in **Control Center → Rework Orders → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="Rework & re-inspection" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Re-inspect units after rework** | When on, units that come back from rework (on a rework order or finished from the quick quality form) stay on quality hold and need a second decision: pass, scrap or rework again. When off, they count as good at once, as before. | On / off | Off |
+    | **Open a Quality inspection for re-inspection** | When Quality inspections are on and the item has an active in-process inspection plan, an inspection of that plan is opened for the units waiting for re-inspection. The decision is still taken on the order. | On / off | On |
+
+  </Accordion>
+  <Accordion title="Numbering" icon="sliders">
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Rework order number format** | Use &#123;FY&#125; for the financial year and &#123;SEQ&#125; for the running number. | Text | RWK/&#123;FY&#125;/&#123;SEQ&#125; |
+
+  </Accordion>
+</AccordionGroup>

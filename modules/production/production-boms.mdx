@@ -1,0 +1,48 @@
+---
+title: "Production BOMs"
+description: "The 'recipe' for making one unit (or a batch) of an item: which components and how much. Kept as versions (draft, active, archived), so old recipes are…"
+---
+
+
+## What it is
+
+The "recipe" for making one unit (or a batch) of an item: which components and how much. Kept as versions (draft, active, archived), so old recipes are never lost.
+
+## In detail
+
+Components and quantities that build one unit of an item, kept as revisions (draft, active, archived).
+
+<Info>
+**Where to find it:** Production → Production BOMs
+</Info>
+
+<Note>**Needs first:** Products & Variants. Switch these on in the Control Center before this feature.</Note>
+
+## Settings
+
+The company can choose **8 settings** for this feature in **Control Center → Production BOMs → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+
+<AccordionGroup>
+  <Accordion title="BOM lines" icon="sliders">
+    Extra details a company may want on every line of a bill of materials.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Slots (what part of the product each line is)** | One per line, e.g. Engine, Alternator, Canopy, Controller, Fastener. Each line can then be given a slot. Leave empty for no slots. | Long text | Blank |
+    | **Lines may carry up to 3 decimals (average consumption)** | For recipes that state average use per batch, e.g. 0.039 of a bottle of essence per piece. Stock still moves in the decimals of each unit. | On / off | Off |
+    | **Fitting sequence on every line** | A number on each line for the order the parts are fitted in. The BOM is shown in that order; stock and cost are not affected. | On / off | Off |
+
+  </Accordion>
+  <Accordion title="Suggested prices" icon="sliders">
+    Work out a sale price and an MRP from each recipe, the way some bakeries price: ingredient cost, an overhead share and a packing charge, marked up twice. Shown in Reports Centre -&gt; Recipe cost; prices are never changed by it.
+
+    | Setting | What it does | Type | Starts as |
+    |---|---|---|---|
+    | **Show suggested prices** | — | On / off | Off |
+    | **Overhead on ingredient cost (%)** | Added to the ingredient cost for non-production costs (gas, labour, rent).<br />**Allowed:** 0 to 1000<br />*Shown only when* *Show suggested prices* is On | Number | 50 |
+    | **Sale price = cost x** | Cost = ingredients + overhead + the recipe packing charge.<br />**Allowed:** 0 to 100<br />*Shown only when* *Show suggested prices* is On | Number | 1.34 |
+    | **MRP = sale price x** | **Allowed:** 0 to 100<br />*Shown only when* *Show suggested prices* is On | Number | 1.67 |
+    | **Add the purchase GST to ingredient costs** | For suggested prices only, when the tax paid on purchases is part of the cost (as in the old Classic software).<br />*Shown only when* *Show suggested prices* is On | On / off | Off |
+
+  </Accordion>
+</AccordionGroup>
