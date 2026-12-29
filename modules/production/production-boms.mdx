@@ -4,26 +4,62 @@ description: "The 'recipe' for making one unit (or a batch) of an item: which co
 ---
 
 
+<Info>Part of **Assembly** · Common. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 The "recipe" for making one unit (or a batch) of an item: which components and how much. Kept as versions (draft, active, archived), so old recipes are never lost.
 
-## In detail
+In short: Components and quantities that build one unit of an item, kept as revisions (draft, active, archived).
 
-Components and quantities that build one unit of an item, kept as revisions (draft, active, archived).
+## Why you need it
+
+Everyone must build an item the same way. The production BOM is the recipe, kept as revisions so a change never rewrites what was built before.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Production BOMs and click New BOM for an item." />
+  <Step title="Add components and quantities for one unit, or for a batch (e.g. 100 pieces)." />
+  <Step title="For manufacturing, add the routing: operations, work centers and minutes." />
+  <Step title="Save as draft, check it, then make it active." />
+  <Step title="To change it later, make a new revision; the old one is archived." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  BOM for a 5 kVA genset: 1 engine, 1 alternator, 1 canopy, 4 kg wiring, 0.5 l paint.
+</Card>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Production BOMs') · __('No production BOMs yet')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Production → Production BOMs
+**Menu:** Production → Production BOMs
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Products & Variants. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Products & Variants. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **8 settings** for this feature in **Control Center → Production BOMs → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **8 settings**. Open them in **Control Center → Production BOMs → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="BOM lines" icon="sliders">
+  <Accordion title="BOM lines (3)" icon="sliders">
     Extra details a company may want on every line of a bill of materials.
 
     | Setting | What it does | Type | Starts as |
@@ -33,16 +69,37 @@ The company can choose **8 settings** for this feature in **Control Center → P
     | **Fitting sequence on every line** | A number on each line for the order the parts are fitted in. The BOM is shown in that order; stock and cost are not affected. | On / off | Off |
 
   </Accordion>
-  <Accordion title="Suggested prices" icon="sliders">
+  <Accordion title="Suggested prices (5)" icon="sliders">
     Work out a sale price and an MRP from each recipe, the way some bakeries price: ingredient cost, an overhead share and a packing charge, marked up twice. Shown in Reports Centre -&gt; Recipe cost; prices are never changed by it.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Show suggested prices** | — | On / off | Off |
+    | **Show suggested prices** | Switch on to use *show suggested prices*; switch off and it is not used. | On / off | Off |
     | **Overhead on ingredient cost (%)** | Added to the ingredient cost for non-production costs (gas, labour, rent).<br />**Allowed:** 0 to 1000<br />*Shown only when* *Show suggested prices* is On | Number | 50 |
     | **Sale price = cost x** | Cost = ingredients + overhead + the recipe packing charge.<br />**Allowed:** 0 to 100<br />*Shown only when* *Show suggested prices* is On | Number | 1.34 |
-    | **MRP = sale price x** | **Allowed:** 0 to 100<br />*Shown only when* *Show suggested prices* is On | Number | 1.67 |
+    | **MRP = sale price x** | The number Clikoz uses for *mRP = sale price x*.<br />**Allowed:** 0 to 100<br />*Shown only when* *Show suggested prices* is On | Number | 1.67 |
     | **Add the purchase GST to ingredient costs** | For suggested prices only, when the tax paid on purchases is part of the cost (as in the old Classic software).<br />*Shown only when* *Show suggested prices* is On | On / off | Off |
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>Loops (an item inside itself) are refused.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Bill of Materials (BOM)" href="/modules/production/bom">
+    The list of stock items a sold product is made of, shipped together with the sale. Can be imported from a spreadsheet.
+  </Card>
+  <Card title="Production Overview" href="/modules/production/production-overview">
+    Running and late orders with their progress, and the last 30 days of output and rejects.
+  </Card>
+  <Card title="Material Requirements" href="/modules/production/material-requirements">
+    Components still to issue for open orders against stock and open purchase orders.
+  </Card>
+  <Card title="Material Issue & Return" href="/modules/production/material-issue-return">
+    Material issued to production orders and returned to the store.
+  </Card>
+</CardGroup>

@@ -4,26 +4,54 @@ description: "Parcels that come back go to a returns area, not straight back on 
 ---
 
 
+<Info>Part of **Logistics** · Dispatch. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Parcels that come back go to a returns area, not straight back on sale. Someone inspects them and either restocks or writes them off.
 
-## In detail
+In short: Parcels that come back from the courier go to a returns location, not to available stock; a person inspects them and puts them back on sale or writes them off, with who and when recorded.
 
-Parcels that come back from the courier go to a returns location, not to available stock; a person inspects them and puts them back on sale or writes them off, with who and when recorded.
+## Why you need it
+
+Parcels that come back from the courier go to a returns place, not straight to stock. A person inspects them and decides.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Returned Parcels." />
+  <Step title="Inspect each parcel." />
+  <Step title="Put it back on sale or write it off." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Returned parcels') · __('Nothing here')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Logistics → Returned Parcels
+**Menu:** Logistics → Returned Parcels
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Courier Integration, Stock Overview. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Courier Integration, Stock Overview. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **1 settings** for this feature in **Control Center → Returned Parcels → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **1 settings**. Open them in **Control Center → Returned Parcels → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Returns location" icon="sliders">
+  <Accordion title="Returns location (1)" icon="sliders">
     Goods that come back from the courier (RTO received) go here, never to available stock. A person inspects them, then puts them back on sale or writes them off (rulebook D04, X07).
 
     | Setting | What it does | Type | Starts as |
@@ -32,3 +60,20 @@ The company can choose **1 settings** for this feature in **Control Center → R
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Dispatch Orders & Pick Lists" href="/modules/logistics/pick-tickets">
+    Make pick tickets from orders (the list a store person uses to collect goods), print delivery challans and attach invoices.
+  </Card>
+  <Card title="Pick Exceptions" href="/modules/logistics/pick-exceptions">
+    Record a problem found while picking (short, damaged, wrong batch, a substitute proposed) for a manager to approve or reject. It is a…
+  </Card>
+  <Card title="Dispatch Planning" href="/modules/logistics/planning">
+    Group pick tickets into dispatch plans and assign vehicles.
+  </Card>
+  <Card title="Proof of Delivery (POD)" href="/modules/logistics/delivery">
+    Invoice, deliver and keep proof that the customer received the goods (signature, photo).
+  </Card>
+</CardGroup>

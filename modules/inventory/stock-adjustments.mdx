@@ -4,28 +4,57 @@ description: "Correct one item at one place (found, damaged, expired, lost) with
 ---
 
 
+<Info>Part of **Trading** · Inventory. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Correct one item at one place (found, damaged, expired, lost) with a reason. A second person approves before the stock changes; small changes can pass under a limit.
 
-## In detail
+In short: Stock found, damaged, expired, lost or put right for one item at one place, with a reason. A second person approves it before stock changes (small ones may be let through by a limit); a posted adjustment is reversed, never edited.
 
-Stock found, damaged, expired, lost or put right for one item at one place, with a reason. A second person approves it before stock changes (small ones may be let through by a limit); a posted adjustment is reversed, never edited.
+## Why you need it
+
+Stock found, damaged, expired, lost or corrected for one item at one place, with a reason, approved by a second person.
+
+## How to use it
+
+<Steps>
+  <Step title="Click New adjustment." />
+  <Step title="Choose item, place, quantity up or down, and the reason." />
+  <Step title="Submit. A second person approves (small ones may be let through by your settings)." />
+  <Step title="Stock changes on approval." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Manual stock adjustments') · __('No adjustments yet')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Inventory & Warehouse → Manual Adjustments
+**Menu:** Inventory & Warehouse → Manual Adjustments
 
-**New button:** *New Stock Adjustment*, also in the **+ Create** menu
+**New button:** *New Stock Adjustment*, also in the **+ Create** menu at the top
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Stock Overview. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Stock Overview. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **6 settings** for this feature in **Control Center → Manual Stock Adjustments → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **6 settings**. Open them in **Control Center → Manual Stock Adjustments → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Approval" icon="sliders">
+  <Accordion title="Approval (4)" icon="sliders">
     A manual adjustment changes stock only after a second person with the approval right accepts it. Set a limit to let small ones through; with no limit every adjustment waits.
 
     | Setting | What it does | Type | Starts as |
@@ -36,7 +65,7 @@ The company can choose **6 settings** for this feature in **Control Center → M
     | **Adjustment number format** | Use &#123;FY&#125; for the financial year and &#123;SEQ&#125; for the running number. | Text | ADJ/&#123;FY&#125;/&#123;SEQ&#125; |
 
   </Accordion>
-  <Accordion title="E-mail code" icon="sliders">
+  <Accordion title="E-mail code (2)" icon="sliders">
     A lightweight safeguard where there is no approval step: before an adjustment that posts at once is saved, the signed-in person enters a 6-digit code e-mailed to their own account address. Each code works once, for one document.
 
     | Setting | What it does | Type | Starts as |
@@ -46,3 +75,20 @@ The company can choose **6 settings** for this feature in **Control Center → M
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Stock Overview" href="/modules/inventory/stock">
+    Current stock in each warehouse. Changes are protected by a one-time code (OTP).
+  </Card>
+  <Card title="Products & Variants" href="/modules/inventory/products">
+    Your product list with categories, sub-categories and units (piece, kg, litre …). Sizes or colours can be variants.
+  </Card>
+  <Card title="Barcode Labels" href="/modules/inventory/barcode-labels">
+    Print stickers with name, code, MRP and a barcode. Printing never changes stock.
+  </Card>
+  <Card title="Stock Transfers" href="/modules/inventory/transfers">
+    Move goods from one warehouse or rack to another, issue samples, and make delivery challans. A transfer can also turn one item into…
+  </Card>
+</CardGroup>

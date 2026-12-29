@@ -4,22 +4,46 @@ description: "Move an order made for the wrong customer to the right one, with a
 ---
 
 
+<Info>Part of **Sales** · Sales Documents. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Move an order made for the wrong customer to the right one, with a reason kept in the history. This is only allowed while nothing has been picked, billed or paid on it.
 
-## In detail
+In short: Move an order raised for the wrong customer to the right one, with a reason that stays in the order history and the audit log. Only a pending order with no pick ticket, invoice or payment can move; nothing else on the order changes.
 
-Move an order raised for the wrong customer to the right one, with a reason that stays in the order history and the audit log. Only a pending order with no pick ticket, invoice or payment can move; nothing else on the order changes.
+## Why you need it
 
-<Note>**Needs first:** Sales Orders. Switch these on in the Control Center before this feature.</Note>
+Sometimes an order is raised against the wrong customer. Instead of cancelling and re-entering it, you can move it, with a reason, while it is still untouched.
+
+## How to use it
+
+<Steps>
+  <Step title="Open the pending order." />
+  <Step title="Click Change customer, choose the right one and type the reason." />
+  <Step title="Save. The reason stays in the order history and the audit log." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  An order for 'Gupta Electricals, Delhi' was put on 'Gupta Electricals, Noida'; it is moved before picking starts.
+</Card>
+
+## Where to find it
+
+<Info>
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
+</Info>
+
+<Note>**Needs first:** Sales Orders. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **2 settings** for this feature in **Control Center → Change Order Customer → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **2 settings**. Open them in **Control Center → Change Order Customer → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Moving an order to another customer" icon="sliders">
+  <Accordion title="Moving an order to another customer (2)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Use the new customer's billing and delivery addresses** | Off: the order keeps the addresses it has. | On / off | On |
@@ -27,3 +51,24 @@ The company can choose **2 settings** for this feature in **Control Center → C
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>Only a pending order with no pick ticket, invoice or payment can be moved.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Quotations" href="/modules/sales/quotations">
+    Make a price offer for a customer. Totals, tax and discounts work themselves out as you type; you print or e-mail it, and later turn it…
+  </Card>
+  <Card title="Specification Sheet" href="/modules/sales/quote-spec-sheet">
+    For technical sales: add your own sections of technical details (such as size, power, options) and a scope of work that shows what you…
+  </Card>
+  <Card title="Quotation Costing" href="/modules/sales/quote-costing">
+    An internal sheet, never shown to the customer. It adds up parts at purchase price, labour, transport and overheads, then shows your…
+  </Card>
+  <Card title="Proforma Invoices" href="/modules/sales/proforma">
+    A "price confirmation" document that a customer often needs before paying an advance. You make it from a quotation and track the PIs…
+  </Card>
+</CardGroup>

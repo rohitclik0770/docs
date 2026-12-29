@@ -4,24 +4,51 @@ description: "Decide which actions need a second person (stock adjustment, price
 ---
 
 
+<Info>Part of **Administration** · Approval Workflows. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Decide which actions need a second person (stock adjustment, price override, discount, cancellation, large payment), who approves them and above what amount. Requests wait in one inbox. Admins do not need a second approval.
 
-## In detail
+In short: Say which actions need a second person (a stock adjustment, a price override, a discount, a cancellation, a large payment), who approves them and above what amount. Requests wait in one inbox with who asked, who decided, why and when. Replaces e-mailed OTPs and shared passwords; the author never approves their own request.
 
-Say which actions need a second person (a stock adjustment, a price override, a discount, a cancellation, a large payment), who approves them and above what amount. Requests wait in one inbox with who asked, who decided, why and when. Replaces e-mailed OTPs and shared passwords; the author never approves their own request.
+## Why you need it
+
+Say which actions need a second person: stock adjustment, price override, discount, cancellation, large payment.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Approvals." />
+  <Step title="Switch on the actions that need approval and set limits." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Approvals') · __('Approval rules')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Administration & Access → Approvals Inbox, Approval Rules
+**Menu:** Administration & Access → Approvals Inbox, Approval Rules
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
 ## Settings
 
-The company can choose **4 settings** for this feature in **Control Center → Approvals → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **4 settings**. Open them in **Control Center → Approvals → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Who may decide" icon="sliders">
+  <Accordion title="Who may decide (2)" icon="sliders">
     Whether the person who asked may also decide, for every approval in the workspace (counts, adjustments, direct inward, returns, refunds, cash differences, expenses).
 
     | Setting | What it does | Type | Starts as |
@@ -30,7 +57,7 @@ The company can choose **4 settings** for this feature in **Control Center → A
     | **Administrators need no approval** | On: what an administrator does goes ahead at once, and they may decide their own requests (each action is still recorded with who and when). Everyone else still follows the approval rules. | On / off | On |
 
   </Accordion>
-  <Accordion title="Inbox" icon="sliders">
+  <Accordion title="Inbox (2)" icon="sliders">
     How the approvals inbox treats requests that wait.
 
     | Setting | What it does | Type | Starts as |

@@ -4,27 +4,65 @@ description: "Your list of suppliers, with spreadsheet import and the items each
 ---
 
 
+<Info>Part of **Trading** · Purchasing. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Your list of suppliers, with spreadsheet import and the items each one supplies.
 
-## In detail
+In short: Vendor master, CSV import and supplier–product mapping.
 
-Vendor master, CSV import and supplier–product mapping.
+## Why you need it
+
+Every purchase starts with a supplier. Keep their contact details, tax number, bank details and the products they supply in one master.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Suppliers and click New supplier." />
+  <Step title="Enter name, contact, GSTIN, address and payment terms." />
+  <Step title="Link the products they supply." />
+  <Step title="Or import many at once from a CSV file." />
+</Steps>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Procurement → Suppliers
+**Menu:** Procurement → Suppliers
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
 ## Settings
 
-The company can choose **1 settings** for this feature in **Control Center → Suppliers → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **1 settings**. Open them in **Control Center → Suppliers → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Vendor form" icon="sliders">
+  <Accordion title="Vendor form (1)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Short vendor form and list** | Name, WhatsApp, phone, city, email, address and notes, with one row per vendor and Request for Quote on each row. Off: the full supplier form (company, contact, GST, state, pincode). | On / off | Off |
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>Duplicates are caught on tax number and phone.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Supplier Items" href="/modules/procurement/supplier-items">
+    Which products each supplier sells. A purchase order then offers only that supplier's items.
+  </Card>
+  <Card title="Supplier Portal" href="/modules/procurement/supplier-portal">
+    Suppliers sign in to see your purchase orders, accept or reject them, and upload their invoice. The upload arrives as a draft bill that…
+  </Card>
+  <Card title="Purchase Orders" href="/modules/procurement/purchase-orders">
+    The official order to a supplier: raise it, get it approved and follow what has arrived, in part or in full.
+  </Card>
+  <Card title="Goods Receipt Notes (GRN)" href="/modules/procurement/grn">
+    Record goods as they arrive against a PO. Stock goes up, and a register of receipts is kept.
+  </Card>
+</CardGroup>

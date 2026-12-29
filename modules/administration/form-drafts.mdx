@@ -4,27 +4,61 @@ description: "Half-filled quote, order, invoice and bill forms are saved private
 ---
 
 
+<Info>Part of **Administration** · Company. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Half-filled quote, order, invoice and bill forms are saved privately for each user, so nothing is lost. Drafts expire and never become real documents by themselves.
 
-## In detail
+In short: Save unfinished quotation, sales order, customer invoice and supplier bill forms privately for each user. Drafts expire automatically and never create a document.
 
-Save unfinished quotation, sales order, customer invoice and supplier bill forms privately for each user. Drafts expire automatically and never create a document.
+## Why you need it
+
+Unfinished forms are saved privately for each user and expire later.
+
+## How to use it
+
+<Steps>
+  <Step title="Start a form; it saves by itself." />
+  <Step title="Come back to finish it." />
+</Steps>
+
+## Where to find it
+
+<Info>
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
+</Info>
 
 ## Settings
 
-The company can choose **3 settings** for this feature in **Control Center → Form Draft Autosave → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **3 settings**. Open them in **Control Center → Form Draft Autosave → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Form drafts" icon="sliders">
+  <Accordion title="Form drafts (3)" icon="sliders">
     Keep unfinished quotation, sales order, customer invoice and supplier bill forms private to the person who started them.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Pause before saving a change (seconds)** | **Allowed:** 2 to 30 | Number | 4 |
-    | **Keep an unfinished form for (days)** | **Allowed:** 1 to 30 | Number | 14 |
-    | **Maximum draft size (KB)** | **Allowed:** 32 to 512 | Number | 256 |
+    | **Pause before saving a change (seconds)** | The number Clikoz uses for *pause before saving a change (seconds)*.<br />**Allowed:** 2 to 30 | Number | 4 |
+    | **Keep an unfinished form for (days)** | The number Clikoz uses for *keep an unfinished form for (days)*.<br />**Allowed:** 1 to 30 | Number | 14 |
+    | **Maximum draft size (KB)** | The number Clikoz uses for *maximum draft size (KB)*.<br />**Allowed:** 32 to 512 | Number | 256 |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Company Settings" href="/modules/administration/company-settings">
+    Company profile, logo, GST number, invoice numbering and terms.
+  </Card>
+  <Card title="Appearance" href="/modules/administration/appearance">
+    Brand colour, font, corner style, spacing and table style for every screen.
+  </Card>
+  <Card title="Regional Settings" href="/modules/administration/regional">
+    Country, currency, how numbers are written (lakh / crore or million), time zone, date format and financial year. It decides how every…
+  </Card>
+  <Card title="Document Numbering" href="/modules/administration/document-numbering">
+    The number format for orders, purchase orders, challans and dispatch notes (prefix, financial year, running number), for example…
+  </Card>
+</CardGroup>

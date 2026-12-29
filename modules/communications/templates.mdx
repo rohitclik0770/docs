@@ -4,24 +4,58 @@ description: "Ready messages with blanks such as `{customer_name}` or `{amount}`
 ---
 
 
+<Info>Part of **WhatsApp & Communications** · Engagement. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Ready messages with blanks such as `&#123;customer_name&#125;` or `&#123;amount&#125;`, for SMS, WhatsApp and e-mail. Also the events that send them automatically (order received, payment received …) and the list of people who asked not to be messaged.
 
-## In detail
+In short: Messages with &#123;placeholders&#125; for SMS, WhatsApp and e-mail, the events that send them (payment link sent, order received, payment received …) and the people who asked not to be messaged.
 
-Messages with &#123;placeholders&#125; for SMS, WhatsApp and e-mail, the events that send them (payment link sent, order received, payment received …) and the people who asked not to be messaged.
+## Why you need it
+
+Write each message once, with placeholders, and choose the events that send it.
+
+## How to use it
+
+<Steps>
+  <Step title="Click New template." />
+  <Step title="Choose the channel and write the text with &#123;placeholders&#125;." />
+  <Step title="Choose events that send it." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  'Hi &#123;customer_name&#125;, your order &#123;order_no&#125; is on its way.'
+</Card>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Message Templates') · __('No templates yet') · __('Notification Rules') · __('Nobody is blocked')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Communications → Message Templates, Notification Rules
+**Menu:** Communications → Message Templates, Notification Rules
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
 ## Settings
 
-The company can choose **4 settings** for this feature in **Control Center → Message Templates → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **4 settings**. Open them in **Control Center → Message Templates → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Sending" icon="sliders">
+  <Accordion title="Sending (3)" icon="sliders">
     Protection against sending the same message twice, and the ready-made notification rules.
 
     | Setting | What it does | Type | Starts as |
@@ -31,7 +65,7 @@ The company can choose **4 settings** for this feature in **Control Center → M
     | **Events whose ready-made SMS and WhatsApp rules start on** | Comma-separated event keys, e.g. unit_breakdown, service_visit_completed, amc_expiring. Used when the rules are first made; change a rule afterwards in Notifications. They still need a connected provider. | Text | Blank |
 
   </Accordion>
-  <Accordion title="Keeping the message log" icon="sliders">
+  <Accordion title="Keeping the message log (1)" icon="sliders">
     Every message sent to a customer is logged. Old entries can be removed automatically (the logs:prune command).
 
     | Setting | What it does | Type | Starts as |
@@ -40,3 +74,20 @@ The company can choose **4 settings** for this feature in **Control Center → M
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Communication Logs" href="/modules/communications/logs">
+    Every message sent to a customer, with channel, template and status: queued, sent, delivered, read or failed.
+  </Card>
+  <Card title="Staff Alerts" href="/modules/communications/staff-alerts">
+    Alerts in the bell at the top and on a Notifications page: a call answered or missed, a payment received, an order or lead given to you,…
+  </Card>
+  <Card title="Campaigns" href="/modules/communications/campaigns">
+    Send one message to a chosen group of customers (by type, segment, category or state), now or at a set time. People who opted out are…
+  </Card>
+  <Card title="Delivery Status & Analytics" href="/modules/communications/delivery-analytics">
+    How your messages did over a period: delivered, read, failed, by channel and campaign, with the common reasons for failure.
+  </Card>
+</CardGroup>

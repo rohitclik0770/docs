@@ -1,38 +1,113 @@
 ---
 title: "Customers"
-description: "One list for everyone you deal with: customers, dealers and partners. You decide the 'party types'. Each one has a full **360° profile**."
+description: "One list for everyone you deal with: customers, dealers and partners. You decide the 'party types'. Each one has a full 360° profile."
 ---
 
+
+<Info>Part of **Sales** · CRM & Relationships. **Comes switched on** when the module is bought.</Info>
 
 ## What it is
 
 One list for everyone you deal with: customers, dealers and partners. You decide the "party types". Each one has a full **360° profile**.
 
-## In detail
+In short: One party master for customers, dealers and partners, typed by configurable party types, with a 360° profile.
 
-One party master for customers, dealers and partners, typed by configurable party types, with a 360° profile.
+## Why you need it
+
+Customers, dealers and partners used to live in different lists that never agreed. Clikoz keeps one list of parties, each with a type, so a dealer who is also a customer is one record with one history.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Customers and click New customer." />
+  <Step title="Choose the party type (customer, dealer, partner, or your own types)." />
+  <Step title="Enter the name, phone, GSTIN, address and contact person." />
+  <Step title="Save. The customer opens in the 360° profile." />
+  <Step title="Add more addresses, contacts, documents and prices from the profile tabs." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  'Sharma Traders' is both a dealer and a customer: one record, with dealer prices and its own order history.
+</Card>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Lists">
+    The columns of its lists and tables:
+
+    Customer · Type · Contact · Segment · Location · Owner · Orders · Last order · Status · Role · Code prefix · Parties · Description · Customers · Field · Required · In list · Price list · Applies to · Products · Discount on the rest · Valid
+  </Tab>
+  <Tab title="Forms">
+    The fields you fill in:
+
+    Name · In use · Description · Available when creating customers · Code prefix · Role · Show on leads as · Available when creating parties · Label · Type · Dropdown options · Help text · Order · Applies to · Discount on the rest % · Valid from · Valid to · Notes · Active
+  </Tab>
+  <Tab title="Buttons">
+    The buttons and actions:
+
+    **Import** · **Retail customer** · **New customer** · **New type** · **New segment** · **New field** · **New price list** · **Save segment** · **Save type** · **Save field** · **Save price list**
+  </Tab>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    Customer types · Segments · Custom fields · Price lists · Category · Segment · Customer type · Custom field · Price list · Customer settings · How a price is decided
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Customers & Sales → All Customers, Customer Settings
+**Menu:** Customers & Sales → All Customers, Customer Settings
 
-**New button:** *New Customer*, also in the **+ Create** menu
+**New button:** *New Customer*, also in the **+ Create** menu at the top
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
 ## Settings
 
-The company can choose **2 settings** for this feature in **Control Center → Customers → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **2 settings**. Open them in **Control Center → Customers → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Customer form" icon="sliders">
+  <Accordion title="Customer form (1)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Customer form** | The short form keeps what a field-service company records about an account; everything else stays as it was saved.<br />**Choices:** Full (type, addresses, contacts, tax, credit) · Short: name, phone, email, GST number, notes and a map location | Pick one | Full (type, addresses, contacts, tax, credit) |
 
   </Accordion>
-  <Accordion title="Map location" icon="sliders">
+  <Accordion title="Map location (1)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Keep a map pin on each address** | A location field on customer addresses: paste coordinates or a Google Maps link, or press My location at the site. Technicians get it in the visit message and open it from the unit. | On / off | Off |
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>Search by name, phone or GSTIN from the list or from the global search (Ctrl+K).</Tip>
+<Tip>Retail customers can be created from just a mobile number and name.</Tip>
+
+## Questions people ask
+
+<AccordionGroup>
+  <Accordion title="Can I merge duplicates?">
+    Clikoz checks for duplicates on phone, e-mail and tax number when you create one, so duplicates are stopped at the door.
+  </Accordion>
+</AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Leads" href="/modules/sales/leads">
+    A lead is a possible customer, someone who has shown interest. Capture leads, decide which are serious, give them to a salesperson and…
+  </Card>
+  <Card title="Dealer & Partner Network" href="/modules/sales/partners">
+    Dealers and partners (plumbers, architects, contractors who recommend you) kept in the same list. They have dealer categories, the…
+  </Card>
+</CardGroup>

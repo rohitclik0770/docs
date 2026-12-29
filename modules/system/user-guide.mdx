@@ -4,24 +4,50 @@ description: "The Help Centre, built from your own Control Center, so you see he
 ---
 
 
+<Info>Part of **System & Security** · System. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 The Help Centre, built from your own Control Center, so you see help only for what your company uses. It has buttons to every screen, step-by-step guides, PDFs, videos and search.
 
-## In detail
+In short: The Help Centre: a guide built from this Control Center, so each company sees the modules and features it uses, with buttons to every screen, step-by-step guides, PDFs, a video per module, search and an A to Z of every feature.
 
-The Help Centre: a guide built from this Control Center, so each company sees the modules and features it uses, with buttons to every screen, step-by-step guides, PDFs, a video per module, search and an A to Z of every feature.
+## Why you need it
+
+The Help Centre shows only the modules and features your company uses.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Help from the menu." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Nothing found') · __('Your first day')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** System Settings & Security → Help Centre, Words You Will See, All Screens A to Z
+**Menu:** System Settings & Security → Help Centre, Words You Will See, All Screens A to Z
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
 ## Settings
 
-The company can choose **8 settings** for this feature in **Control Center → User Guide → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **8 settings**. Open them in **Control Center → User Guide → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Welcome" icon="sliders">
+  <Accordion title="Welcome (3)" icon="sliders">
     What people see at the top of the Help Centre.
 
     | Setting | What it does | Type | Starts as |
@@ -31,18 +57,18 @@ The company can choose **8 settings** for this feature in **Control Center → U
     | **Your company's own guide** | Adds the guide written for your company (with its PDF where there is one) to the Help Centre.<br />**Choices:** None · KK Tech user guide · KEWS user guide (and set-up) · JSW guide · Classic Bakery user guide · Classic Bakery POS cashier guide · Qulite guide · cmAuto guide · BulkBasket guide · BulkBasket set-up guide | Pick one | None |
 
   </Accordion>
-  <Accordion title="Support contact" icon="sliders">
+  <Accordion title="Support contact (4)" icon="sliders">
     Who people should ask when the guide does not answer their question. Shown on every Help Centre page.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Name or team** | — | Text | Blank |
-    | **Phone** | — | Text | Blank |
-    | **E-mail** | — | Text | Blank |
+    | **Name or team** | The text to use for *name or team*; leave blank to keep the standard. | Text | Blank |
+    | **Phone** | The text to use for *phone*; leave blank to keep the standard. | Text | Blank |
+    | **E-mail** | The text to use for *e-mail*; leave blank to keep the standard. | Text | Blank |
     | **Hours** | For example: Monday to Saturday, 9:30 to 6:30. | Text | Blank |
 
   </Accordion>
-  <Accordion title="Videos" icon="sliders">
+  <Accordion title="Videos (1)" icon="sliders">
     A training video per module, shown at the top of its Help Centre page. YouTube links play in the page; other links open in a new tab.
 
     | Setting | What it does | Type | Starts as |
@@ -51,3 +77,20 @@ The company can choose **8 settings** for this feature in **Control Center → U
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Global Search" href="/modules/system/global-search">
+    The search box finds customers, leads, quotes, orders, invoices, purchase orders, products and screens, only among what you are allowed…
+  </Card>
+  <Card title="Custom Fields & Forms" href="/modules/system/custom-fields">
+    One place to add your own fields and arrange the forms for customers, products, leads, suppliers, quotes, orders, invoices, bills,…
+  </Card>
+  <Card title="Security Policies" href="/modules/system/security-policies">
+    Password rules (special character, no common passwords, expiry, no reuse), two-step sign-in, allowed networks, and single sign-on.
+  </Card>
+  <Card title="Session Settings" href="/modules/system/session-settings">
+    Sign staff out after a period of inactivity or after a maximum time. A user can be signed in on only one device at a time.
+  </Card>
+</CardGroup>

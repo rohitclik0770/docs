@@ -4,28 +4,72 @@ description: "Your product list with categories, sub-categories and units (piece
 ---
 
 
-<Tip>This feature is **always on**.</Tip>
+<Info>Part of **Trading** · Inventory. **Always on.**</Info>
 
 ## What it is
 
 Your product list with categories, sub-categories and units (piece, kg, litre …). Sizes or colours can be variants.
 
-## In detail
+In short: Product master, categories, sub categories and units of measure.
 
-Product master, categories, sub categories and units of measure.
+## Why you need it
+
+Everything you buy, make or sell is a product: its name, code, category, unit, tax rate and prices. A clean product master makes every other screen right.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Products and click New product." />
+  <Step title="Enter name, code, category and sub-category, unit, HSN and tax rate." />
+  <Step title="Add prices, MRP, brand, images and specifications as your company uses them." />
+  <Step title="Add variants (size, colour) if needed." />
+  <Step title="Save. The product is ready for quotations, orders and stock." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  A water heater 'WH-25L' in category *Heaters*, unit *Nos*, GST 18%, list price ₹8,500, MRP ₹9,999.
+</Card>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Lists">
+    The columns of its lists and tables:
+
+    BOM
+  </Tab>
+  <Tab title="Buttons">
+    The buttons and actions:
+
+    **View**
+  </Tab>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    Product · Assigned BOMs · __('Products') · __('Product Categories') · __('Product Sub Categories') · __('Add a category first') · __('Units of Measure') · __('Brands')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Inventory & Warehouse → Products, Product Categories, Product Sub Categories, Units of Measure, Brands
+**Menu:** Inventory & Warehouse → Products, Product Categories, Product Sub Categories, Units of Measure, Brands
 
-**New button:** *New Product*, also in the **+ Create** menu
+**New button:** *New Product*, also in the **+ Create** menu at the top
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
 ## Settings
 
-The company can choose **20 settings** for this feature in **Control Center → Products & Variants → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **20 settings**. Open them in **Control Center → Products & Variants → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="How stock is kept" icon="sliders">
+  <Accordion title="How stock is kept (5)" icon="sliders">
     Purchases, goods receipts, stock, transfers and dispatch all work on stock items. Choose how products relate to them.
 
     | Setting | What it does | Type | Starts as |
@@ -37,7 +81,7 @@ The company can choose **20 settings** for this feature in **Control Center → 
     | **How products are organised** | With just products, the product form and the menu leave categories and brands out; a product is still filed under one general category behind the scenes.<br />**Choices:** Business categories, categories, sub categories and brands · Just products: no categories, sub categories or brands | Pick one | Business categories, categories, sub categories and brands |
 
   </Accordion>
-  <Accordion title="Product details" icon="sliders">
+  <Accordion title="Product details (11)" icon="sliders">
     Optional details the product master asks for. Read through App\Support\ProductDetails.
 
     | Setting | What it does | Type | Starts as |
@@ -46,7 +90,7 @@ The company can choose **20 settings** for this feature in **Control Center → 
     | **MRP / list price** | The printed or list price, next to the selling price. | On / off | Off |
     | **Drug schedule (H / H1 / X)** | A product with a schedule is billed at the counter only with the patient, the doctor and the prescription number; those bills are listed in the Schedule H1 register. | On / off | Off |
     | **Pack size (sell packs and loose units)** | e.g. a strip of 10: stock is kept in single units, the counter sells a whole pack at the product price or single units at the pack price divided by the pack size (rounded down). | On / off | Off |
-    | **Name in a local language** | — | On / off | Off |
+    | **Name in a local language** | Switch on to use *name in a local language*; switch off and it is not used. | On / off | Off |
     | **Storage location (shelf / rack)** | Where the item is usually kept, e.g. Rack A / Shelf 2, shown with the item so people find it. A note only: stock by bin is kept with sub-locations and put-away. | On / off | Off |
     | **Label of the local name** | e.g. Hindi name, Arabic name. | Text | Local name |
     | **Reorder rules** | Reorder quantity, order in multiples of, and days of consumption it covers. | On / off | Off |
@@ -55,18 +99,40 @@ The company can choose **20 settings** for this feature in **Control Center → 
     | **Specifications** | One per line, e.g. Wattage, Colour temperature, IP rating. Each becomes a field on the product. | Long text | Blank |
 
   </Accordion>
-  <Accordion title="Product form" icon="sliders">
+  <Accordion title="Product form (3)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Form layout** | **Choices:** Sections with titles · One plain form (no section titles or notes) | Pick one | Sections with titles |
+    | **Form layout** | Choose how *form layout* works for your company.<br />**Choices:** Sections with titles · One plain form (no section titles or notes) | Pick one | Sections with titles |
     | **More pictures** | Pictures after the main photo. Off: only the main photo. | On / off | On |
     | **Current stock on a new product** | A new product can be saved with the stock already in hand: it is posted as opening stock (stock ledger) into the first warehouse at the cost price. Only when every product is its own stock item. | On / off | Off |
 
   </Accordion>
-  <Accordion title="Menu" icon="sliders">
+  <Accordion title="Menu (1)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Hide from the menu** | For a business that does not work with products. Nothing is deleted. | On / off | Off |
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>Units of measure decide decimals: kg and litre allow 3 decimals, pieces are whole.</Tip>
+<Tip>Settings decide which product fields your company uses.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Stock Overview" href="/modules/inventory/stock">
+    Current stock in each warehouse. Changes are protected by a one-time code (OTP).
+  </Card>
+  <Card title="Barcode Labels" href="/modules/inventory/barcode-labels">
+    Print stickers with name, code, MRP and a barcode. Printing never changes stock.
+  </Card>
+  <Card title="Stock Transfers" href="/modules/inventory/transfers">
+    Move goods from one warehouse or rack to another, issue samples, and make delivery challans. A transfer can also turn one item into…
+  </Card>
+  <Card title="Direct Outward" href="/modules/inventory/direct-outward">
+    Send goods to a customer without an order, such as samples or replacements, with a challan.
+  </Card>
+</CardGroup>

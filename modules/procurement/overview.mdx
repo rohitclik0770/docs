@@ -1,14 +1,38 @@
 ---
 title: "Procurement"
-description: "Buying from suppliers: from 'we need this' to goods received and returned."
-icon: "cart-shopping"
+description: "Buy the right goods from the right supplier at the right price, and know what is still to arrive."
+icon: "cart-flatbed"
 sidebarTitle: "Overview"
+mode: "wide"
 ---
 
 
+<CardGroup cols={3}>
+  <Card title="14 features" icon="puzzle-piece">Each one can be switched on or off.</Card>
+  <Card title="10 settings" icon="sliders">Shape it to your way of working, no code.</Card>
+  <Card title="Any device" icon="mobile-screen">Computer, tablet or phone.</Card>
+</CardGroup>
+
+## What it does for you
+
+<CardGroup cols={2}>
+  <Card title="Requests to orders" icon="circle-check">
+    Teams ask for what they need; Purchase turns it into enquiries, quotations and orders.
+  </Card>
+  <Card title="Compare suppliers" icon="circle-check">
+    Record offers side by side and award the best one with an approval.
+  </Card>
+  <Card title="Receive with control" icon="circle-check">
+    Goods receipts against orders, part receipts, returns and debit notes.
+  </Card>
+  <Card title="Suppliers online" icon="circle-check">
+    Suppliers confirm orders and upload invoices in their own portal.
+  </Card>
+</CardGroup>
+
 <Info>**Who uses it:** The purchase team, store keepers, production planners and accounts (for bills).</Info>
 
-## How it works
+## How it works, from start to finish
 
 <Steps>
   <Step title="Someone needs material">
@@ -30,21 +54,34 @@ sidebarTitle: "Overview"
   <Step title="Pending Purchases shows what is still to arrive" />
 </Steps>
 
-## Features
+## Words you will see
 
-This module has **14 features**. Each one can be switched on or off in the Control Center.
+| Word | What it means |
+|---|---|
+| **Purchase order (PO)** | Your order to a supplier: items, quantities, prices and the date you need them. |
+| **GRN** | Goods Receipt Note: the record that goods arrived. Stock goes up when it is saved. |
+| **RFQ** | Request for Quotation: asking one or more suppliers for their price. |
+| **Debit note** | A note that reduces what you owe a supplier, for goods sent back or a price that was too high. |
+
+## What's included
 
 ### Purchase Planning
 
 <CardGroup cols={2}>
   <Card title="Purchase Requirements" href="/modules/procurement/purchase-requests">
-    Any team, such as production, asks the purchase team for items by a date. Purchase then raises an order or says no with a reason. A request itself…
+    Any team, such as production, asks the purchase team for items by a date. Purchase then raises an order or says no with a reason. A…
+
+    **Optional · 3 settings**
   </Card>
   <Card title="Purchase Enquiries" href="/modules/procurement/purchase-enquiries">
     Prepare an enquiry to suppliers from what is needed. Making it sends nothing and buys nothing.
+
+    **Optional · 1 settings**
   </Card>
   <Card title="Requests for Quotation (RFQ)" href="/modules/procurement/rfqs">
     Ask several suppliers for prices, record their offers, compare them and choose the winner, with a separate approval.
+
+    **Optional · 1 settings**
   </Card>
 </CardGroup>
 
@@ -53,27 +90,43 @@ This module has **14 features**. Each one can be switched on or off in the Contr
 <CardGroup cols={2}>
   <Card title="Suppliers" href="/modules/procurement/suppliers">
     Your list of suppliers, with spreadsheet import and the items each one supplies.
+
+    **Comes switched on · 1 settings**
   </Card>
   <Card title="Supplier Items" href="/modules/procurement/supplier-items">
     Which products each supplier sells. A purchase order then offers only that supplier's items.
+
+    **Optional**
   </Card>
   <Card title="Supplier Portal" href="/modules/procurement/supplier-portal">
-    Suppliers sign in to see your purchase orders, accept or reject them, and upload their invoice. The upload arrives as a draft bill that your…
+    Suppliers sign in to see your purchase orders, accept or reject them, and upload their invoice. The upload arrives as a draft bill that…
+
+    **Optional · 3 settings**
   </Card>
   <Card title="Purchase Orders" href="/modules/procurement/purchase-orders">
     The official order to a supplier: raise it, get it approved and follow what has arrived, in part or in full.
+
+    **Comes switched on · 1 settings**
   </Card>
   <Card title="Goods Receipt Notes (GRN)" href="/modules/procurement/grn">
     Record goods as they arrive against a PO. Stock goes up, and a register of receipts is kept.
+
+    **Comes switched on**
   </Card>
   <Card title="Purchase Returns" href="/modules/procurement/returns">
     Send received goods back to the supplier with a return note.
+
+    **Comes switched on**
   </Card>
   <Card title="Supplier Quotations" href="/modules/procurement/supplier-quotations">
     Record each supplier's dated price offers and their revisions. An offer is information only until you make a PO.
+
+    **Optional**
   </Card>
   <Card title="Debit Notes · shortcut" href="/modules/procurement/debit-notes">
     Supplier debit notes (goods sent back, price corrected) raised from a bill, listed in the notes register.
+
+    **Optional**
   </Card>
 </CardGroup>
 
@@ -82,11 +135,35 @@ This module has **14 features**. Each one can be switched on or off in the Contr
 <CardGroup cols={2}>
   <Card title="Supplier Performance" href="/modules/procurement/supplier-performance">
     How much each supplier was asked for and actually delivered. Facts only; the system does not rank or pick suppliers for you.
+
+    **Optional**
   </Card>
   <Card title="Pending Purchases" href="/modules/procurement/pending-purchases">
     What is still to arrive on approved purchase orders.
+
+    **Comes switched on**
   </Card>
   <Card title="Purchase Analysis" href="/modules/procurement/purchase-analysis">
     Trends of ordered, received and outstanding quantities.
+
+    **Optional**
   </Card>
 </CardGroup>
+
+## Works together with
+
+- **Inventory & Warehouse**: stock goes up on every goods receipt
+- **Finance & Accounts**: supplier bills are matched to orders and receipts
+- **Production**: material shortages become purchase requirements
+- **Quality**: goods can be inspected as they arrive
+
+## Questions people ask
+
+<AccordionGroup>
+  <Accordion title="Does a purchase request or an RFQ change stock or money?">
+    No. Only a goods receipt changes stock, and only a supplier bill or payment changes money.
+  </Accordion>
+  <Accordion title="Can I receive less than I ordered?">
+    Yes. The order stays open for the balance until it is received or closed.
+  </Accordion>
+</AccordionGroup>

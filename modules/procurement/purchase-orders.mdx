@@ -4,31 +4,93 @@ description: "The official order to a supplier: raise it, get it approved and fo
 ---
 
 
+<Info>Part of **Trading** · Purchasing. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 The official order to a supplier: raise it, get it approved and follow what has arrived, in part or in full.
 
-## In detail
+In short: Raise purchase orders, approve them and track partial / full receipt.
 
-Raise purchase orders, approve them and track partial / full receipt.
+## Why you need it
+
+A purchase order makes the buy official: what, how many, at what price, by when. It is approved before it goes out and tracked until every unit has arrived.
+
+## How to use it
+
+<Steps>
+  <Step title="Click New purchase order and choose the supplier." />
+  <Step title="Add items (only the supplier's items are offered), quantities and prices." />
+  <Step title="Save and send it for approval." />
+  <Step title="Once approved, print or send it to the supplier." />
+  <Step title="Receive goods against it; the PO shows Part received until everything arrives." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  PO-0088 for 200 units; 120 arrive on Monday (part received), 80 on Thursday (fully received).
+</Card>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Lists">
+    The columns of its lists and tables:
+
+    Name · Qty · Price · GST · Total
+  </Tab>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Additional purchase-order information')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Procurement → Approved POs, Pending Approval, Partially Received, Fully Received, Generate PO
+**Menu:** Procurement → Approved POs, Pending Approval, Partially Received, Fully Received, Generate PO
 
-**New button:** *New Purchase Order*, also in the **+ Create** menu
+**New button:** *New Purchase Order*, also in the **+ Create** menu at the top
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Suppliers. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Suppliers. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **1 settings** for this feature in **Control Center → Purchase Orders → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **1 settings**. Open them in **Control Center → Purchase Orders → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Items on a purchase order" icon="sliders">
+  <Accordion title="Items on a purchase order (1)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Items the order form offers** | Only the linked items: a supplier needs its items linked (Suppliers → items) before it can be ordered from.<br />**Choices:** Only the items linked to the chosen supplier · Every active item, whichever supplier is chosen | Pick one | Only the items linked to the chosen supplier |
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>Quantities can have decimals for units like kg or litre.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Suppliers" href="/modules/procurement/suppliers">
+    Your list of suppliers, with spreadsheet import and the items each one supplies.
+  </Card>
+  <Card title="Supplier Items" href="/modules/procurement/supplier-items">
+    Which products each supplier sells. A purchase order then offers only that supplier's items.
+  </Card>
+  <Card title="Supplier Portal" href="/modules/procurement/supplier-portal">
+    Suppliers sign in to see your purchase orders, accept or reject them, and upload their invoice. The upload arrives as a draft bill that…
+  </Card>
+  <Card title="Goods Receipt Notes (GRN)" href="/modules/procurement/grn">
+    Record goods as they arrive against a PO. Stock goes up, and a register of receipts is kept.
+  </Card>
+</CardGroup>

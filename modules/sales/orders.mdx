@@ -4,33 +4,69 @@ description: "The confirmed order book, from new to completed, including cancell
 ---
 
 
+<Info>Part of **Sales** · Sales Documents. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 The confirmed order book, from new to completed, including cancelled orders.
 
-## In detail
+In short: Order book from new to completed, including cancellations.
 
-Order book from new to completed, including cancellations.
+## Why you need it
+
+The sales order is the promise to the customer: what, how many, at what price and by when. Everything after it (picking, delivery, invoice, payment) is measured against it.
+
+## How to use it
+
+<Steps>
+  <Step title="Create the order from a quotation, or click New order for a customer." />
+  <Step title="Check lines, prices, delivery address and the expected date." />
+  <Step title="Confirm it. It moves through your steps, for example confirm → pick → pack → dispatch → deliver." />
+  <Step title="Deliver in parts if needed; the balance stays open as a backorder." />
+  <Step title="Cancel only with a reason; what was already delivered stays recorded." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  Order SO-0231 for 100 units: 60 delivered on Monday, 40 on Friday. The order shows 'Partly delivered' until the second delivery.
+</Card>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Additional order information')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Customers & Sales → Orders
+**Menu:** Customers & Sales → Orders
 
-**New button:** *New Order*, also in the **+ Create** menu
+**New button:** *New Order*, also in the **+ Create** menu at the top
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
 ## Settings
 
-The company can choose **12 settings** for this feature in **Control Center → Sales Orders → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **12 settings**. Open them in **Control Center → Sales Orders → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="How orders start" icon="sliders">
+  <Accordion title="How orders start (2)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Orders can be created directly** | Off: an order is only made from an accepted quotation or proforma, the way the sales flow runs. | On / off | On |
     | **Paste orders from a spreadsheet** | A "Paste" button on the order list: rows of Client · Order (part number or name) · Qty · Rate · Remark, one order per row. Clients and parts must already exist. | On / off | Off |
 
   </Accordion>
-  <Accordion title="Create Order form" icon="sliders">
+  <Accordion title="Create Order form (8)" icon="sliders">
     Choose which optional fields this workspace collects. Hiding a field does not clear its saved value when an existing order is edited.
 
     | Setting | What it does | Type | Starts as |
@@ -39,13 +75,13 @@ The company can choose **12 settings** for this feature in **Control Center → 
     | **Customer types on new orders** | This limits new orders only. Existing orders can still be edited for their current party type.<br />**Choices:** Customers and dealers · Customers only · Dealers only | Pick one | Customers and dealers |
     | **Ask for the Sales Manager / Executive** | When off, a new order belongs to the person who creates it. | On / off | On |
     | **Ask for the Business Category** | Its list comes from the chosen Sales Manager / Executive, so it is asked only while that field is on. | On / off | On |
-    | **Collect a billing address** | — | On / off | On |
-    | **Collect a shipping address** | — | On / off | On |
+    | **Collect a billing address** | Switch on to use *collect a billing address*; switch off and it is not used. | On / off | On |
+    | **Collect a shipping address** | Switch on to use *collect a shipping address*; switch off and it is not used. | On / off | On |
     | **Show order type** | Shown when Department Production is enabled and order types are configured. | On / off | On |
-    | **Collect an order description** | — | On / off | On |
+    | **Collect an order description** | Switch on to use *collect an order description*; switch off and it is not used. | On / off | On |
 
   </Accordion>
-  <Accordion title="Tax details" icon="sliders">
+  <Accordion title="Tax details (1)" icon="sliders">
     What an order must carry so that it can be invoiced later.
 
     | Setting | What it does | Type | Starts as |
@@ -53,7 +89,7 @@ The company can choose **12 settings** for this feature in **Control Center → 
     | **Require the buyer's state on new orders (India GST)** | Taken from the delivery address, the billing address or the customer. Orders from sales channels and imports are not refused. | On / off | On |
 
   </Accordion>
-  <Accordion title="Order list" icon="sliders">
+  <Accordion title="Order list (1)" icon="sliders">
     The columns of the sales order list. Lead, PI and category columns also need their feature switched on (and the form field shown), so a workspace never sees columns from another project setup.
 
     | Setting | What it does | Type | Starts as |
@@ -62,3 +98,32 @@ The company can choose **12 settings** for this feature in **Control Center → 
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>The status list and the steps are set per company in the Control Center.</Tip>
+
+## Questions people ask
+
+<AccordionGroup>
+  <Accordion title="Can I edit a confirmed order?">
+    Yes, as a revision (see Order Edit & Price Control). The old version is kept.
+  </Accordion>
+</AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Quotations" href="/modules/sales/quotations">
+    Make a price offer for a customer. Totals, tax and discounts work themselves out as you type; you print or e-mail it, and later turn it…
+  </Card>
+  <Card title="Specification Sheet" href="/modules/sales/quote-spec-sheet">
+    For technical sales: add your own sections of technical details (such as size, power, options) and a scope of work that shows what you…
+  </Card>
+  <Card title="Quotation Costing" href="/modules/sales/quote-costing">
+    An internal sheet, never shown to the customer. It adds up parts at purchase price, labour, transport and overheads, then shows your…
+  </Card>
+  <Card title="Proforma Invoices" href="/modules/sales/proforma">
+    A "price confirmation" document that a customer often needs before paying an advance. You make it from a quotation and track the PIs…
+  </Card>
+</CardGroup>

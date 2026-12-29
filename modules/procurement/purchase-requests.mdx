@@ -4,31 +4,81 @@ description: "Any team, such as production, asks the purchase team for items by 
 ---
 
 
+<Info>Part of **Trading** · Purchase Planning. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Any team, such as production, asks the purchase team for items by a date. Purchase then raises an order or says no with a reason. A request itself never changes stock or money.
 
-## In detail
+In short: Production or any team asks Purchase for items by a date; Purchase raises the order or rejects with a reason. A request never moves stock or money.
 
-Production or any team asks Purchase for items by a date; Purchase raises the order or rejects with a reason. A request never moves stock or money.
+## Why you need it
+
+Production, the store or any team often knows first that something is needed. A purchase requirement lets them ask Purchase formally, with a date, instead of a phone call that gets forgotten.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Purchase Requirements and click New requirement." />
+  <Step title="Add the items, quantities and the date they are needed by." />
+  <Step title="Submit. Purchase sees it in their list." />
+  <Step title="Purchase raises an order from it, or rejects it with a reason the requester can see." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  The production team asks for 500 kg of copper wire by the 20th; Purchase raises a PO the same day.
+</Card>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Purchase requests') · __('No requests here')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Procurement → Purchase Requirements
+**Menu:** Procurement → Purchase Requirements
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Products & Variants. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Products & Variants. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **3 settings** for this feature in **Control Center → Purchase Requirements → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **3 settings**. Open them in **Control Center → Purchase Requirements → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="How requests work" icon="sliders">
+  <Accordion title="How requests work (3)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Request number prefix** | Numbers read PR-00001, PR-00002 … Change the letters to suit the company, e.g. REQ-. | Text | PR- |
     | **A "needed by" date is required** | Off: the date is optional. | On / off | Off |
-    | **A reason is required to withdraw a request** | — | On / off | Off |
+    | **A reason is required to withdraw a request** | Switch on to use *a reason is required to withdraw a request*; switch off and it is not used. | On / off | Off |
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>A requirement never moves stock or money.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Purchase Enquiries" href="/modules/procurement/purchase-enquiries">
+    Prepare an enquiry to suppliers from what is needed. Making it sends nothing and buys nothing.
+  </Card>
+  <Card title="Requests for Quotation (RFQ)" href="/modules/procurement/rfqs">
+    Ask several suppliers for prices, record their offers, compare them and choose the winner, with a separate approval.
+  </Card>
+</CardGroup>

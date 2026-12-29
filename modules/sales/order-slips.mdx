@@ -4,22 +4,47 @@ description: "Send an order slip as a secure link that expires, so a store or pl
 ---
 
 
+<Info>Part of **Sales** · Sales Documents. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Send an order slip as a secure link that expires, so a store or plant can act on it without signing in. Prices are hidden unless you choose to show them.
 
-## In detail
+In short: Share an order slip by a signed link that expires, or e-mail the link, so the store or a plant can act on an order without signing in. The slip shows what is still to ship and the delivery date; prices appear only if you turn them on. Cancelled orders have no slip.
 
-Share an order slip by a signed link that expires, or e-mail the link, so the store or a plant can act on an order without signing in. The slip shows what is still to ship and the delivery date; prices appear only if you turn them on. Cancelled orders have no slip.
+## Why you need it
 
-<Note>**Needs first:** Sales Orders. Switch these on in the Control Center before this feature.</Note>
+The store or a plant sometimes needs to act on an order without logging in. A signed link shows just that order slip, and it expires.
+
+## How to use it
+
+<Steps>
+  <Step title="Open the order and click Share slip." />
+  <Step title="Copy the link or e-mail it." />
+  <Step title="The receiver sees what is still to ship." />
+  <Step title="The link stops working after its expiry time." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  The branch store gets a link at 9 am to pack order SO-0410; it expires at 9 pm.
+</Card>
+
+## Where to find it
+
+<Info>
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
+</Info>
+
+<Note>**Needs first:** Sales Orders. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **2 settings** for this feature in **Control Center → Order Slip Sharing → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **2 settings**. Open them in **Control Center → Order Slip Sharing → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="The shared link" icon="sliders">
+  <Accordion title="The shared link (2)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Days a link works** | After this the link stops working; send a new one.<br />**Allowed:** 1 to 90 | Number | 14 |
@@ -27,3 +52,20 @@ The company can choose **2 settings** for this feature in **Control Center → O
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Quotations" href="/modules/sales/quotations">
+    Make a price offer for a customer. Totals, tax and discounts work themselves out as you type; you print or e-mail it, and later turn it…
+  </Card>
+  <Card title="Specification Sheet" href="/modules/sales/quote-spec-sheet">
+    For technical sales: add your own sections of technical details (such as size, power, options) and a scope of work that shows what you…
+  </Card>
+  <Card title="Quotation Costing" href="/modules/sales/quote-costing">
+    An internal sheet, never shown to the customer. It adds up parts at purchase price, labour, transport and overheads, then shows your…
+  </Card>
+  <Card title="Proforma Invoices" href="/modules/sales/proforma">
+    A "price confirmation" document that a customer often needs before paying an advance. You make it from a quotation and track the PIs…
+  </Card>
+</CardGroup>

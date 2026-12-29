@@ -4,18 +4,69 @@ description: "Record each supplier's dated price offers and their revisions. An 
 ---
 
 
+<Info>Part of **Trading** · Purchasing. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Record each supplier's dated price offers and their revisions. An offer is information only until you make a PO.
 
-## In detail
+In short: Record dated supplier offers and revisions against an issued enquiry or RFQ. Offers remain informational until a separate PO is created.
 
-Record dated supplier offers and revisions against an issued enquiry or RFQ. Offers remain informational until a separate PO is created.
+## Why you need it
+
+Supplier offers change. Record each dated offer and its revisions against the enquiry or RFQ, so you can see what was offered when.
+
+## How to use it
+
+<Steps>
+  <Step title="Open the enquiry or RFQ." />
+  <Step title="Add the supplier's quotation with its date, prices and terms." />
+  <Step title="Add a revision when the supplier changes it." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Supplier quotations') · __('No supplier quotations here')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Procurement → Supplier Quotations
+**Menu:** Procurement → Supplier Quotations
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Suppliers, Purchase Enquiries, Requests for Quotation (RFQ). Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Suppliers, Purchase Enquiries, Requests for Quotation (RFQ). These are switched on with it in the Control Center.</Note>
+
+## Settings
 
 <Check>Nothing to set up: switch it on and it is ready to use.</Check>
+
+## Good to know
+
+<Tip>An offer is only information until a PO is made.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Suppliers" href="/modules/procurement/suppliers">
+    Your list of suppliers, with spreadsheet import and the items each one supplies.
+  </Card>
+  <Card title="Supplier Items" href="/modules/procurement/supplier-items">
+    Which products each supplier sells. A purchase order then offers only that supplier's items.
+  </Card>
+  <Card title="Supplier Portal" href="/modules/procurement/supplier-portal">
+    Suppliers sign in to see your purchase orders, accept or reject them, and upload their invoice. The upload arrives as a draft bill that…
+  </Card>
+  <Card title="Purchase Orders" href="/modules/procurement/purchase-orders">
+    The official order to a supplier: raise it, get it approved and follow what has arrived, in part or in full.
+  </Card>
+</CardGroup>

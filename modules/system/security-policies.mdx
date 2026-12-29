@@ -4,41 +4,58 @@ description: "Password rules (special character, no common passwords, expiry, no
 ---
 
 
+<Info>Part of **System & Security** · System. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Password rules (special character, no common passwords, expiry, no reuse), two-step sign-in, allowed networks, and single sign-on.
 
-## In detail
+In short: Password rules (special character, no common passwords, expiry, history), two-factor sign-in, allowed sign-in networks, sign-in history retention and single sign-on enforcement.
 
-Password rules (special character, no common passwords, expiry, history), two-factor sign-in, allowed sign-in networks, sign-in history retention and single sign-on enforcement.
+## Why you need it
+
+Password rules, two-factor sign-in, allowed networks and lockout.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Security Policies." />
+  <Step title="Set your rules." />
+</Steps>
+
+## Where to find it
+
+<Info>
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
+</Info>
 
 ## Settings
 
-The company can choose **12 settings** for this feature in **Control Center → Security Policies → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **12 settings**. Open them in **Control Center → Security Policies → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Password rules" icon="sliders">
+  <Accordion title="Password rules (4)" icon="sliders">
     Rules for the passwords people choose. They apply when a password is set or changed; existing passwords are not read or reset.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Require a special character (such as ! @ # $)** | — | On / off | Off |
-    | **Refuse very common passwords (password, 123456, qwerty …)** | — | On / off | On |
+    | **Require a special character (such as ! @ # $)** | Switch on to use *require a special character (such as ! @ # $)*; switch off and it is not used. | On / off | Off |
+    | **Refuse very common passwords (password, 123456, qwerty …)** | Switch on to use *refuse very common passwords (password, 123456, qwerty …)*; switch off and it is not used. | On / off | On |
     | **Passwords expire after (days)** | 0 switches expiry off. After this many days a person can only open their profile to choose a new password, or sign out. Counted from the last change (from today for passwords set before this was switched on).<br />**Allowed:** 0 to 3650 | Number | 0 |
     | **Refuse the last N passwords** | 0 switches it off. A person cannot go back to one of their last N passwords. Only a one-way hash of each is kept.<br />**Allowed:** 0 to 24 | Number | 0 |
 
   </Accordion>
-  <Accordion title="Two-factor sign-in" icon="sliders">
+  <Accordion title="Two-factor sign-in (3)" icon="sliders">
     A six-digit code from an authenticator app (Google Authenticator, Microsoft Authenticator, Authy, 1Password) after the password. Anyone can switch it on for themselves from their profile; this sets who must.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Who must use two-factor sign-in** | **Choices:** Nobody (optional) · Administrators (users with every right) · Everyone | Pick one | Nobody (optional) |
+    | **Who must use two-factor sign-in** | Choose how *who must use two-factor sign-in* works for your company.<br />**Choices:** Nobody (optional) · Administrators (users with every right) · Everyone | Pick one | Nobody (optional) |
     | **Grace period (days)** | People who must use it can keep signing in without it for this many days from the day the rule starts to apply; after that they are taken to the set-up screen and can do nothing else until it is done. 0 means at once.<br />**Allowed:** 0 to 90 | Number | 7 |
     | **Remember this device (days)** | 0 (the default) never asks to remember a device. Above 0, the code screen offers "trust this device" for that many days.<br />**Allowed:** 0 to 90 | Number | 0 |
 
   </Accordion>
-  <Accordion title="Where people may sign in from" icon="sliders">
+  <Accordion title="Where people may sign in from (2)" icon="sliders">
     Limit sign-in to company networks. Leave empty to allow any address.
 
     | Setting | What it does | Type | Starts as |
@@ -47,7 +64,7 @@ The company can choose **12 settings** for this feature in **Control Center → 
     | **Administrators may sign in from any address** | A break-glass: users with every right ignore the list. Switch it on only if you accept that an administrator password alone then opens the workspace from anywhere. | On / off | Off |
 
   </Accordion>
-  <Accordion title="Sign-in history" icon="sliders">
+  <Accordion title="Sign-in history (1)" icon="sliders">
     Every sign-in, failure, two-factor step and lockout is recorded with the address and device (Administration → Sign-in History).
 
     | Setting | What it does | Type | Starts as |
@@ -55,13 +72,30 @@ The company can choose **12 settings** for this feature in **Control Center → 
     | **Keep sign-in history for (days)** | Older rows are deleted nightly.<br />**Allowed:** 30 to 3650 | Number | 365 |
 
   </Accordion>
-  <Accordion title="Single sign-on" icon="sliders">
+  <Accordion title="Single sign-on (2)" icon="sliders">
     Connect Google, Microsoft or another OpenID Connect provider under Integrations. People are matched to an existing active user by verified e-mail.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Enforce single sign-on** | Staff can only sign in through the provider; the password form is refused except for administrators when the break-glass below is on. | On / off | Off |
-    | **Administrators may still use a password** | — | On / off | On |
+    | **Administrators may still use a password** | Switch on to use *administrators may still use a password*; switch off and it is not used. | On / off | On |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="User Guide" href="/modules/system/user-guide">
+    The Help Centre, built from your own Control Center, so you see help only for what your company uses. It has buttons to every screen,…
+  </Card>
+  <Card title="Global Search" href="/modules/system/global-search">
+    The search box finds customers, leads, quotes, orders, invoices, purchase orders, products and screens, only among what you are allowed…
+  </Card>
+  <Card title="Custom Fields & Forms" href="/modules/system/custom-fields">
+    One place to add your own fields and arrange the forms for customers, products, leads, suppliers, quotes, orders, invoices, bills,…
+  </Card>
+  <Card title="Session Settings" href="/modules/system/session-settings">
+    Sign staff out after a period of inactivity or after a maximum time. A user can be signed in on only one device at a time.
+  </Card>
+</CardGroup>

@@ -4,53 +4,99 @@ description: "Follow batches (with expiry dates) and serial numbers through rece
 ---
 
 
+<Info>Part of **Trading** · Inventory. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Follow batches (with expiry dates) and serial numbers through receipts, sales, returns and recalls. When the system picks a batch, the one that expires first goes first.
 
-## In detail
+In short: Track batches and serial units through receipts, issues, returns and recalls. Automatic batch picks use first-expiry-first-out.
 
-Track batches and serial units through receipts, issues, returns and recalls. Automatic batch picks use first-expiry-first-out.
+## Why you need it
+
+Food, medicines and electronics need tracking: which batch went where, when it expires, which serial number was sold to whom.
+
+## How to use it
+
+<Steps>
+  <Step title="Switch tracking on for the product (batch, serial or both)." />
+  <Step title="Enter batch, expiry or serial numbers at receipt." />
+  <Step title="Deliveries pick batches first-expiry-first-out by themselves." />
+  <Step title="Trace a batch or serial from receipt to customer, and recall it if needed." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Batch & Serial Tracking') · __('Nothing matches these filters') · __('No serial numbers yet') · __('No products yet') · __('No batches in stock') · __('No serial units in stock')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Inventory & Warehouse → Batch & Serial Tracking
+**Menu:** Inventory & Warehouse → Batch & Serial Tracking
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Stock Overview. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Stock Overview. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **15 settings** for this feature in **Control Center → Batch, Expiry & Serial Tracking → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **15 settings**. Open them in **Control Center → Batch, Expiry & Serial Tracking → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Receiving rules" icon="sliders">
+  <Accordion title="Receiving rules (8)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Track new products automatically** | Every product created from now on starts with this tracking. Products already there keep theirs: Batch & Serial Tracking → Which products are tracked → Apply to all.<br />**Choices:** Off (choose tracking per product) · On: by batch and expiry · On: by serial number | Pick one | Off (choose tracking per product) |
     | **Require batch details on batch-tracked receipts** | Serial numbers remain required for each serial-tracked unit until an assignment workflow is available. | On / off | On |
-    | **Require an expiry date on every batch** | — | On / off | Off |
-    | **When expired stock is issued** | **Choices:** Block the movement · Allow it and show a warning | Pick one | Block the movement |
-    | **Days before expiry to show an alert** | **Allowed:** 1 to 3650 | Number | 90 |
+    | **Require an expiry date on every batch** | Switch on to use *require an expiry date on every batch*; switch off and it is not used. | On / off | Off |
+    | **When expired stock is issued** | Choose how *when expired stock is issued* works for your company.<br />**Choices:** Block the movement · Allow it and show a warning | Pick one | Block the movement |
+    | **Days before expiry to show an alert** | The number Clikoz uses for *days before expiry to show an alert*.<br />**Allowed:** 1 to 3650 | Number | 90 |
     | **Minimum shelf life for automatic batch picks** | 0 means no minimum. A manual override still needs a reason and may need approval.<br />**Allowed:** 0 to 3650 | Number | 0 |
-    | **Allow issues from stock that has no batch assigned** | — | On / off | Off |
-    | **A recalled batch must be released by a second person** | — | On / off | On |
+    | **Allow issues from stock that has no batch assigned** | Switch on to use *allow issues from stock that has no batch assigned*; switch off and it is not used. | On / off | Off |
+    | **A recalled batch must be released by a second person** | Switch on to use *a recalled batch must be released by a second person*; switch off and it is not used. | On / off | On |
 
   </Accordion>
-  <Accordion title="Stock age of serial units" icon="sliders">
+  <Accordion title="Stock age of serial units (2)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Age bands (days)** | Upper limit of each band, separated by commas. "30,60,90,180" gives 0–30, 31–60, 61–90, 91–180 and over 180 days. | Text | 30,60,90,180 |
-    | **Show a unit as slow-moving after (days)** | **Allowed:** 1 to 3650 | Number | 90 |
+    | **Show a unit as slow-moving after (days)** | The number Clikoz uses for *show a unit as slow-moving after (days)*.<br />**Allowed:** 1 to 3650 | Number | 90 |
 
   </Accordion>
-  <Accordion title="Serial units made in production" icon="sliders">
+  <Accordion title="Serial units made in production (5)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Serial numbers of the units made** | A number is given when good output is recorded and is never used again.<br />**Choices:** Number each unit automatically · Entered by whoever records the output | Pick one | Number each unit automatically |
     | **Automatic number format** | &#123;ITEM&#125; is the item code and &#123;SEQ&#125; the running number of that item; &#123;FY&#125;, &#123;YYYY&#125;, &#123;YY&#125; and &#123;MM&#125; are also available. | Text | &#123;ITEM&#125;-&#123;SEQ&#125; |
-    | **Digits in the running number** | **Allowed:** 1 to 10 | Number | 5 |
+    | **Digits in the running number** | The number Clikoz uses for *digits in the running number*.<br />**Allowed:** 1 to 10 | Number | 5 |
     | **When a part of a built unit is changed** | Either way the change needs a reason and is kept in the history of the unit.<br />**Choices:** Move stock: the new part is issued, the old one returns to stock or goes to defective stock · Only record the change on the unit (no stock moves) | Pick one | Move stock: the new part is issued, the old one returns to stock or goes to defective stock |
-    | **Part change number format** | — | Text | PC/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Part change number format** | The text to use for *part change number format*; leave blank to keep the standard. | Text | PC/&#123;FY&#125;/&#123;SEQ&#125; |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Stock Overview" href="/modules/inventory/stock">
+    Current stock in each warehouse. Changes are protected by a one-time code (OTP).
+  </Card>
+  <Card title="Products & Variants" href="/modules/inventory/products">
+    Your product list with categories, sub-categories and units (piece, kg, litre …). Sizes or colours can be variants.
+  </Card>
+  <Card title="Barcode Labels" href="/modules/inventory/barcode-labels">
+    Print stickers with name, code, MRP and a barcode. Printing never changes stock.
+  </Card>
+  <Card title="Stock Transfers" href="/modules/inventory/transfers">
+    Move goods from one warehouse or rack to another, issue samples, and make delivery challans. A transfer can also turn one item into…
+  </Card>
+</CardGroup>

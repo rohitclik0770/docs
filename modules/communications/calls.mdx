@@ -4,26 +4,53 @@ description: "The call log of your call centre: calls from your IVR provider, ca
 ---
 
 
+<Info>Part of **WhatsApp & Communications** · Channels. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 The call log of your call centre: calls from your IVR provider, calls logged by hand or imported, matched to customers and leads and sent to free agents, with follow-ups, tags and private recordings.
 
-## In detail
+In short: The call log of the call centre: calls from the IVR provider, calls logged by hand or imported, matched to customers and leads and routed to available agents; follow-ups, call tags and private recordings.
 
-The call log of the call centre: calls from the IVR provider, calls logged by hand or imported, matched to customers and leads and routed to available agents; follow-ups, call tags and private recordings.
+## Why you need it
+
+The call centre's call log, matched to customers and leads.
+
+## How to use it
+
+<Steps>
+  <Step title="Calls arrive from the IVR or are logged by hand." />
+  <Step title="Open a call to add notes." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Calls') · __('No calls here') · __('Agent profiles') · __('No agents yet') · __('Import calls')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Communications → Calls, Agent Profiles, Import Calls, Call Tags & Outcomes
+**Menu:** Communications → Calls, Agent Profiles, Import Calls, Call Tags & Outcomes
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Customers. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Customers. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **5 settings** for this feature in **Control Center → IVR & Calling → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **5 settings**. Open them in **Control Center → IVR & Calling → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Who answers" icon="sliders">
+  <Accordion title="Who answers (2)" icon="sliders">
     An incoming call goes to an agent who is available, below their open-call limit, with the highest priority and who has waited longest since their last call.
 
     | Setting | What it does | Type | Starts as |
@@ -32,7 +59,7 @@ The company can choose **5 settings** for this feature in **Control Center → I
     | **Fallback number** | Where a call goes when no agent can take it. Leave empty to leave it unrouted. | Text | Blank |
 
   </Accordion>
-  <Accordion title="Callers" icon="sliders">
+  <Accordion title="Callers (3)" icon="sliders">
     A caller is matched to a customer or lead by the last ten digits of the number.
 
     | Setting | What it does | Type | Starts as |
@@ -43,3 +70,20 @@ The company can choose **5 settings** for this feature in **Control Center → I
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="WhatsApp" href="/modules/communications/whatsapp">
+    Send approved WhatsApp templates to customers through your connected provider.
+  </Card>
+  <Card title="Email" href="/modules/communications/email">
+    Send e-mails written from templates through your company's mail setup.
+  </Card>
+  <Card title="SMS" href="/modules/communications/sms">
+    Send text messages through your SMS gateway, with the DLT template ids Indian law asks for.
+  </Card>
+  <Card title="Voice Notifications" href="/modules/communications/voice">
+    Automated calls that read a message aloud, through a voice provider you connect.
+  </Card>
+</CardGroup>

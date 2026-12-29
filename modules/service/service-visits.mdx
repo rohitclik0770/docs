@@ -4,72 +4,123 @@ description: "Book visits for a job, an AMC contract or a customer, with visit t
 ---
 
 
+<Info>Part of **Service** · Service Desk. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Book visits for a job, an AMC contract or a customer, with visit type and time slot. See today's, upcoming and overdue visits and plan each technician's day.
 
-## In detail
+In short: Book visits for a service job, an AMC contract or a customer, with a visit type and time slot when the company uses them, see today, upcoming and overdue visits, plan each technician's day (move a visit to another person, day or slot), and close each with what was done. Technicians are reminded before a visit.
 
-Book visits for a service job, an AMC contract or a customer, with a visit type and time slot when the company uses them, see today, upcoming and overdue visits, plan each technician's day (move a visit to another person, day or slot), and close each with what was done. Technicians are reminded before a visit.
+## Why you need it
+
+Book visits for a job, an AMC contract or a customer, by visit type and time slot.
+
+## How to use it
+
+<Steps>
+  <Step title="Click Book a visit." />
+  <Step title="Choose the job or contract, the technician, date and slot." />
+  <Step title="The technician sees it in My Visits." />
+  <Step title="Record the outcome after the visit." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Forms">
+    The fields you fill in:
+
+    (erp_setting('service.service_visits.type_required', false))
+  </Tab>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('No visits here') · __('Visits planned') · __('Done') · __('Clashes') · __('Free technicians') · __('Overdue') · __('No technicians yet') · __('Nothing booked for you')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Service & Support → Service Visits, Day Planner, My Visits (phone)
+**Menu:** Service & Support → Service Visits, Day Planner, My Visits (phone)
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
 ## Settings
 
-The company can choose **16 settings** for this feature in **Control Center → Service Visits → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **16 settings**. Open them in **Control Center → Service Visits → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Sharing with technicians" icon="sliders">
+  <Accordion title="Sharing with technicians (1)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Send visit details to the technician on WhatsApp** | A button on each booked visit opens WhatsApp with the customer name, phone, address and a map link. The person pressing it sends the message. | On / off | On |
 
   </Accordion>
-  <Accordion title="Technicians" icon="sliders">
+  <Accordion title="Technicians (2)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **User types or roles who do service work** | Comma-separated user type or role names, e.g. staff, Technician. Active users with such a type or role are the technicians visits, jobs, units and AMC contracts are given to. | Text | staff |
     | **Keep a base location for each technician** | Where a technician usually starts the day (map pin on the user). The day planner shows it with each technician. | On / off | Off |
 
   </Accordion>
-  <Accordion title="On site (My Visits)" icon="sliders">
+  <Accordion title="On site (My Visits) (6)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Check in and out with the phone's location** | The technician checks in on arrival and checks out on closing the visit; the place and time are kept on the visit. | On / off | Off |
-    | **Photos on a visit** | — | On / off | Off |
-    | **Photos a visit at most** | **Allowed:** 1 to 20<br />*Shown only when* *Photos on a visit* is On | Number | 6 |
-    | **A voice note on a visit** | — | On / off | Off |
-    | **The customer signs the job card** | — | On / off | Off |
-    | **A visit cannot be closed without the signature** | *Shown only when* *The customer signs the job card* is On | On / off | Off |
+    | **Photos on a visit** | Switch on to use *photos on a visit*; switch off and it is not used. | On / off | Off |
+    | **Photos a visit at most** | The number Clikoz uses for *photos a visit at most*.<br />**Allowed:** 1 to 20<br />*Shown only when* *Photos on a visit* is On | Number | 6 |
+    | **A voice note on a visit** | Switch on to use *a voice note on a visit*; switch off and it is not used. | On / off | Off |
+    | **The customer signs the job card** | Switch on to use *the customer signs the job card*; switch off and it is not used. | On / off | Off |
+    | **A visit cannot be closed without the signature** | Switch on to use *a visit cannot be closed without the signature*; switch off and it is not used.<br />*Shown only when* *The customer signs the job card* is On | On / off | Off |
 
   </Accordion>
-  <Accordion title="Visit types" icon="sliders">
+  <Accordion title="Visit types (3)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Visit types** | One per line: "Name \| minutes", e.g. "Breakdown call \| 90". The minutes are how long the planner counts it (default 60) to spot clashes. | Long text | Blank |
-    | **A visit type must be chosen** | — | On / off | Off |
+    | **A visit type must be chosen** | Switch on to use *a visit type must be chosen*; switch off and it is not used. | On / off | Off |
     | **Type of the visits an AMC contract books** | e.g. Routine maintenance. Empty: the first type. | Text | Blank |
 
   </Accordion>
-  <Accordion title="Past visits" icon="sliders">
+  <Accordion title="Past visits (1)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Record a visit that already happened** | An "Add Past Visit" button: elevator / unit, visit date (today or earlier), technician, visit type and notes. It is saved as completed on that date; no message is sent. | On / off | Off |
 
   </Accordion>
-  <Accordion title="Messages to the customer" icon="sliders">
+  <Accordion title="Messages to the customer (2)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Message the customer on WhatsApp when a visit is done** | A button on each completed visit opens WhatsApp with the "Service visit completed" text. The person pressing it sends the message. | On / off | On |
     | **Send the customer a message when a visit is completed** | Sent by the "Service visit completed" rules in Communications → Notifications, only on a connected channel; nothing is sent while those rules are off. | On / off | Off |
 
   </Accordion>
-  <Accordion title="Time slots" icon="sliders">
+  <Accordion title="Time slots (1)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Time slots** | One per line: "Name \| 09:00-12:00", e.g. "Morning \| 09:00-12:00". When set, a visit is booked for a day and a slot instead of an exact time. | Long text | Blank |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Support Desk" href="/modules/service/support-desk">
+    Support tickets from calls or entered by hand, given to the support agents who are free in turn, followed up, solved and closed, with a…
+  </Card>
+  <Card title="Service Requests" href="/modules/service/requests">
+    Log a request against a product the customer bought and turn it into a service job.
+  </Card>
+  <Card title="Service Jobs & Complaints" href="/modules/service/complaints">
+    Give jobs to technicians and track them: waiting → given → in progress → completed. A job can also be created for a customer or a unit…
+  </Card>
+  <Card title="Spare Parts Consumption" href="/modules/service/spare-parts">
+    Parts used on a job, with a warranty check, taken out of stock.
+  </Card>
+</CardGroup>

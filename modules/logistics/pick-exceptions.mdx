@@ -4,18 +4,65 @@ description: "Record a problem found while picking (short, damaged, wrong batch,
 ---
 
 
+<Info>Part of **Logistics** · Dispatch. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Record a problem found while picking (short, damaged, wrong batch, a substitute proposed) for a manager to approve or reject. It is a record only and changes nothing by itself.
 
-## In detail
+In short: Record a problem found while picking (short, damaged, wrong batch, a substitute proposed) and let a manager approve or reject it with a reason. It is a record only: it never moves stock or changes an order, a price or a pick ticket.
 
-Record a problem found while picking (short, damaged, wrong batch, a substitute proposed) and let a manager approve or reject it with a reason. It is a record only: it never moves stock or changes an order, a price or a pick ticket.
+## Why you need it
+
+Pickers find problems: short stock, damaged goods, a wrong batch. They record it, and a manager approves or rejects the change.
+
+## How to use it
+
+<Steps>
+  <Step title="On the pick ticket, record the exception." />
+  <Step title="Propose a substitute if there is one." />
+  <Step title="A manager approves or rejects it with a reason." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Pick exceptions') · __('Record a problem') · __('No pick exceptions here')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Logistics → Pick Exceptions
+**Menu:** Logistics → Pick Exceptions
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Dispatch Orders & Pick Lists. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Dispatch Orders & Pick Lists. These are switched on with it in the Control Center.</Note>
+
+## Settings
 
 <Check>Nothing to set up: switch it on and it is ready to use.</Check>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Dispatch Orders & Pick Lists" href="/modules/logistics/pick-tickets">
+    Make pick tickets from orders (the list a store person uses to collect goods), print delivery challans and attach invoices.
+  </Card>
+  <Card title="Dispatch Planning" href="/modules/logistics/planning">
+    Group pick tickets into dispatch plans and assign vehicles.
+  </Card>
+  <Card title="Proof of Delivery (POD)" href="/modules/logistics/delivery">
+    Invoice, deliver and keep proof that the customer received the goods (signature, photo).
+  </Card>
+  <Card title="Order Fulfilment" href="/modules/logistics/fulfilment">
+    Every order from confirmation to delivery on one board (picking, packing, dispatch, invoice, shipping, proof), using only the steps your…
+  </Card>
+</CardGroup>

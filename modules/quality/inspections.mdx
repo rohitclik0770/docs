@@ -4,28 +4,57 @@ description: "Check goods against the plan: a result for each check, photos, and
 ---
 
 
+<Info>Part of **Trading** · Quality Management. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Check goods against the plan: a result for each check, photos, and a decision (accept, accept with deviation, reject). Inspections can start by themselves at goods receipt or at a production step.
 
-## In detail
+In short: Inspect goods received, work in process and finished goods against a plan: a result per parameter, photos, and a decision (accept, accept with deviation, reject). Gates can start inspections from goods receipt, production stages and dispatch.
 
-Inspect goods received, work in process and finished goods against a plan: a result per parameter, photos, and a decision (accept, accept with deviation, reject). Gates can start inspections from goods receipt, production stages and dispatch.
+## Why you need it
+
+Goods are inspected against the plan and a decision is recorded, so bad material never reaches a customer.
+
+## How to use it
+
+<Steps>
+  <Step title="An inspection is raised at the gate (receipt, operation or dispatch) or by hand." />
+  <Step title="Enter a result for each parameter and add photos." />
+  <Step title="Decide: accept, accept with deviation, or reject." />
+  <Step title="Rejected stock goes on hold." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Quality inspections') · __('No inspections found')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Quality → Inspections
+**Menu:** Quality → Inspections
 
-**New button:** *New Inspection*, also in the **+ Create** menu
+**New button:** *New Inspection*, also in the **+ Create** menu at the top
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Stock Overview. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Stock Overview. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **8 settings** for this feature in **Control Center → Inspections (Incoming, In-Process, Final) → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **8 settings**. Open them in **Control Center → Inspections (Incoming, In-Process, Final) → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Gates in the existing flows" icon="sliders">
+  <Accordion title="Gates in the existing flows (5)" icon="sliders">
     Each gate starts an inspection (or stops a step) at a point of an existing flow. All are off: switch on only the ones this company uses. A gate needs an active inspection plan for the item (and stage).
 
     | Setting | What it does | Type | Starts as |
@@ -37,7 +66,7 @@ The company can choose **8 settings** for this feature in **Control Center → I
     | **Dispatch gate** | An item with an active final-inspection plan cannot be dispatched while a final inspection of it is undecided, or before any final inspection of it was accepted. | On / off | Off |
 
   </Accordion>
-  <Accordion title="Rules" icon="sliders">
+  <Accordion title="Rules (3)" icon="sliders">
     How decisions are taken and numbered.
 
     | Setting | What it does | Type | Starts as |
@@ -48,3 +77,20 @@ The company can choose **8 settings** for this feature in **Control Center → I
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Quality Plans & Parameters" href="/modules/quality/plans">
+    A checklist per item or step: pass / fail checks, measurements with minimum and maximum, and notes. Used for checking incoming goods,…
+  </Card>
+  <Card title="Quality Holds" href="/modules/quality/holds">
+    Stock that failed is blocked. It cannot be issued, moved or dispatched until a second person releases it, or it is scrapped or returned…
+  </Card>
+  <Card title="Rejection & Non-Conformance" href="/modules/quality/ncr">
+    A report of what went wrong: cause, what to do with it (rework, scrap, return, use as is), who owns it, and closing it.
+  </Card>
+  <Card title="Quality Reports" href="/modules/quality/reports">
+    Pass rate by item, supplier and period, and which defects happen most often.
+  </Card>
+</CardGroup>

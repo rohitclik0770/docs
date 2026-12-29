@@ -4,45 +4,91 @@ description: "Send a customer a secure link to pay online (full, part or advance
 ---
 
 
+<Info>Part of **Finance** · Receivables & Payables. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Send a customer a secure link to pay online (full, part or advance for COD) through a gateway such as PayU. The payment shows up by itself in the customer's account.
 
-## In detail
+In short: Send customers a secure payment link for an order (full, part or COD advance), take the money through a gateway such as PayU and see it land as a receipt in the customer ledger; refunds are asked for and approved by different people.
 
-Send customers a secure payment link for an order (full, part or COD advance), take the money through a gateway such as PayU and see it land as a receipt in the customer ledger; refunds are asked for and approved by different people.
+## Why you need it
+
+Customers pay faster when they can pay from a link. Send a secure link for an order (full, part or a COD advance); the payment arrives as a receipt.
+
+## How to use it
+
+<Steps>
+  <Step title="Connect your gateway (such as PayU) in Integrations." />
+  <Step title="On an order, create a payment link for the amount." />
+  <Step title="Send it by SMS, WhatsApp or e-mail." />
+  <Step title="When paid, a receipt is recorded by itself." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Gateway payments') · __('Nothing here yet')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Finance & Accounts → Gateway Payments
+**Menu:** Finance & Accounts → Gateway Payments
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Customer Ledger & Payments, Sales Orders. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Customer Ledger & Payments, Sales Orders. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **8 settings** for this feature in **Control Center → Payment Links & Gateways → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **8 settings**. Open them in **Control Center → Payment Links & Gateways → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Gateway and link life" icon="sliders">
+  <Accordion title="Gateway and link life (4)" icon="sliders">
     Which connected gateway takes the money and for how long a link stays open. Keys are entered in Integrations &gt; Connections.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Payment gateway** | **Choices:** PayU | Pick one | PayU |
-    | **A link stays open for (hours)** | **Allowed:** 1 to 720 | Number | 48 |
+    | **Payment gateway** | Choose how *payment gateway* works for your company.<br />**Choices:** PayU | Pick one | PayU |
+    | **A link stays open for (hours)** | The number Clikoz uses for *a link stays open for (hours)*.<br />**Allowed:** 1 to 720 | Number | 48 |
     | **Allow several open links of the same kind for one order** | Off: cancel the open link before making another. The amount can still never exceed what is left to pay. | On / off | Off |
     | **The person who asked for a refund may approve it** | Off: someone else with the right to approve refunds decides. | On / off | Off |
 
   </Accordion>
-  <Accordion title="Part payment and COD advance" icon="sliders">
+  <Accordion title="Part payment and COD advance (4)" icon="sliders">
     How much of an order must be paid first when the customer pays in parts.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Offer part payment** | — | On / off | On |
+    | **Offer part payment** | Switch on to use *offer part payment*; switch off and it is not used. | On / off | On |
     | **Minimum part payment by order value** | Pairs of "order value from : minimum %". 0 means any amount; "full" means the whole amount must be paid. Example: 0:30, 3000:0, 4000:50, 5000:full - 30 % below 3,000, any amount from 3,000, 50 % from 4,000, full payment from 5,000.<br />*Shown only when* *Offer part payment* is On | Text | 0:30, 3000:0, 4000:50, 5000:full |
-    | **Ask for an advance on cash-on-delivery orders** | — | On / off | Off |
-    | **Least advance (% of the order)** | **Allowed:** 0 to 100<br />*Shown only when* *Ask for an advance on cash-on-delivery orders* is On | Number | 0 |
+    | **Ask for an advance on cash-on-delivery orders** | Switch on to use *ask for an advance on cash-on-delivery orders*; switch off and it is not used. | On / off | Off |
+    | **Least advance (% of the order)** | The number Clikoz uses for *least advance (% of the order)*.<br />**Allowed:** 0 to 100<br />*Shown only when* *Ask for an advance on cash-on-delivery orders* is On | Number | 0 |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Customer Receivables" href="/modules/finance/customer-receivables">
+    Outstanding per customer: open a customer for the running ledger and to record receipts.
+  </Card>
+  <Card title="Customer Invoices" href="/modules/finance/sales-invoices">
+    Tax invoices: draft, then issue. On issue the figures are frozen and the invoice gets a number from your series. Cancelling needs a…
+  </Card>
+  <Card title="Supplier Bills & Payments" href="/modules/finance/supplier-bills">
+    Supplier invoices checked against the purchase order and goods received ("three-way match"); a difference needs approval. Payments to…
+  </Card>
+  <Card title="Credit & Debit Notes" href="/modules/finance/credit-debit-notes">
+    One list of credit notes (you owe the customer, for example after a return) and debit notes (the customer or supplier owes you). Each is…
+  </Card>
+</CardGroup>

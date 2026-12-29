@@ -1,36 +1,82 @@
 ---
 title: "Supplier Portal"
-description: "Suppliers sign in to see your purchase orders, accept or reject them, and upload their invoice. The upload arrives as a **draft** bill that your…"
+description: "Suppliers sign in to see your purchase orders, accept or reject them, and upload their invoice. The upload arrives as a draft bill that your accounts…"
 ---
 
+
+<Info>Part of **Trading** · Purchasing. **Optional**: switch it on in the Control Center when you need it.</Info>
 
 ## What it is
 
 Suppliers sign in to see your purchase orders, accept or reject them, and upload their invoice. The upload arrives as a **draft** bill that your accounts team checks.
 
-## In detail
+In short: Suppliers sign in at /portal/supplier: see their purchase orders, confirm or reject one with a reason, and upload the invoice number and PDF for a goods receipt. The upload lands as a DRAFT supplier bill that finance reviews; the portal never posts anything.
 
-Suppliers sign in at /portal/supplier: see their purchase orders, confirm or reject one with a reason, and upload the invoice number and PDF for a goods receipt. The upload lands as a DRAFT supplier bill that finance reviews; the portal never posts anything.
+## Why you need it
+
+Calling suppliers to confirm orders and chasing invoices by e-mail takes time. In the portal they confirm or reject your orders and upload their invoice themselves.
+
+## How to use it
+
+<Steps>
+  <Step title="Give the supplier a portal login." />
+  <Step title="They sign in at /portal/supplier and see their purchase orders." />
+  <Step title="They confirm or reject an order with a reason." />
+  <Step title="For a goods receipt they upload the invoice number and PDF." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Create a supplier login') · __('Supplier users') · __('No supplier portal users yet')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Procurement → Supplier Portal
+**Menu:** Procurement → Supplier Portal
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Suppliers, Purchase Orders, Supplier Bills & Payments. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Suppliers, Purchase Orders, Supplier Bills & Payments. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **3 settings** for this feature in **Control Center → Supplier Portal → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **3 settings**. Open them in **Control Center → Supplier Portal → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Supplier portal" icon="sliders">
+  <Accordion title="Supplier portal (3)" icon="sliders">
     What suppliers may do. Nothing here posts a bill or changes a purchase order: an answer is recorded, an invoice upload becomes a draft bill for finance.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Suppliers may reject a purchase order (with a reason)** | — | On / off | On |
+    | **Suppliers may reject a purchase order (with a reason)** | Switch on to use *suppliers may reject a purchase order (with a reason)*; switch off and it is not used. | On / off | On |
     | **Largest invoice file (MB)** | PDF, JPG or PNG.<br />**Allowed:** 1 to 10 | Number | 5 |
-    | **Rows per page** | **Allowed:** 5 to 50 | Number | 20 |
+    | **Rows per page** | The number Clikoz uses for *rows per page*.<br />**Allowed:** 5 to 50 | Number | 20 |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Suppliers" href="/modules/procurement/suppliers">
+    Your list of suppliers, with spreadsheet import and the items each one supplies.
+  </Card>
+  <Card title="Supplier Items" href="/modules/procurement/supplier-items">
+    Which products each supplier sells. A purchase order then offers only that supplier's items.
+  </Card>
+  <Card title="Purchase Orders" href="/modules/procurement/purchase-orders">
+    The official order to a supplier: raise it, get it approved and follow what has arrived, in part or in full.
+  </Card>
+  <Card title="Goods Receipt Notes (GRN)" href="/modules/procurement/grn">
+    Record goods as they arrive against a PO. Stock goes up, and a register of receipts is kept.
+  </Card>
+</CardGroup>

@@ -4,32 +4,68 @@ description: "The shop billing counter: quick bills, bills put on hold, receipts
 ---
 
 
+<Info>Part of **Sales** · Sales Documents. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 The shop billing counter: quick bills, bills put on hold, receipts, returns and closing the counter at the end of the day.
 
-## In detail
+In short: Online counter billing, held bills, receipts, returns and outlet day close.
 
-Online counter billing, held bills, receipts, returns and outlet day close.
+## Why you need it
+
+A shop counter must be fast: scan, take payment, print the bill. At night the cash must match. POS does all of this, connected to your stock and customers.
+
+## How to use it
+
+<Steps>
+  <Step title="Open the register and start the day with the opening cash." />
+  <Step title="Scan or search products; add the customer by mobile number if wanted." />
+  <Step title="Take payment in cash, card, UPI or a mix, and print or share the receipt." />
+  <Step title="Hold a bill if the customer steps away; take returns against a bill." />
+  <Step title="At closing, count the cash and close the day. Differences are shown and recorded." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  A bill for ₹1,240 is paid ₹1,000 by UPI and ₹240 in cash; the receipt goes to the customer's WhatsApp.
+</Card>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('No register is assigned') · __('Nothing held')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Customers & Sales → Counter
+**Menu:** Customers & Sales → Counter
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
 ## Settings
 
-The company can choose **17 settings** for this feature in **Control Center → Point of Sale → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **17 settings**. Open them in **Control Center → Point of Sale → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Counter and bills" icon="sliders">
+  <Accordion title="Counter and bills (9)" icon="sliders">
     How a bill is priced, numbered and paid at the counter. Every figure is worked out on the server again when a bill is saved.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Bill number format** | Each register has its own series. Tokens: &#123;CODE&#125; the register code · &#123;FY&#125; 26-27 · &#123;YYYY&#125; · &#123;YY&#125; · &#123;MM&#125; · &#123;SEQ&#125; running number (restarts each financial year). The invoice keeps the legal entity's own number as well. | Text | &#123;CODE&#125;/&#123;FY&#125;/&#123;SEQ&#125; |
-    | **Digits in the running number** | **Allowed:** 1 to 5 | Number | 5 |
+    | **Digits in the running number** | The number Clikoz uses for *digits in the running number*.<br />**Allowed:** 1 to 5 | Number | 5 |
     | **Counter prices include tax** | Shop prices are what the customer pays; the tax is taken out of them on the invoice. | On / off | On |
-    | **Round the bill total** | **Choices:** Do not round · To the nearest whole amount · Up · Down | Pick one | To the nearest whole amount |
+    | **Round the bill total** | Choose how *round the bill total* works for your company.<br />**Choices:** Do not round · To the nearest whole amount · Up · Down | Pick one | To the nearest whole amount |
     | **Never bill above MRP** | The counter bills at the product price or the MRP, whichever is lower; with batches, the lowest MRP of the batches the bill takes. | On / off | Off |
     | **Largest line discount a cashier may give (%)** | Above it the bill is refused unless the cashier holds the right to override discounts.<br />**Allowed:** 0 to 100 | Number | 10 |
     | **Payment modes** | One per line as key\|Label\|kind. Kind is cash, card, upi, aggregator or other. Only the cash kind counts in the drawer; an aggregator (Zomato, Swiggy) is money the aggregator owes you. | Long text | cash\|Cash\|cash card\|Card\|card upi\|UPI\|upi |
@@ -37,16 +73,16 @@ The company can choose **17 settings** for this feature in **Control Center → 
     | **Name of a held bill** | For example KOT or Parked. | Text | Held bills |
 
   </Accordion>
-  <Accordion title="Day open and close" icon="sliders">
+  <Accordion title="Day open and close (2)" icon="sliders">
     Each register opens with a cash float and closes with a counted drawer.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **A day must be open to bill** | — | On / off | On |
+    | **A day must be open to bill** | Switch on to use *a day must be open to bill*; switch off and it is not used. | On / off | On |
     | **Cash difference accepted without approval** | A bigger difference between counted and expected cash waits for a second person to approve it.<br />**Allowed:** 0 to 1000000 | Number | 0 |
 
   </Accordion>
-  <Accordion title="Receipt" icon="sliders">
+  <Accordion title="Receipt (6)" icon="sliders">
     The printed bill. The seller's name, address and tax number come from the register's legal entity.
 
     | Setting | What it does | Type | Starts as |
@@ -55,8 +91,30 @@ The company can choose **17 settings** for this feature in **Control Center → 
     | **Roll width (mm)** | Between 40 and 120 mm. Measure the roll, not the printed strip.<br />**Allowed:** 40 to 120<br />*Shown only when* *Paper roll* is Another width (type it below) | Number | 80 |
     | **Side margin (mm)** | Space kept free at each edge. Raise it if the right edge of the bill is cut off; most printers cannot print the full roll width.<br />**Allowed:** 0 to 10 | Number | 3 |
     | **Text size (px)** | Make it smaller for a 58 mm roll with long item names, larger for an 80 mm roll that looks too small. In the browser's print window choose the receipt printer and set margins to None.<br />**Allowed:** 9 to 18 | Number | 12 |
-    | **Footer line** | — | Text | Thank you. Please visit again. |
-    | **Open the receipt for printing after every bill** | — | On / off | Off |
+    | **Footer line** | The text to use for *footer line*; leave blank to keep the standard. | Text | Thank you. Please visit again. |
+    | **Open the receipt for printing after every bill** | Switch on to use *open the receipt for printing after every bill*; switch off and it is not used. | On / off | Off |
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>Each register has its own bill series.</Tip>
+<Tip>Settings decide rounding, receipt layout, who may give discounts and more.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Quotations" href="/modules/sales/quotations">
+    Make a price offer for a customer. Totals, tax and discounts work themselves out as you type; you print or e-mail it, and later turn it…
+  </Card>
+  <Card title="Specification Sheet" href="/modules/sales/quote-spec-sheet">
+    For technical sales: add your own sections of technical details (such as size, power, options) and a scope of work that shows what you…
+  </Card>
+  <Card title="Quotation Costing" href="/modules/sales/quote-costing">
+    An internal sheet, never shown to the customer. It adds up parts at purchase price, labour, transport and overheads, then shows your…
+  </Card>
+  <Card title="Proforma Invoices" href="/modules/sales/proforma">
+    A "price confirmation" document that a customer often needs before paying an advance. You make it from a quotation and track the PIs…
+  </Card>
+</CardGroup>

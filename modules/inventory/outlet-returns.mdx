@@ -4,31 +4,76 @@ description: "A branch asks to send expired or damaged goods back. They leave th
 ---
 
 
+<Info>Part of **Trading** · Inventory. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 A branch asks to send expired or damaged goods back. They leave the branch only when the main warehouse accepts them.
 
-## In detail
+In short: An outlet asks to return expired or scrap goods; the main warehouse accepts them into defective / scrap stock. Stock leaves the outlet only when the main warehouse accepts.
 
-An outlet asks to return expired or scrap goods; the main warehouse accepts them into defective / scrap stock. Stock leaves the outlet only when the main warehouse accepts.
+## Why you need it
+
+Outlets send back expired or scrap goods to the main warehouse. The outlet asks; the main warehouse accepts.
+
+## How to use it
+
+<Steps>
+  <Step title="The outlet raises a return request." />
+  <Step title="The main warehouse accepts it into defective or scrap stock." />
+  <Step title="Only then does stock leave the outlet." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Returns to main warehouse') · __('No returns here')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Inventory & Warehouse → Returns to Main Warehouse
+**Menu:** Inventory & Warehouse → Returns to Main Warehouse
 
-**New button:** *New Return to Main Warehouse*, also in the **+ Create** menu
+**New button:** *New Return to Main Warehouse*, also in the **+ Create** menu at the top
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Stock Overview, Defective & Scrap Stock. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Stock Overview, Defective & Scrap Stock. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **1 settings** for this feature in **Control Center → Returns to Main Warehouse → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **1 settings**. Open them in **Control Center → Returns to Main Warehouse → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Numbering" icon="sliders">
+  <Accordion title="Numbering (1)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Return number format** | Use &#123;FY&#125; for the financial year and &#123;SEQ&#125; for the running number. | Text | RTK/&#123;FY&#125;/&#123;SEQ&#125; |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Stock Overview" href="/modules/inventory/stock">
+    Current stock in each warehouse. Changes are protected by a one-time code (OTP).
+  </Card>
+  <Card title="Products & Variants" href="/modules/inventory/products">
+    Your product list with categories, sub-categories and units (piece, kg, litre …). Sizes or colours can be variants.
+  </Card>
+  <Card title="Barcode Labels" href="/modules/inventory/barcode-labels">
+    Print stickers with name, code, MRP and a barcode. Printing never changes stock.
+  </Card>
+  <Card title="Stock Transfers" href="/modules/inventory/transfers">
+    Move goods from one warehouse or rack to another, issue samples, and make delivery challans. A transfer can also turn one item into…
+  </Card>
+</CardGroup>

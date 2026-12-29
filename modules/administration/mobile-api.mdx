@@ -4,34 +4,78 @@ description: "A secure connection for the mobile apps (sales, dispatch, leads), 
 ---
 
 
+<Info>Part of **Administration** · Users & Access. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 A secure connection for the mobile apps (sales, dispatch, leads), one token per device.
 
-## In detail
+In short: A versioned token API (/api/v1) for the sales, dispatch and lead apps: one token per device (hashed, expiring, limited to scopes), my leads and customers, catalogue with prices, sales orders, deliveries with a photo as proof. Devices are listed and signed out here.
 
-A versioned token API (/api/v1) for the sales, dispatch and lead apps: one token per device (hashed, expiring, limited to scopes), my leads and customers, catalogue with prices, sales orders, deliveries with a photo as proof. Devices are listed and signed out here.
+## Why you need it
+
+A token API for the mobile apps, one token per device.
+
+## How to use it
+
+<Steps>
+  <Step title="Manage device tokens." />
+  <Step title="Revoke a lost device." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Active device tokens')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Administration & Access → Mobile Devices
+**Menu:** Administration & Access → Mobile Devices
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** User Management. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** User Management. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **4 settings** for this feature in **Control Center → Mobile API → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **4 settings**. Open them in **Control Center → Mobile API → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Tokens and limits" icon="sliders">
+  <Accordion title="Tokens and limits (4)" icon="sliders">
     A phone signs in once and keeps a token. Tokens are stored hashed, expire, and can be signed out here at any time.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **A token is valid for (days)** | After this the app signs in again. The app may refresh a token before it expires.<br />**Allowed:** 1 to 365 | Number | 30 |
     | **Devices per user** | Signing in on one more device signs out the one used longest ago.<br />**Allowed:** 1 to 20 | Number | 5 |
-    | **Requests per minute per device** | **Allowed:** 20 to 1200 | Number | 120 |
+    | **Requests per minute per device** | The number Clikoz uses for *requests per minute per device*.<br />**Allowed:** 20 to 1200 | Number | 120 |
     | **Largest delivery photo (MB)** | JPG, PNG or WebP.<br />**Allowed:** 1 to 10 | Number | 5 |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="User Management" href="/modules/administration/user-management">
+    All users in one place: your own user types, roles (what each person may see and do), data scope (only their own records, their team's,…
+  </Card>
+  <Card title="Sign-in History" href="/modules/administration/login-history">
+    Every sign-in, failed attempt, two-step check and lockout, with address and device. You can sign a person out everywhere or reset their…
+  </Card>
+  <Card title="Mobile Apps" href="/modules/administration/mobile-apps">
+    Download your company's Android apps (one for staff, one for customers, one for suppliers), built with your name, logo and colours.
+  </Card>
+  <Card title="Plan & Usage" href="/modules/administration/plan-usage">
+    What your plan includes, how much you have used this month, adding modules or users, and Clikoz's invoices to you.
+  </Card>
+</CardGroup>

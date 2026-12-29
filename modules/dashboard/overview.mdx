@@ -1,14 +1,38 @@
 ---
 title: "Dashboard"
-description: "The first screen you see: how the business is doing today and what needs attention."
+description: "Open Clikoz and see, on one page, how the business is doing today and what needs someone's attention."
 icon: "gauge-high"
 sidebarTitle: "Overview"
+mode: "wide"
 ---
 
 
+<CardGroup cols={3}>
+  <Card title="12 features" icon="puzzle-piece">Each one can be switched on or off.</Card>
+  <Card title="6 settings" icon="sliders">Shape it to your way of working, no code.</Card>
+  <Card title="Any device" icon="mobile-screen">Computer, tablet or phone.</Card>
+</CardGroup>
+
+## What it does for you
+
+<CardGroup cols={2}>
+  <Card title="Figures that matter" icon="circle-check">
+    Sales, collections, stock and deliveries as large numbers, each with a link to the list behind it.
+  </Card>
+  <Card title="Work that is waiting" icon="circle-check">
+    The Action Center lists overdue follow-ups, late orders, low stock and approvals in one place.
+  </Card>
+  <Card title="A short daily brief" icon="circle-check">
+    Today in a few sentences, each one with the number it is based on.
+  </Card>
+  <Card title="Made for each role" icon="circle-check">
+    A salesperson sees their own pipeline; the owner sees the whole company.
+  </Card>
+</CardGroup>
+
 <Info>**Who uses it:** Everyone. Owners and managers watch the figures; staff use the Action Center as their to-do list.</Info>
 
-## How it works
+## How it works, from start to finish
 
 <Steps>
   <Step title="Sign in">
@@ -26,33 +50,53 @@ sidebarTitle: "Overview"
   <Step title="Change what you see in My Dashboard Settings (sections, order, usual period)" />
 </Steps>
 
-## Features
+## Words you will see
 
-This module has **12 features**. Each one can be switched on or off in the Control Center.
+| Word | What it means |
+|---|---|
+| **KPI** | Key Performance Indicator: one important number, such as today's sales or money still to collect. |
+| **Action Center** | A to-do list the system builds for you from what is late or waiting. |
+| **Role-based** | What each person sees depends on their role and the data they are allowed to see. |
+
+## What's included
 
 ### Dashboards
 
 <CardGroup cols={2}>
   <Card title="Business Overview" href="/modules/dashboard/command-center">
-    The main home screen. At the top are the key figures (sales, money to collect, orders to ship). Below it the Action Center lists what needs…
+    The main home screen. At the top are the key figures (sales, money to collect, orders to ship). Below it the Action Center lists what…
+
+    **Comes switched on · 1 settings**
   </Card>
   <Card title="Sales Dashboard" href="/modules/dashboard/business">
     Sales, leads and how each salesperson and team is doing, at a glance.
+
+    **Comes switched on**
   </Card>
   <Card title="Inventory Dashboard" href="/modules/dashboard/inventory">
     How much stock you have, what to reorder and where purchases stand.
+
+    **Comes switched on · 1 settings**
   </Card>
   <Card title="Delivery Desk · shortcut" href="/modules/dashboard/delivery-desk">
     The Delivery Desk as a dashboard: what is unassigned, on the road, delivered and failed.
+
+    **Comes switched on**
   </Card>
   <Card title="Dispatch Dashboard" href="/modules/dashboard/dispatch">
     Goods being picked, planned for dispatch and on the way to customers.
+
+    **Comes switched on · 1 settings**
   </Card>
   <Card title="POS Dashboard" href="/modules/dashboard/pos">
-    For shops: today's counter sales, how people paid, best sellers and each counter's day. It also shows what needs attention, such as bills on hold,…
+    For shops: today's counter sales, how people paid, best sellers and each counter's day. It also shows what needs attention, such as…
+
+    **Optional**
   </Card>
   <Card title="Service Dashboard" href="/modules/dashboard/service">
     Open service requests and complaints, and how busy each technician is.
+
+    **Comes switched on · 1 settings**
   </Card>
 </CardGroup>
 
@@ -61,17 +105,45 @@ This module has **12 features**. Each one can be switched on or off in the Contr
 <CardGroup cols={2}>
   <Card title="Action Center · shortcut" href="/modules/dashboard/action-center">
     Pending work that needs someone: overdue follow-ups, late orders, stock below reorder level, approvals.
+
+    **Optional**
   </Card>
   <Card title="Business Health · shortcut" href="/modules/dashboard/business-health">
     One score built from sales momentum, pending work, dispatch and stock, with the reason for each part.
+
+    **Optional**
   </Card>
   <Card title="Daily Business Brief · shortcut" href="/modules/dashboard/daily-brief">
     Today in a few sentences, each with the figure behind it.
+
+    **Optional**
   </Card>
   <Card title="Tasks · shortcut" href="/modules/dashboard/tasks">
-    Give work to people and follow it to done: a list, a board and a calendar, checklists, comments with @mentions, reminders and repeating tasks.…
+    Give work to people and follow it to done: a list, a board and a calendar, checklists, comments with @mentions, reminders and repeating…
+
+    **Comes switched on · 2 settings**
   </Card>
   <Card title="My Dashboard Settings" href="/modules/dashboard/my-dashboard">
-    Choose which figures and sections your home screen shows, in what order, and for which period (today, this week, this month). You can also start…
+    Choose which figures and sections your home screen shows, in what order, and for which period (today, this week, this month). You can…
+
+    **Comes switched on**
   </Card>
 </CardGroup>
+
+## Works together with
+
+- **Customers & Sales**: sales, leads and orders figures
+- **Inventory & Warehouse**: stock and reorder figures
+- **Finance & Accounts**: money to collect and to pay
+- **Logistics**: deliveries on the road and failed
+
+## Questions people ask
+
+<AccordionGroup>
+  <Accordion title="Why do two people see different numbers?">
+    Each person sees only the data their role allows. A salesperson who sees only their own leads also sees only their own figures.
+  </Accordion>
+  <Accordion title="Can I change what my dashboard shows?">
+    Yes. Open **My Dashboard Settings** to choose the figures and sections, their order and your usual period.
+  </Accordion>
+</AccordionGroup>

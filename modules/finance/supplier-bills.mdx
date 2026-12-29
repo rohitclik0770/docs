@@ -4,39 +4,68 @@ description: "Supplier invoices checked against the purchase order and goods rec
 ---
 
 
+<Info>Part of **Finance** · Receivables & Payables. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Supplier invoices checked against the purchase order and goods received ("three-way match"); a difference needs approval. Payments to suppliers above a limit need a second approver.
 
-## In detail
+In short: Supplier invoices entered against purchase orders and goods receipts (three-way match within a tolerance, a second person approves a variance), payments to suppliers with a second approver above a limit, and what is owed by due date. Posted bills are never edited or deleted.
 
-Supplier invoices entered against purchase orders and goods receipts (three-way match within a tolerance, a second person approves a variance), payments to suppliers with a second approver above a limit, and what is owed by due date. Posted bills are never edited or deleted.
+## Why you need it
+
+Pay suppliers only for what you ordered and received. Bills are matched with the PO and the receipt; a difference needs a second person's approval.
+
+## How to use it
+
+<Steps>
+  <Step title="Enter the supplier's bill against the PO and receipt." />
+  <Step title="Clikoz checks quantities and prices within a tolerance." />
+  <Step title="A variance goes for approval." />
+  <Step title="Record payments against bills." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Supplier Bills') · __('We owe') · __('No supplier bills yet') · __('Supplier Payments') · __('No supplier payments yet') · __('Payables') · __('Nothing is owed')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Finance & Accounts → Supplier Bills, Recurring bills, Supplier Payments, Payables
+**Menu:** Finance & Accounts → Supplier Bills, Recurring bills, Supplier Payments, Payables
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Suppliers. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Suppliers. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **7 settings** for this feature in **Control Center → Supplier Bills & Payments → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **7 settings**. Open them in **Control Center → Supplier Bills & Payments → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Bills" icon="sliders">
+  <Accordion title="Bills (6)" icon="sliders">
     How supplier bills are numbered and checked against the purchase order and goods receipt.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Recurring bills** | Off: the Recurring bills screen is not offered. | On / off | On |
     | **Our voucher number format** | Given when a bill is posted. The supplier's own invoice number is kept as entered. | Text | BILL/&#123;FY&#125;/&#123;SEQ&#125; |
-    | **Digits in the running number** | **Allowed:** 1 to 8 | Number | 4 |
+    | **Digits in the running number** | The number Clikoz uses for *digits in the running number*.<br />**Allowed:** 1 to 8 | Number | 4 |
     | **Debit note number format** | Given to a debit note raised to a supplier on a posted bill. | Text | SDN/&#123;FY&#125;/&#123;SEQ&#125; |
     | **Days until payment is due** | Used when a bill has no due date of its own.<br />**Allowed:** 0 to 365 | Number | 30 |
     | **Match tolerance (%)** | A bill may exceed the goods received or the PO price by this much. More than that needs a second person to approve before it is posted.<br />**Allowed:** 0 to 50 | Number | 2 |
 
   </Accordion>
-  <Accordion title="Payments" icon="sliders">
+  <Accordion title="Payments (1)" icon="sliders">
     Money paid to suppliers.
 
     | Setting | What it does | Type | Starts as |
@@ -45,3 +74,20 @@ The company can choose **7 settings** for this feature in **Control Center → S
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Customer Receivables" href="/modules/finance/customer-receivables">
+    Outstanding per customer: open a customer for the running ledger and to record receipts.
+  </Card>
+  <Card title="Payment Links & Gateways" href="/modules/finance/payment-links">
+    Send a customer a secure link to pay online (full, part or advance for COD) through a gateway such as PayU. The payment shows up by…
+  </Card>
+  <Card title="Customer Invoices" href="/modules/finance/sales-invoices">
+    Tax invoices: draft, then issue. On issue the figures are frozen and the invoice gets a number from your series. Cancelling needs a…
+  </Card>
+  <Card title="Credit & Debit Notes" href="/modules/finance/credit-debit-notes">
+    One list of credit notes (you owe the customer, for example after a return) and debit notes (the customer or supplier owes you). Each is…
+  </Card>
+</CardGroup>

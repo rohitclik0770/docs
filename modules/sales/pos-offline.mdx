@@ -4,26 +4,54 @@ description: "Lets the counter keep billing when the internet drops. Bills are k
 ---
 
 
+<Info>Part of **Sales** · Sales Documents. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Lets the counter keep billing when the internet drops. Bills are kept on the device and sent when the connection is back. Each device has its own bill numbers, and every bill is still checked by the system.
 
-## In detail
+In short: Counter devices that keep a copy of the register's catalogue and queue bills while the connection is down. Each device has its own bill series; queued bills are replayed through the normal checks, and any the server cannot post wait for a manager to retry or discard them.
 
-Counter devices that keep a copy of the register's catalogue and queue bills while the connection is down. Each device has its own bill series; queued bills are replayed through the normal checks, and any the server cannot post wait for a manager to retry or discard them.
+## Why you need it
+
+If the internet drops at a busy counter, sales must not stop. Offline POS keeps a copy of the catalogue on the device and queues bills until the connection is back.
+
+## How to use it
+
+<Steps>
+  <Step title="Register the device for offline use." />
+  <Step title="Keep billing when the connection drops; bills are queued." />
+  <Step title="When it comes back, queued bills are sent in order and stock is updated." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Offline bills') · __('Waiting for review') · __('Nothing is waiting') · __('Counter devices')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Customers & Sales → Offline Bills
+**Menu:** Customers & Sales → Offline Bills
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Point of Sale. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Point of Sale. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **2 settings** for this feature in **Control Center → Offline POS → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **2 settings**. Open them in **Control Center → Offline POS → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Rules for offline bills" icon="sliders">
+  <Accordion title="Rules for offline bills (2)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Oldest bill the server will post (hours)** | A bill older than this when it reaches the server is held for review instead of posted.<br />**Allowed:** 1 to 720 | Number | 48 |
@@ -31,3 +59,24 @@ The company can choose **2 settings** for this feature in **Control Center → O
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>Each device has its own bill series so numbers never clash.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Quotations" href="/modules/sales/quotations">
+    Make a price offer for a customer. Totals, tax and discounts work themselves out as you type; you print or e-mail it, and later turn it…
+  </Card>
+  <Card title="Specification Sheet" href="/modules/sales/quote-spec-sheet">
+    For technical sales: add your own sections of technical details (such as size, power, options) and a scope of work that shows what you…
+  </Card>
+  <Card title="Quotation Costing" href="/modules/sales/quote-costing">
+    An internal sheet, never shown to the customer. It adds up parts at purchase price, labour, transport and overheads, then shows your…
+  </Card>
+  <Card title="Proforma Invoices" href="/modules/sales/proforma">
+    A "price confirmation" document that a customer often needs before paying an advance. You make it from a quotation and track the PIs…
+  </Card>
+</CardGroup>

@@ -4,18 +4,63 @@ description: "Goods a customer sends back, recorded against the delivery note, w
 ---
 
 
+<Info>Part of **Sales** · Sales Documents. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Goods a customer sends back, recorded against the delivery note, with a return note.
 
-## In detail
+In short: Customer returns against outward challans with return challans.
 
-Customer returns against outward challans with return challans.
+## Why you need it
+
+Goods come back: wrong item, damaged in transit, excess quantity. A return challan records it against the original delivery, so stock and the customer's account stay right.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Sales Returns and choose the delivery challan." />
+  <Step title="Enter what came back and why." />
+  <Step title="Save. A return challan is made and stock comes back in." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  3 of 50 bulbs arrive broken; a return challan brings them back as defective.
+</Card>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Customers & Sales → Sales Returns
+**Menu:** Customers & Sales → Sales Returns
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Sales Orders. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Sales Orders. These are switched on with it in the Control Center.</Note>
+
+## Settings
 
 <Check>Nothing to set up: switch it on and it is ready to use.</Check>
+
+## Good to know
+
+<Tip>To adjust money, raise a credit note in Finance.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Quotations" href="/modules/sales/quotations">
+    Make a price offer for a customer. Totals, tax and discounts work themselves out as you type; you print or e-mail it, and later turn it…
+  </Card>
+  <Card title="Specification Sheet" href="/modules/sales/quote-spec-sheet">
+    For technical sales: add your own sections of technical details (such as size, power, options) and a scope of work that shows what you…
+  </Card>
+  <Card title="Quotation Costing" href="/modules/sales/quote-costing">
+    An internal sheet, never shown to the customer. It adds up parts at purchase price, labour, transport and overheads, then shows your…
+  </Card>
+  <Card title="Proforma Invoices" href="/modules/sales/proforma">
+    A "price confirmation" document that a customer often needs before paying an advance. You make it from a quotation and track the PIs…
+  </Card>
+</CardGroup>

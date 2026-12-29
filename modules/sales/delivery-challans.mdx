@@ -4,27 +4,88 @@ description: "Outward challans raised against sales orders (the Logistics pick t
 ---
 
 
+<Info>Part of **Sales** · Sales Documents. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 <Tip>This is a **shortcut**: a quick link to screens or reports that belong to another feature, placed where people look for them.</Tip>
 
 ## What it is
 
 Outward challans raised against sales orders (the Logistics pick ticket screen).
 
+## Why you need it
+
+A delivery challan is the paper that goes with the goods. It is a shortcut to the Logistics pick ticket screen, placed in Sales for the people who look for it there.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Delivery Challans." />
+  <Step title="Find the order's challan and print it." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Lists">
+    The columns of its lists and tables:
+
+    Order Date · Order ID · Pick Ticket ID · Pick Ticket Value · Customer Name · City · Challan Date · Dispatch Documents · Vehicle Details · Service · User · Status
+  </Tab>
+  <Tab title="Forms">
+    The fields you fill in:
+
+    Search · Invoice Amount · Additional Discount · Document Reference · Document Type · Other Name · Upload Document · Vehicle · Dispatch Date · No. of Box · Transport ID · Second Vehicle · Remarks
+  </Tab>
+  <Tab title="Buttons">
+    The buttons and actions:
+
+    **Pending** · **Dispatch** · **Invoiced and Delivered** · **Search** · **Upload** · **Allocate** · **Yes, Delete** · **Return to Pick Ticket**
+  </Tab>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    Send to dispatch plan · Delivery Order · Convert To Invoice · Upload Dispatch Documents · Allocate Vehicle · Delete Pick Ticket · Cancel Dispatch Ticket
+  </Tab>
+</Tabs>
+
+## Where to find it
+
 <Info>
-**Where to find it:** Customers & Sales → Delivery Challans
+**Menu:** Customers & Sales → Delivery Challans
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Dispatch Orders & Pick Lists. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Dispatch Orders & Pick Lists. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **1 settings** for this feature in **Control Center → Delivery Challans → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **1 settings**. Open them in **Control Center → Delivery Challans → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Menu" icon="sliders">
+  <Accordion title="Menu (1)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Hide Delivery Challans from the Sales menu** | The pick ticket screen stays in the Logistics menu. | On / off | Off |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Quotations" href="/modules/sales/quotations">
+    Make a price offer for a customer. Totals, tax and discounts work themselves out as you type; you print or e-mail it, and later turn it…
+  </Card>
+  <Card title="Specification Sheet" href="/modules/sales/quote-spec-sheet">
+    For technical sales: add your own sections of technical details (such as size, power, options) and a scope of work that shows what you…
+  </Card>
+  <Card title="Quotation Costing" href="/modules/sales/quote-costing">
+    An internal sheet, never shown to the customer. It adds up parts at purchase price, labour, transport and overheads, then shows your…
+  </Card>
+  <Card title="Proforma Invoices" href="/modules/sales/proforma">
+    A "price confirmation" document that a customer often needs before paying an advance. You make it from a quotation and track the PIs…
+  </Card>
+</CardGroup>

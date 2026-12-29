@@ -4,34 +4,68 @@ description: "Type in a supplier's bill as the goods arrive and the stock goes u
 ---
 
 
+<Info>Part of **Trading** · Inventory. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Type in a supplier's bill as the goods arrive and the stock goes up at once, with batch, expiry and MRP. Useful for shops and pharmacies that do not use purchase orders.
 
-## In detail
+In short: Key in a supplier's bill as the goods arrive: stock in at once, with batch, expiry and MRP for batch-tracked items (a shop or pharmacy without purchase orders).
 
-Key in a supplier's bill as the goods arrive: stock in at once, with batch, expiry and MRP for batch-tracked items (a shop or pharmacy without purchase orders).
+## Why you need it
+
+A shop or pharmacy often has no purchase orders: the supplier's bill arrives with the goods. Purchase Entry keys in that bill and puts stock in at once.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Purchase Entry." />
+  <Step title="Choose the supplier and enter the bill number and date." />
+  <Step title="Add items with quantity, rate, batch, expiry and MRP." />
+  <Step title="Save. Stock goes in immediately." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Buttons">
+    The buttons and actions:
+
+    **' + erpEsc(txt.pickAll) + '** · **' + erpEsc(txt.pickClear) + '** · **' + erpEsc(n) + '**
+  </Tab>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Purchase entry')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Inventory & Warehouse → Purchase Entry
+**Menu:** Inventory & Warehouse → Purchase Entry
 
-**New button:** *New Purchase Entry*, also in the **+ Create** menu
+**New button:** *New Purchase Entry*, also in the **+ Create** menu at the top
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Stock Overview. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Stock Overview. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **2 settings** for this feature in **Control Center → Purchase Entry → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **2 settings**. Open them in **Control Center → Purchase Entry → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Receive form" icon="sliders">
+  <Accordion title="Receive form (1)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Short receive form** | Vendor (required), bill / invoice number, notes and the part lines with quantity and price. The goods go into the only warehouse (a choice appears when there are several) on today's date; no bill date, sub-location, free quantity or MRP. | On / off | Off |
 
   </Accordion>
-  <Accordion title="Suppliers and their items" icon="sliders">
+  <Accordion title="Suppliers and their items (1)" icon="sliders">
     Whether a purchase entry may hold items that are not allocated to the chosen supplier.
 
     | Setting | What it does | Type | Starts as |
@@ -40,3 +74,20 @@ The company can choose **2 settings** for this feature in **Control Center → P
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Stock Overview" href="/modules/inventory/stock">
+    Current stock in each warehouse. Changes are protected by a one-time code (OTP).
+  </Card>
+  <Card title="Products & Variants" href="/modules/inventory/products">
+    Your product list with categories, sub-categories and units (piece, kg, litre …). Sizes or colours can be variants.
+  </Card>
+  <Card title="Barcode Labels" href="/modules/inventory/barcode-labels">
+    Print stickers with name, code, MRP and a barcode. Printing never changes stock.
+  </Card>
+  <Card title="Stock Transfers" href="/modules/inventory/transfers">
+    Move goods from one warehouse or rack to another, issue samples, and make delivery challans. A transfer can also turn one item into…
+  </Card>
+</CardGroup>

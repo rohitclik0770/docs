@@ -4,29 +4,73 @@ description: "Which other material may replace a component, and in what ratio. Y
 ---
 
 
+<Info>Part of **Assembly** · Common. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Which other material may replace a component, and in what ratio. You can swap a line on a production order before material is issued; stock and cost follow what was really used.
 
-## In detail
+In short: Which alternative materials may stand in for a component (with a ratio), and swapping a production order line for one before it is issued, with the reason. Stock and cost follow the item really used.
 
-Which alternative materials may stand in for a component (with a ratio), and swapping a production order line for one before it is issued, with the reason. Stock and cost follow the item really used.
+## Why you need it
+
+When a component is out of stock, an approved alternative can stand in, with a ratio, before it is issued.
+
+## How to use it
+
+<Steps>
+  <Step title="Record which material may replace which, and the ratio." />
+  <Step title="On an order line not yet issued, swap to the substitute with a reason." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Approved substitutes') · __('No approved substitutes yet')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Production → Approved Substitutes
+**Menu:** Production → Approved Substitutes
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Production BOMs. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Production BOMs. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **1 settings** for this feature in **Control Center → Approved Substitutes → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **1 settings**. Open them in **Control Center → Approved Substitutes → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Approval" icon="sliders">
+  <Accordion title="Approval (1)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Swapping a material needs approval** | When on, only people with the right "Approve Substitutes" can swap a production order line for an approved substitute. When off, anyone who posts production entries can, with a reason. | On / off | Off |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Bill of Materials (BOM)" href="/modules/production/bom">
+    The list of stock items a sold product is made of, shipped together with the sale. Can be imported from a spreadsheet.
+  </Card>
+  <Card title="Production BOMs" href="/modules/production/production-boms">
+    The "recipe" for making one unit (or a batch) of an item: which components and how much. Kept as versions (draft, active, archived), so…
+  </Card>
+  <Card title="Production Overview" href="/modules/production/production-overview">
+    Running and late orders with their progress, and the last 30 days of output and rejects.
+  </Card>
+  <Card title="Material Requirements" href="/modules/production/material-requirements">
+    Components still to issue for open orders against stock and open purchase orders.
+  </Card>
+</CardGroup>

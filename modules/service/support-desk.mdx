@@ -4,36 +4,82 @@ description: "Support tickets from calls or entered by hand, given to the suppor
 ---
 
 
+<Info>Part of **Service** · Service Desk. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Support tickets from calls or entered by hand, given to the support agents who are free in turn, followed up, solved and closed, with a timeline.
 
-## In detail
+In short: Support tickets from calls to a support number or raised by hand, given to available support agents in turn, followed up, resolved and closed with a timeline.
 
-Support tickets from calls to a support number or raised by hand, given to available support agents in turn, followed up, resolved and closed with a timeline.
+## Why you need it
+
+Calls to your support number become tickets, shared in turn among available agents and followed up until solved.
+
+## How to use it
+
+<Steps>
+  <Step title="A call comes in (or an agent raises a ticket by hand)." />
+  <Step title="The ticket goes to the next available agent." />
+  <Step title="The agent follows up and records each step." />
+  <Step title="Close it when solved." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Support tickets') · __('No tickets here') · __('New support ticket')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Service & Support → Support Tickets, Overdue Tickets
+**Menu:** Service & Support → Support Tickets, Overdue Tickets
 
-**New button:** *New Support Ticket*, also in the **+ Create** menu
+**New button:** *New Support Ticket*, also in the **+ Create** menu at the top
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Customers. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Customers. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **4 settings** for this feature in **Control Center → Support Desk → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **4 settings**. Open them in **Control Center → Support Desk → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Tickets" icon="sliders">
+  <Accordion title="Tickets (4)" icon="sliders">
     Tickets come from calls to a support number or are raised by hand, and are given to available support agents in turn.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Ticket number format** | &#123;FY&#125; financial year, &#123;SEQ&#125; running number. | Text | TKT-&#123;FY&#125;-&#123;SEQ&#125; |
     | **Give new tickets to support agents in turn** | Agents marked available with the fewest open tickets, who have waited longest. | On / off | On |
-    | **Only agents who have started their day** | — | On / off | Off |
+    | **Only agents who have started their day** | Switch on to use *only agents who have started their day*; switch off and it is not used. | On / off | Off |
     | **Overdue after (hours)** | An open ticket older than this is shown as overdue.<br />**Allowed:** at least 1 | Number | 48 |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Service Requests" href="/modules/service/requests">
+    Log a request against a product the customer bought and turn it into a service job.
+  </Card>
+  <Card title="Service Jobs & Complaints" href="/modules/service/complaints">
+    Give jobs to technicians and track them: waiting → given → in progress → completed. A job can also be created for a customer or a unit…
+  </Card>
+  <Card title="Spare Parts Consumption" href="/modules/service/spare-parts">
+    Parts used on a job, with a warranty check, taken out of stock.
+  </Card>
+  <Card title="Service Expenses" href="/modules/service/expenses">
+    Technicians claim travel and other costs with a bill photo. The office approves, rejects or marks them paid; nobody approves their own…
+  </Card>
+</CardGroup>

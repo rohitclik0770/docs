@@ -4,29 +4,90 @@ description: "Move goods from one warehouse or rack to another, issue samples, a
 ---
 
 
+<Info>Part of **Trading** · Inventory. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Move goods from one warehouse or rack to another, issue samples, and make delivery challans. A transfer can also turn one item into another, such as loose into packed.
 
-## In detail
+In short: Transfers between warehouses and sub-locations (optionally turning one item into another), sample issues and inventory challans.
 
-Transfers between warehouses and sub-locations (optionally turning one item into another), sample issues and inventory challans.
+## Why you need it
+
+Stock moves between warehouses, shops and racks. A transfer moves it with a document, so both places stay right.
+
+## How to use it
+
+<Steps>
+  <Step title="Click New transfer." />
+  <Step title="Choose from and to (warehouse or sub-location)." />
+  <Step title="Add items and quantities." />
+  <Step title="Save and print the transfer challan." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  50 cartons move from the main godown to the city shop.
+</Card>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Buttons">
+    The buttons and actions:
+
+    **' + erpEsc(txt.pickAll) + '** · **' + erpEsc(txt.pickClear) + '** · **' + erpEsc(n) + '**
+  </Tab>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Recent challans') · __('Inventory challans')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Inventory & Warehouse → Transfer Stock, Inventory Challans
+**Menu:** Inventory & Warehouse → Transfer Stock, Inventory Challans
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Stock Overview. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Stock Overview. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **1 settings** for this feature in **Control Center → Stock Transfers → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **1 settings**. Open them in **Control Center → Stock Transfers → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Transfers" icon="sliders">
+  <Accordion title="Transfers (1)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **A transfer may turn an item into another item** | For finishing work done between stores: a blank sent to calibration comes back as the calibrated item. One unit of the item taken out becomes one unit of the item put in. | On / off | Off |
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>A transfer can also turn one item into another, issue samples or make an inventory challan.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Stock Overview" href="/modules/inventory/stock">
+    Current stock in each warehouse. Changes are protected by a one-time code (OTP).
+  </Card>
+  <Card title="Products & Variants" href="/modules/inventory/products">
+    Your product list with categories, sub-categories and units (piece, kg, litre …). Sizes or colours can be variants.
+  </Card>
+  <Card title="Barcode Labels" href="/modules/inventory/barcode-labels">
+    Print stickers with name, code, MRP and a barcode. Printing never changes stock.
+  </Card>
+  <Card title="Direct Outward" href="/modules/inventory/direct-outward">
+    Send goods to a customer without an order, such as samples or replacements, with a challan.
+  </Card>
+</CardGroup>

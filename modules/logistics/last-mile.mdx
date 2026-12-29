@@ -4,51 +4,88 @@ description: "Upload the day's deliveries from Excel, give them to delivery part
 ---
 
 
+<Info>Part of **Logistics** · Last-mile Delivery. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Upload the day's deliveries from Excel, give them to delivery partners and follow each one (unassigned, assigned, on the way, delivered, failed). The customer gives a **one-time code (OTP)** at the door to prove delivery.
 
-## In detail
+In short: Upload the day's dispatch plan from Excel or CSV (checked row by row first), give deliveries to delivery partners, follow each one (unassigned, assigned, in progress, delivered, failed) and confirm delivery with a one-time code sent to the customer by SMS. Date-wise and partner-wise reports with Excel export. Moves no stock and no money.
 
-Upload the day's dispatch plan from Excel or CSV (checked row by row first), give deliveries to delivery partners, follow each one (unassigned, assigned, in progress, delivered, failed) and confirm delivery with a one-time code sent to the customer by SMS. Date-wise and partner-wise reports with Excel export. Moves no stock and no money.
+## Why you need it
+
+Delivery companies get a plan every morning from their client. Upload it, give deliveries to partners, follow each one and close it with the customer's one-time code.
+
+## How to use it
+
+<Steps>
+  <Step title="Upload the day's file (Excel or CSV); each row is checked first." />
+  <Step title="Give deliveries to delivery partners." />
+  <Step title="Follow each one: unassigned, assigned, out for delivery, delivered, failed." />
+  <Step title="The customer gives the partner a one-time code at delivery; that is the proof." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Delivery Desk') · __('No deliveries yet') · __('Nothing matches these filters') · __('Where deliveries stand') · __('No deliveries in these dates') · __('Deliveries per day') · __('Delivery partners') · __('No deliveries given out yet') · __('Why deliveries failed') · __('Latest activity') · __('Nothing for these dates')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Logistics → Delivery Desk, Upload Dispatch Plan, Delivery Reports
+**Menu:** Logistics → Delivery Desk, Upload Dispatch Plan, Delivery Reports
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
 ## Settings
 
-The company can choose **13 settings** for this feature in **Control Center → Delivery Desk & OTP Proof of Delivery → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **13 settings**. Open them in **Control Center → Delivery Desk & OTP Proof of Delivery → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Proof of delivery" icon="sliders">
+  <Accordion title="Proof of delivery (6)" icon="sliders">
     A stop is Delivered only when the customer's one-time code is entered. The code goes by SMS to the mobile number from the dispatch file and is never shown to the delivery partner.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Ask for the customer's one-time code (OTP)** | Off: the partner marks a stop delivered without a code (not recommended). | On / off | On |
-    | **Code is valid for (minutes)** | **Allowed:** 1 to 30<br />*Shown only when* *Ask for the customer's one-time code (OTP)* is On | Number | 5 |
+    | **Code is valid for (minutes)** | The number Clikoz uses for *code is valid for (minutes)*.<br />**Allowed:** 1 to 30<br />*Shown only when* *Ask for the customer's one-time code (OTP)* is On | Number | 5 |
     | **Wrong tries allowed per code** | After this many wrong codes the partner must send a new one.<br />**Allowed:** 1 to 10<br />*Shown only when* *Ask for the customer's one-time code (OTP)* is On | Number | 3 |
     | **SMS text** | Use &#123;code&#125; &#123;ref&#125; &#123;customer&#125; &#123;minutes&#125; &#123;company&#125;. In India the text must match your DLT-approved template word for word.<br />*Shown only when* *Ask for the customer's one-time code (OTP)* is On | Long text | &#123;code&#125; is the OTP for delivery &#123;ref&#125; from &#123;company&#125;. Valid for &#123;minutes&#125; minutes. Share it only with the delivery person. |
     | **DLT template id (India)** | Sent to the gateway as &#123;dlt_id&#125;. Leave empty outside India.<br />*Shown only when* *Ask for the customer's one-time code (OTP)* is On | Text | Blank |
     | **Test mode while no SMS gateway is connected** | For trials only: with no gateway, the code is shown to administrators on the delivery record (never to the partner) so a delivery can be closed. Switch it off once the gateway is connected.<br />*Shown only when* *Ask for the customer's one-time code (OTP)* is On | On / off | Off |
 
   </Accordion>
-  <Accordion title="Dispatch upload" icon="sliders">
+  <Accordion title="Dispatch upload (2)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **When some rows of a file are wrong** | Either way, every wrong row is listed with its row number and what is wrong.<br />**Choices:** Import nothing until the file is corrected · Import the correct rows, list the wrong ones | Pick one | Import nothing until the file is corrected |
-    | **Most rows in one file** | **Allowed:** 100 to 20000 | Number | 5000 |
+    | **Most rows in one file** | The number Clikoz uses for *most rows in one file*.<br />**Allowed:** 100 to 20000 | Number | 5000 |
 
   </Accordion>
-  <Accordion title="Delivery" icon="sliders">
+  <Accordion title="Delivery (5)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Reasons a delivery could not be completed** | One per line; the partner picks one. | Long text | Customer not available Customer refused Wrong or incomplete address Customer asked to come later Phone not reachable Other |
-    | **Ask the partner for a note on a failed delivery** | — | On / off | Off |
+    | **Ask the partner for a note on a failed delivery** | Switch on to use *ask the partner for a note on a failed delivery*; switch off and it is not used. | On / off | Off |
     | **A failed delivery may be given out again** | The attempt count goes up each time; the earlier failure stays in its history. | On / off | On |
     | **User type of delivery partners** | Only active users of this type are offered when assigning. Empty: everyone who may open My Deliveries. | Text | Delivery Partner |
-    | **Open the Delivery Desk first after sign-in** | — | On / off | Off |
+    | **Open the Delivery Desk first after sign-in** | Switch on to use *open the Delivery Desk first after sign-in*; switch off and it is not used. | On / off | Off |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="My Deliveries (partner phone screens)" href="/modules/logistics/my-deliveries">
+    The delivery partner's own screens in a phone browser, with no app to install: their deliveries, customer details, start delivery, enter…
+  </Card>
+</CardGroup>

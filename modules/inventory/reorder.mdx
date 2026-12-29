@@ -4,18 +4,66 @@ description: "Items at or below their reorder level, what is already on order an
 ---
 
 
+<Info>Part of **Trading** · Insights. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Items at or below their reorder level, what is already on order and how much to buy. It buys nothing by itself; buying is done in Procurement.
 
-## In detail
+In short: Items at or below their reorder level with what is already on order and a suggested quantity to buy. It buys nothing: purchase orders are raised and approved in Procurement.
 
-Items at or below their reorder level with what is already on order and a suggested quantity to buy. It buys nothing: purchase orders are raised and approved in Procurement.
+## Why you need it
+
+Running out loses sales. Low Stock & Reorder lists items at or below reorder level, what is already on order and a suggested quantity.
+
+## How to use it
+
+<Steps>
+  <Step title="Set reorder levels on products." />
+  <Step title="Open Low Stock & Reorder Alerts." />
+  <Step title="Raise purchase orders in Procurement for the suggestions you accept." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Reorder levels')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Inventory & Warehouse → Reorder Levels
+**Menu:** Inventory & Warehouse → Reorder Levels
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Stock Overview. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Stock Overview. These are switched on with it in the Control Center.</Note>
+
+## Settings
 
 <Check>Nothing to set up: switch it on and it is ready to use.</Check>
+
+## Good to know
+
+<Tip>It buys nothing by itself.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Stock Ageing" href="/modules/inventory/stock-ageing">
+    Stock on hand by how long it has been held (0–30, 31–60, 61–90, 91–180, over 180 days), first in first out, per item and place, with the…
+  </Card>
+  <Card title="Serial Stock Ageing" href="/modules/inventory/serial-ageing">
+    Serial units in stock by how long they have been held, in age bands set in Configure, with their value, slow-moving units and a one-step…
+  </Card>
+  <Card title="Stock by Category" href="/modules/inventory/stock-by-category">
+    Stock on hand grouped by category and sub-category (for example a brand and its series), with the value at purchase price, and every…
+  </Card>
+</CardGroup>

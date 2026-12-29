@@ -4,50 +4,90 @@ description: "India payroll: salary structures and a monthly pay run with PF, ES
 ---
 
 
+<Info>Part of **HR** · Payroll. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 India payroll: salary structures and a monthly pay run with PF, ESI, professional tax and TDS, minus unpaid leave. A second person approves it and it goes to the books. Each employee gets a payslip.
 
-## In detail
+In short: India payroll: salary structures, a monthly pay run with PF, ESI, professional tax and TDS, unpaid leave deducted, approved by a second person and posted to the books; payslips for each employee.
 
-India payroll: salary structures, a monthly pay run with PF, ESI, professional tax and TDS, unpaid leave deducted, approved by a second person and posted to the books; payslips for each employee.
+## Why you need it
+
+Monthly salaries with PF, ESI, professional tax and TDS, unpaid leave deducted, approved by a second person.
+
+## How to use it
+
+<Steps>
+  <Step title="Set each person's salary structure." />
+  <Step title="Run the month's payroll." />
+  <Step title="A second person (or admin) approves." />
+  <Step title="Payslips are ready; a salary journal posts." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Calculate a month') · __('No pay runs yet') · __('No employees') · __('No payslips yet')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** HR & People → Pay runs, Salary structures, My Payslips
+**Menu:** HR & People → Pay runs, Salary structures, My Payslips
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
 ## Settings
 
-The company can choose **8 settings** for this feature in **Control Center → Payroll → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **8 settings**. Open them in **Control Center → Payroll → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Provident fund (PF)" icon="sliders">
+  <Accordion title="Provident fund (PF) (3)" icon="sliders">
     Employee and employer share, each a percentage of basic.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **PF rate (%), employee and employer each** | **Allowed:** 0 to 20 | Number | 12 |
-    | **PF wage ceiling (monthly basic)** | **Allowed:** at least 0 | Number | 15000 |
-    | **Pay PF on the full basic, above the ceiling** | — | On / off | Off |
+    | **PF rate (%), employee and employer each** | The number Clikoz uses for *pF rate (%), employee and employer each*.<br />**Allowed:** 0 to 20 | Number | 12 |
+    | **PF wage ceiling (monthly basic)** | The number Clikoz uses for *pF wage ceiling (monthly basic)*.<br />**Allowed:** at least 0 | Number | 15000 |
+    | **Pay PF on the full basic, above the ceiling** | Switch on to use *pay PF on the full basic, above the ceiling*; switch off and it is not used. | On / off | Off |
 
   </Accordion>
-  <Accordion title="Employee state insurance (ESI)" icon="sliders">
+  <Accordion title="Employee state insurance (ESI) (3)" icon="sliders">
     Deducted only while monthly gross is at or below the ceiling.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Employee ESI (%)** | **Allowed:** 0 to 10 | Number | 0.75 |
-    | **Employer ESI (%)** | **Allowed:** 0 to 10 | Number | 3.25 |
-    | **ESI gross ceiling (monthly)** | **Allowed:** at least 0 | Number | 21000 |
+    | **Employee ESI (%)** | The number Clikoz uses for *employee ESI (%)*.<br />**Allowed:** 0 to 10 | Number | 0.75 |
+    | **Employer ESI (%)** | The number Clikoz uses for *employer ESI (%)*.<br />**Allowed:** 0 to 10 | Number | 3.25 |
+    | **ESI gross ceiling (monthly)** | The number Clikoz uses for *eSI gross ceiling (monthly)*.<br />**Allowed:** at least 0 | Number | 21000 |
 
   </Accordion>
-  <Accordion title="Professional tax" icon="sliders">
+  <Accordion title="Professional tax (2)" icon="sliders">
     Your state slabs by monthly gross.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Slabs: one per line, "up to gross \| tax"; the last line may be "above \| tax"** | — | Long text | 14999 \| 0 above \| 200 |
-    | **February amount where the state charges more (0 = same)** | **Allowed:** at least 0 | Number | 0 |
+    | **Slabs: one per line, "up to gross \| tax"; the last line may be "above \| tax"** | The text to use for *slabs: one per line, "up to gross \| tax"; the last line may be "above \| tax"*; leave blank to keep the standard. | Long text | 14999 \| 0 above \| 200 |
+    | **February amount where the state charges more (0 = same)** | The number Clikoz uses for *february amount where the state charges more (0 = same)*.<br />**Allowed:** at least 0 | Number | 0 |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Employee Expenses" href="/modules/hr/employee-expenses">
+    Employees claim what they spent, with a receipt. Their manager or HR approves (never their own claim), it goes to the books and it is…
+  </Card>
+  <Card title="HR Reports" href="/modules/hr/hr-reports">
+    Leave balances and requests, shift roster, late arrivals and document expiry in the Reports Centre, with filters and export.
+  </Card>
+</CardGroup>

@@ -4,26 +4,61 @@ description: "What happened after a call with the customer: paid now, part payme
 ---
 
 
+<Info>Part of **Sales** · Sales Documents. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 What happened after a call with the customer: paid now, part payment, pay on delivery (COD), follow up later, cancelled or rejected by the customer, with remarks. Every step is kept on a timeline.
 
-## In detail
+In short: What happens to an order after a call or review: pay now, part payment, pay later (COD), follow-up, cancel or customer-rejected with remarks, back to pending, resend the payment link, call the customer. Every action and status change is kept on the order timeline. Order segments with counts, bulk cancel of abandoned orders and a customer history search.
 
-What happens to an order after a call or review: pay now, part payment, pay later (COD), follow-up, cancel or customer-rejected with remarks, back to pending, resend the payment link, call the customer. Every action and status change is kept on the order timeline. Order segments with counts, bulk cancel of abandoned orders and a customer history search.
+## Why you need it
+
+An order desk calls customers to confirm. Each call has an outcome: pay now, part payment, cash on delivery, call back later, cancel. Recording it keeps the whole story on the order.
+
+## How to use it
+
+<Steps>
+  <Step title="Open the order and choose an outcome after the call." />
+  <Step title="Add remarks, an amount or a follow-up date as the outcome asks." />
+  <Step title="The order timeline shows every outcome with who and when." />
+  <Step title="Move it back to pending or resend the payment link if needed." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  'Customer will pay ₹2,000 now and the rest on delivery': outcome *Part payment* with the amount.
+</Card>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Customer order history') · __('Orders') · __('No orders') · __('Calls') · __('Payments') · __('Shipments') · __('Recent customers') · __('Find a customer') · __('No customer found')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Customers & Sales → Customer history
+**Menu:** Customers & Sales → Customer history
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Sales Orders, Order Ownership & Follow-up. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Sales Orders, Order Ownership & Follow-up. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **4 settings** for this feature in **Control Center → Order Outcomes & Timeline → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **4 settings**. Open them in **Control Center → Order Outcomes & Timeline → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Pay later (COD)" icon="sliders">
+  <Accordion title="Pay later (COD) (3)" icon="sliders">
     A cash-on-delivery order carries return cost, so a person may check it before the courier gets it.
 
     | Setting | What it does | Type | Starts as |
@@ -33,7 +68,7 @@ The company can choose **4 settings** for this feature in **Control Center → O
     | **Send a confirmed COD order to the courier by itself** | Needs Courier Integration. Off: use the courier card on the order.<br />*Shown only when* *Offer "Pay later (COD)" on an order* is On | On / off | On |
 
   </Accordion>
-  <Accordion title="Abandoned orders" icon="sliders">
+  <Accordion title="Abandoned orders (1)" icon="sliders">
     An unpaid, non-COD order nobody followed up for a while counts as abandoned and can be cancelled in bulk.
 
     | Setting | What it does | Type | Starts as |
@@ -42,3 +77,20 @@ The company can choose **4 settings** for this feature in **Control Center → O
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Quotations" href="/modules/sales/quotations">
+    Make a price offer for a customer. Totals, tax and discounts work themselves out as you type; you print or e-mail it, and later turn it…
+  </Card>
+  <Card title="Specification Sheet" href="/modules/sales/quote-spec-sheet">
+    For technical sales: add your own sections of technical details (such as size, power, options) and a scope of work that shows what you…
+  </Card>
+  <Card title="Quotation Costing" href="/modules/sales/quote-costing">
+    An internal sheet, never shown to the customer. It adds up parts at purchase price, labour, transport and overheads, then shows your…
+  </Card>
+  <Card title="Proforma Invoices" href="/modules/sales/proforma">
+    A "price confirmation" document that a customer often needs before paying an advance. You make it from a quotation and track the PIs…
+  </Card>
+</CardGroup>

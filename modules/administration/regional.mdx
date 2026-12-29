@@ -4,48 +4,80 @@ description: "Country, currency, how numbers are written (lakh / crore or millio
 ---
 
 
-<Tip>This feature is **always on**.</Tip>
+<Info>Part of **Administration** · Company. **Always on.**</Info>
 
 ## What it is
 
 Country, currency, how numbers are written (lakh / crore or million), time zone, date format and financial year. It decides how every screen shows money and dates.
 
-## In detail
+In short: Country, base currency, digit grouping, short amounts, time zone, date format and financial year — how every screen writes money and dates.
 
-Country, base currency, digit grouping, short amounts, time zone, date format and financial year — how every screen writes money and dates.
+## Why you need it
+
+Country, currency, digit grouping, time zone, date format and financial year.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Regional Settings." />
+  <Step title="Set them once before you start." />
+</Steps>
+
+## Where to find it
+
+<Info>
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
+</Info>
 
 ## Settings
 
-The company can choose **14 settings** for this feature in **Control Center → Regional Settings → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **14 settings**. Open them in **Control Center → Regional Settings → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Country and currency" icon="sliders">
+  <Accordion title="Country and currency (6)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Country** | Decides the tax pack and statutory integrations as they become available.<br />**Choices:** India · United Arab Emirates · Saudi Arabia · Qatar · Oman · Bahrain · Kuwait · United Kingdom · Ireland · Germany · France · Netherlands · United States · Canada · Australia · New Zealand · Singapore · Malaysia · Nepal · Bangladesh · Sri Lanka · Kenya · Nigeria · South Africa · Other | Pick one | India |
     | **Base currency** | The currency the books are kept in. Documents in another currency keep their own currency and rate.<br />**Choices:** INR · Indian rupee · AED · UAE dirham · SAR · Saudi riyal · QAR · Qatari riyal · OMR · Omani rial · BHD · Bahraini dinar · KWD · Kuwaiti dinar · GBP · Pound sterling · EUR · Euro · USD · US dollar · CAD · Canadian dollar · AUD · Australian dollar · NZD · New Zealand dollar · SGD · Singapore dollar · MYR · Malaysian ringgit · NPR · Nepalese rupee · BDT · Bangladeshi taka · LKR · Sri Lankan rupee · KES · Kenyan shilling · NGN · Nigerian naira · ZAR · South African rand | Pick one | INR · Indian rupee |
     | **Default language** | The language people see unless they choose their own under My preferences. A language without a translation pack installed falls back to English.<br />**Choices:** English · Hindi · Arabic (right to left) · Urdu (right to left) · Spanish · French · German · Portuguese · Bengali | Pick one | English |
     | **Tax pack** | The set of tax rates and rules for your country. Add its rates under Finance, Currencies and Rates.<br />**Choices:** Automatic (the pack for the country) · India GST · United Kingdom VAT · UAE VAT · Flat sales tax (example) | Pick one | Automatic (the pack for the country) |
-    | **Currency symbol (leave empty for the standard one)** | — | Text | Blank |
-    | **Symbol position** | **Choices:** Before the amount (₹1,000) · Before, with a space (AED 1,000) · After, with a space (1.000 €) | Pick one | Before the amount (₹1,000) |
+    | **Currency symbol (leave empty for the standard one)** | The text to use for *currency symbol (leave empty for the standard one)*; leave blank to keep the standard. | Text | Blank |
+    | **Symbol position** | Choose how *symbol position* works for your company.<br />**Choices:** Before the amount (₹1,000) · Before, with a space (AED 1,000) · After, with a space (1.000 €) | Pick one | Before the amount (₹1,000) |
 
   </Accordion>
-  <Accordion title="Numbers" icon="sliders">
+  <Accordion title="Numbers (3)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Digit grouping** | **Choices:** Indian · 12,34,567.89 · International · 1,234,567.89 · European · 1.234.567,89 · Space · 1 234 567,89 · Swiss · 1'234'567.89 | Pick one | Indian · 12,34,567.89 |
-    | **Decimals for money** | **Choices:** None · Two · Three (e.g. KWD, OMR, BHD) | Pick one | Two |
-    | **Short amounts on dashboards** | **Choices:** Thousand / Lakh / Crore · 4.2L · Thousand / Million / Billion · 4.2M | Pick one | Thousand / Lakh / Crore · 4.2L |
+    | **Digit grouping** | Choose how *digit grouping* works for your company.<br />**Choices:** Indian · 12,34,567.89 · International · 1,234,567.89 · European · 1.234.567,89 · Space · 1 234 567,89 · Swiss · 1'234'567.89 | Pick one | Indian · 12,34,567.89 |
+    | **Decimals for money** | Choose how *decimals for money* works for your company.<br />**Choices:** None · Two · Three (e.g. KWD, OMR, BHD) | Pick one | Two |
+    | **Short amounts on dashboards** | Choose how *short amounts on dashboards* works for your company.<br />**Choices:** Thousand / Lakh / Crore · 4.2L · Thousand / Million / Billion · 4.2M | Pick one | Thousand / Lakh / Crore · 4.2L |
 
   </Accordion>
-  <Accordion title="Dates and time" icon="sliders">
+  <Accordion title="Dates and time (5)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Time zone** | Dates and times are shown in this zone.<br />**Choices:** India (IST, UTC+5:30) · Gulf (UTC+4) · Saudi Arabia / Qatar / Kuwait / Bahrain (UTC+3) · Oman (UTC+4) · Nepal (UTC+5:45) · Bangladesh (UTC+6) · Sri Lanka (UTC+5:30) · Singapore / Malaysia (UTC+8) · UK / Ireland · Central Europe · East Africa (UTC+3) · West Africa (UTC+1) · South Africa (UTC+2) · US Eastern · US Central · US Mountain · US Pacific · Canada Eastern · Australia Eastern · New Zealand · UTC | Pick one | India (IST, UTC+5:30) |
-    | **Date format** | **Choices:** 25 Oct 2026 · 25/10/2026 · 25-10-2026 · 10/25/2026 (US) · 2026-10-25 (ISO) | Pick one | 25 Oct 2026 |
-    | **Time format** | **Choices:** 02:30 PM · 14:30 | Pick one | 02:30 PM |
+    | **Date format** | Choose how *date format* works for your company.<br />**Choices:** 25 Oct 2026 · 25/10/2026 · 25-10-2026 · 10/25/2026 (US) · 2026-10-25 (ISO) | Pick one | 25 Oct 2026 |
+    | **Time format** | Choose how *time format* works for your company.<br />**Choices:** 02:30 PM · 14:30 | Pick one | 02:30 PM |
     | **Let people choose their own time zone and date format** | Under My preferences each person can then show times and dates their own way. It changes only how they see them: stored dates, reports and the books follow the settings above. | On / off | Off |
-    | **Financial year starts in** | **Choices:** January · February · March · April · May · June · July · August · September · October · November · December | Pick one | April |
+    | **Financial year starts in** | Choose how *financial year starts in* works for your company.<br />**Choices:** January · February · March · April · May · June · July · August · September · October · November · December | Pick one | April |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Company Settings" href="/modules/administration/company-settings">
+    Company profile, logo, GST number, invoice numbering and terms.
+  </Card>
+  <Card title="Appearance" href="/modules/administration/appearance">
+    Brand colour, font, corner style, spacing and table style for every screen.
+  </Card>
+  <Card title="Document Numbering" href="/modules/administration/document-numbering">
+    The number format for orders, purchase orders, challans and dispatch notes (prefix, financial year, running number), for example…
+  </Card>
+  <Card title="Comments & Files on Records" href="/modules/administration/record-activity">
+    Comments with @mentions, private files, related documents and a timeline on a quote, invoice or customer. Only people who can open the…
+  </Card>
+</CardGroup>

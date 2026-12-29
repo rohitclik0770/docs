@@ -4,32 +4,77 @@ description: "Hold stock for confirmed orders without moving it, so you see Tota
 ---
 
 
+<Info>Part of **Trading** · Inventory. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Hold stock for confirmed orders without moving it, so you see Total, Reserved and Available. The hold is released if the order is cancelled.
 
-## In detail
+In short: Hold stock for confirmed orders without moving it, and show Total, Reserved, Out and Available per product. A hold follows the order: out when the parcel leaves, consumed when delivered, released when cancelled or returned.
 
-Hold stock for confirmed orders without moving it, and show Total, Reserved, Out and Available per product. A hold follows the order: out when the parcel leaves, consumed when delivered, released when cancelled or returned.
+## Why you need it
+
+Two salespeople should not sell the same last 10 units. A reservation holds stock for a confirmed order without moving it.
+
+## How to use it
+
+<Steps>
+  <Step title="Confirm an order; its stock is held." />
+  <Step title="See Total, Reserved, Out and Available per product." />
+  <Step title="The hold ends when the goods leave or the order is cancelled." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Stock position') · __('No stock here') · __('Reservations') · __('No reservations')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Inventory & Warehouse → Stock Position, Reservations
+**Menu:** Inventory & Warehouse → Stock Position, Reservations
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Stock Overview, Sales Orders. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Stock Overview, Sales Orders. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **2 settings** for this feature in **Control Center → Stock Reservation → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **2 settings**. Open them in **Control Center → Stock Reservation → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="When stock is held" icon="sliders">
+  <Accordion title="When stock is held (2)" icon="sliders">
     An order promises stock to a customer. Unpaid and abandoned orders hold nothing unless you choose otherwise.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Hold stock when** | The order flow calls the reservation at that moment; a hold fails with an "insufficient stock" message when there is not enough available.<br />**Choices:** The order is confirmed (paid, part-paid or cash on delivery accepted) · The order is created (released again if not confirmed in time) | Pick one | The order is confirmed (paid, part-paid or cash on delivery accepted) |
-    | **Release an unconfirmed hold after (hours)** | **Allowed:** 1 to 720<br />*Shown only when* *Hold stock when* is The order is created (released again if not confirmed in time) | Number | 24 |
+    | **Release an unconfirmed hold after (hours)** | The number Clikoz uses for *release an unconfirmed hold after (hours)*.<br />**Allowed:** 1 to 720<br />*Shown only when* *Hold stock when* is The order is created (released again if not confirmed in time) | Number | 24 |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Stock Overview" href="/modules/inventory/stock">
+    Current stock in each warehouse. Changes are protected by a one-time code (OTP).
+  </Card>
+  <Card title="Products & Variants" href="/modules/inventory/products">
+    Your product list with categories, sub-categories and units (piece, kg, litre …). Sizes or colours can be variants.
+  </Card>
+  <Card title="Barcode Labels" href="/modules/inventory/barcode-labels">
+    Print stickers with name, code, MRP and a barcode. Printing never changes stock.
+  </Card>
+  <Card title="Stock Transfers" href="/modules/inventory/transfers">
+    Move goods from one warehouse or rack to another, issue samples, and make delivery challans. A transfer can also turn one item into…
+  </Card>
+</CardGroup>

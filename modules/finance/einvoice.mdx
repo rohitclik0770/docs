@@ -4,22 +4,40 @@ description: "Generate the government e-invoice number (IRN) and the e-way bill 
 ---
 
 
+<Info>Part of **Finance** · Tax & Reports. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Generate the government e-invoice number (IRN) and the e-way bill for an issued invoice through Masters India. Needs your own Masters India connection.
 
-## In detail
+In short: Generate the e-invoice (IRN) and the e-way bill of an issued sales invoice through Masters India, from the invoice own frozen figures. Needs a Masters India connection (kept encrypted) under Integrations. A person gives the vehicle and distance for an e-way bill. A failed e-invoice is retried by itself only when the network or the portal failed. An invoice with a live IRN cannot be cancelled until the IRN was cancelled on the portal.
 
-Generate the e-invoice (IRN) and the e-way bill of an issued sales invoice through Masters India, from the invoice own frozen figures. Needs a Masters India connection (kept encrypted) under Integrations. A person gives the vehicle and distance for an e-way bill. A failed e-invoice is retried by itself only when the network or the portal failed. An invoice with a live IRN cannot be cancelled until the IRN was cancelled on the portal.
+## Why you need it
 
-<Note>**Needs first:** Customer Invoices, Connections. Switch these on in the Control Center before this feature.</Note>
+Generate the e-invoice (IRN) and e-way bill of an issued invoice through Masters India, from the invoice's own frozen figures.
+
+## How to use it
+
+<Steps>
+  <Step title="Connect your Masters India account." />
+  <Step title="Open an issued invoice and generate the IRN." />
+  <Step title="Generate the e-way bill when goods move." />
+</Steps>
+
+## Where to find it
+
+<Info>
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
+</Info>
+
+<Note>**Needs first:** Customer Invoices, Connections. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **2 settings** for this feature in **Control Center → E-Invoice & E-Way Bill → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **2 settings**. Open them in **Control Center → E-Invoice & E-Way Bill → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="When e-invoice applies" icon="sliders">
+  <Accordion title="When e-invoice applies (2)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **This company is under e-invoice** | On: an e-way bill needs the invoice IRN first. Off: an e-way bill can be made without one. | On / off | Off |
@@ -27,3 +45,20 @@ The company can choose **2 settings** for this feature in **Control Center → E
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Customer Advances" href="/modules/finance/advance-balance">
+    Money a customer paid before an invoice exists, kept separately. Part of it can be held for a specific order.
+  </Card>
+  <Card title="Returns Awaiting Notes" href="/modules/finance/return-notes">
+    Sales and purchase returns that still need a credit or debit note. A draft note is prepared from the original invoice's prices and tax.
+  </Card>
+  <Card title="Statutory Reports (GST)" href="/modules/finance/statutory">
+    GSTR-1 data, the GSTR-3B working sheet, input-credit, purchase and sales registers, and the TCS report for a month, quarter or year.
+  </Card>
+  <Card title="Trial Balance" href="/modules/finance/trial-balance">
+    Debit and credit totals of every account as on a date; it shows at once whether the books balance.
+  </Card>
+</CardGroup>

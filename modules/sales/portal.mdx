@@ -4,22 +4,40 @@ description: "Customers sign in to see your catalogue at their own prices, place
 ---
 
 
+<Info>Part of **Sales** · Customer Capabilities. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Customers sign in to see your catalogue at their own prices, place and repeat orders, follow their orders, and see their invoices, balance and statement. Each customer sees only their own data.
 
-## In detail
+In short: Customers sign in to their own area at /portal: catalogue at their own prices, place and reorder, follow order status, see their invoices and balance, download a statement. Each customer sees only their own data; minimum order and credit-limit rules come from the settings.
 
-Customers sign in to their own area at /portal: catalogue at their own prices, place and reorder, follow order status, see their invoices and balance, download a statement. Each customer sees only their own data; minimum order and credit-limit rules come from the settings.
+## Why you need it
 
-<Note>**Needs first:** Customer Portal Users, Sales Orders, Order Edit & Price Control, Customer Ledger & Payments. Switch these on in the Control Center before this feature.</Note>
+A self-service area saves your team calls: customers see your catalogue at their prices, place and repeat orders, follow status and download their statement.
+
+## How to use it
+
+<Steps>
+  <Step title="Switch on the portal and set what customers may see." />
+  <Step title="Give customers logins." />
+  <Step title="They sign in at /portal to order and check invoices, balance and status." />
+</Steps>
+
+## Where to find it
+
+<Info>
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
+</Info>
+
+<Note>**Needs first:** Customer Portal Users, Sales Orders, Order Edit & Price Control, Customer Ledger & Payments. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **14 settings** for this feature in **Control Center → Customer Portal → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **14 settings**. Open them in **Control Center → Customer Portal → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Ordering rules" icon="sliders">
+  <Accordion title="Ordering rules (5)" icon="sliders">
     What a customer may do when placing an order. Prices always come from the customer's own price list; the customer cannot type a price or a discount.
 
     | Setting | What it does | Type | Starts as |
@@ -31,20 +49,41 @@ The company can choose **14 settings** for this feature in **Control Center → 
     | **Staff user the order is assigned to (user id)** | 0 means the customer's own owner, else the first active administrator.<br />**Allowed:** 0 to 999999999 | Number | 0 |
 
   </Accordion>
-  <Accordion title="What customers see" icon="sliders">
+  <Accordion title="What customers see (9)" icon="sliders">
     Each part can be switched off for a company that does not want customers to see it.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Invoices (needs Customer Invoices)** | — | On / off | On |
-    | **Balance, ledger and statement** | — | On / off | On |
-    | **Reorder from a past order** | — | On / off | On |
+    | **Invoices (needs Customer Invoices)** | Switch on to use *invoices (needs Customer Invoices)*; switch off and it is not used. | On / off | On |
+    | **Balance, ledger and statement** | Switch on to use *balance, ledger and statement*; switch off and it is not used. | On / off | On |
+    | **Reorder from a past order** | Switch on to use *reorder from a past order*; switch off and it is not used. | On / off | On |
     | **Pay online (needs Payment Links & Gateways)** | Starts the company's normal hosted payment for the order's open balance. The portal never records a receipt: it appears only after the gateway confirms. | On / off | On |
     | **Support tickets (needs Support Desk)** | Customers raise, answer and close tickets that staff work in the Support Desk. | On / off | On |
     | **Upload the customer's purchase order against a quotation** | Keeps the file with the quotation and alerts its owner. It never creates an order: staff convert the quotation through the normal flow. | On / off | On |
-    | **Largest purchase order file (MB)** | **Allowed:** 1 to 10 | Number | 5 |
+    | **Largest purchase order file (MB)** | The number Clikoz uses for *largest purchase order file (MB)*.<br />**Allowed:** 1 to 10 | Number | 5 |
     | **Delivery tracking and proof of delivery** | Read-only status of the customer's own dispatches. | On / off | On |
-    | **Rows per page** | **Allowed:** 5 to 50 | Number | 20 |
+    | **Rows per page** | The number Clikoz uses for *rows per page*.<br />**Allowed:** 5 to 50 | Number | 20 |
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>Portal orders come into the normal order book.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Customer 360° Profile" href="/modules/sales/customer-360">
+    One page per customer showing everything: leads, quotes, orders, invoices, payments and service jobs on one timeline.
+  </Card>
+  <Card title="Customer Segments" href="/modules/sales/customer-segments">
+    Group customers, such as Distributor, Retailer or Institution, to filter them and give them different prices.
+  </Card>
+  <Card title="Multiple Addresses & Sites" href="/modules/sales/customer-addresses">
+    Any number of billing, delivery and site addresses per customer, each with its own GST number.
+  </Card>
+  <Card title="Contact Persons" href="/modules/sales/customer-contacts">
+    Several people at one customer, each with designation, phone and e-mail.
+  </Card>
+</CardGroup>

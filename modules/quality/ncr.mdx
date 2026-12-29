@@ -4,28 +4,56 @@ description: "A report of what went wrong: cause, what to do with it (rework, sc
 ---
 
 
+<Info>Part of **Trading** · Quality Management. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 A report of what went wrong: cause, what to do with it (rework, scrap, return, use as is), who owns it, and closing it.
 
-## In detail
+In short: Non-conformance reports with cause, disposition (rework, scrap, return to supplier, use as is), owner and closing; rework orders that send a unit back into production and record the outcome.
 
-Non-conformance reports with cause, disposition (rework, scrap, return to supplier, use as is), owner and closing; rework orders that send a unit back into production and record the outcome.
+## Why you need it
+
+A defect needs an owner, a cause and a decision. The NCR records all three and is closed when done.
+
+## How to use it
+
+<Steps>
+  <Step title="Raise an NCR from an inspection or by hand." />
+  <Step title="Record the cause and the decision: rework, scrap, return to supplier or use as is." />
+  <Step title="Give it an owner and close it when finished." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Non-conformance reports') · __('No NCRs recorded') · __('Rework orders') · __('No rework orders')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Quality → Non-Conformance, Rework Orders
+**Menu:** Quality → Non-Conformance, Rework Orders
 
-**New button:** *New Non-Conformance Report*, also in the **+ Create** menu
+**New button:** *New Non-Conformance Report*, also in the **+ Create** menu at the top
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Stock Overview. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Stock Overview. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **2 settings** for this feature in **Control Center → Rejection & Non-Conformance → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **2 settings**. Open them in **Control Center → Rejection & Non-Conformance → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Numbering" icon="sliders">
+  <Accordion title="Numbering (2)" icon="sliders">
     How non-conformance reports and rework orders are numbered.
 
     | Setting | What it does | Type | Starts as |
@@ -35,3 +63,20 @@ The company can choose **2 settings** for this feature in **Control Center → R
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Quality Plans & Parameters" href="/modules/quality/plans">
+    A checklist per item or step: pass / fail checks, measurements with minimum and maximum, and notes. Used for checking incoming goods,…
+  </Card>
+  <Card title="Inspections (Incoming, In-Process, Final)" href="/modules/quality/inspections">
+    Check goods against the plan: a result for each check, photos, and a decision (accept, accept with deviation, reject). Inspections can…
+  </Card>
+  <Card title="Quality Holds" href="/modules/quality/holds">
+    Stock that failed is blocked. It cannot be issued, moved or dispatched until a second person releases it, or it is scrapped or returned…
+  </Card>
+  <Card title="Quality Reports" href="/modules/quality/reports">
+    Pass rate by item, supplier and period, and which defects happen most often.
+  </Card>
+</CardGroup>

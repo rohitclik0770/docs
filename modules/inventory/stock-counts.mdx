@@ -4,28 +4,63 @@ description: "Count a warehouse. Only the differences change stock, and only aft
 ---
 
 
+<Info>Part of **Trading** · Inventory. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Count a warehouse. Only the differences change stock, and only after someone with the right approves the count. A posted count is reversed, never edited.
 
-## In detail
+In short: Count a warehouse or sub-location: only the differences change stock, and only after the count is approved by someone with that right. A posted count is reversed, never edited.
 
-Count a warehouse or sub-location: only the differences change stock, and only after the count is approved by someone with that right. A posted count is reversed, never edited.
+## Why you need it
+
+Physical counts find losses and mistakes. Only the differences change stock, and only after approval.
+
+## How to use it
+
+<Steps>
+  <Step title="Start a count for a warehouse or sub-location." />
+  <Step title="Enter the counted quantities." />
+  <Step title="Submit. Clikoz shows the differences." />
+  <Step title="Someone with the right approves; the differences are posted." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  System says 120, the count finds 117: after approval, 3 are written off with the count's reference.
+</Card>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Stock Adjustments') · __('No counts yet')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Inventory & Warehouse → Stock Adjustments
+**Menu:** Inventory & Warehouse → Stock Adjustments
 
-**New button:** *New Stock Count*, also in the **+ Create** menu
+**New button:** *New Stock Count*, also in the **+ Create** menu at the top
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Stock Overview. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Stock Overview. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **5 settings** for this feature in **Control Center → Stock Adjustments → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **5 settings**. Open them in **Control Center → Stock Adjustments → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Approval" icon="sliders">
+  <Accordion title="Approval (3)" icon="sliders">
     Counted differences change stock only after someone with the approval right accepts the count.
 
     | Setting | What it does | Type | Starts as |
@@ -35,7 +70,7 @@ The company can choose **5 settings** for this feature in **Control Center → S
     | **Count number format** | Use &#123;FY&#125; for the financial year and &#123;SEQ&#125; for the running number. | Text | SC/&#123;FY&#125;/&#123;SEQ&#125; |
 
   </Accordion>
-  <Accordion title="E-mail code" icon="sliders">
+  <Accordion title="E-mail code (2)" icon="sliders">
     A lightweight safeguard where there is no approval step: before a count that posts at once is saved, the signed-in person enters a 6-digit code e-mailed to their own account address. Each code works once, for one document.
 
     | Setting | What it does | Type | Starts as |
@@ -45,3 +80,24 @@ The company can choose **5 settings** for this feature in **Control Center → S
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>A posted count is reversed, never edited.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Stock Overview" href="/modules/inventory/stock">
+    Current stock in each warehouse. Changes are protected by a one-time code (OTP).
+  </Card>
+  <Card title="Products & Variants" href="/modules/inventory/products">
+    Your product list with categories, sub-categories and units (piece, kg, litre …). Sizes or colours can be variants.
+  </Card>
+  <Card title="Barcode Labels" href="/modules/inventory/barcode-labels">
+    Print stickers with name, code, MRP and a barcode. Printing never changes stock.
+  </Card>
+  <Card title="Stock Transfers" href="/modules/inventory/transfers">
+    Move goods from one warehouse or rack to another, issue samples, and make delivery challans. A transfer can also turn one item into…
+  </Card>
+</CardGroup>

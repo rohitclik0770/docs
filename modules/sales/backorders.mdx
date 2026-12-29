@@ -4,26 +4,61 @@ description: "Every order line not yet fully shipped, and whether your stock can
 ---
 
 
+<Info>Part of **Sales** · Sales Documents. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Every order line not yet fully shipped, and whether your stock can cover it. You can cancel an open balance with a reason; what already shipped is never touched.
 
-## In detail
+In short: See every order line with a quantity not yet shipped, whether stock can cover it, and cancel an open balance with a reason code. What already shipped is never touched, and nothing here moves stock or money.
 
-See every order line with a quantity not yet shipped, whether stock can cover it, and cancel an open balance with a reason code. What already shipped is never touched, and nothing here moves stock or money.
+## Why you need it
+
+When orders are part delivered, someone has to know what is still owed to customers and whether stock can cover it.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Backorders & Balance." />
+  <Step title="See every line with quantity still to deliver and the stock available." />
+  <Step title="Deliver what stock allows." />
+  <Step title="Cancel a balance the customer no longer wants, with a reason code." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  40 pieces still owed on SO-0231; stock is 25, so 25 can go today.
+</Card>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Backorders & balance') · __('No open balances') · __('Recently cancelled balances') · __('Nothing cancelled yet')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Customers & Sales → Backorders & Balance
+**Menu:** Customers & Sales → Backorders & Balance
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Sales Orders. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Sales Orders. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **2 settings** for this feature in **Control Center → Backorders & Balance → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **2 settings**. Open them in **Control Center → Backorders & Balance → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Cancelling the balance of an order line" icon="sliders">
+  <Accordion title="Cancelling the balance of an order line (2)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Reasons to choose from** | One per line. Choosing "Other" asks for a note. | Long text | Customer cancelled Out of stock Price not agreed Duplicate order Other |
@@ -31,3 +66,24 @@ The company can choose **2 settings** for this feature in **Control Center → B
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>What already shipped is never touched by a cancellation.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Quotations" href="/modules/sales/quotations">
+    Make a price offer for a customer. Totals, tax and discounts work themselves out as you type; you print or e-mail it, and later turn it…
+  </Card>
+  <Card title="Specification Sheet" href="/modules/sales/quote-spec-sheet">
+    For technical sales: add your own sections of technical details (such as size, power, options) and a scope of work that shows what you…
+  </Card>
+  <Card title="Quotation Costing" href="/modules/sales/quote-costing">
+    An internal sheet, never shown to the customer. It adds up parts at purchase price, labour, transport and overheads, then shows your…
+  </Card>
+  <Card title="Proforma Invoices" href="/modules/sales/proforma">
+    A "price confirmation" document that a customer often needs before paying an advance. You make it from a quotation and track the PIs…
+  </Card>
+</CardGroup>

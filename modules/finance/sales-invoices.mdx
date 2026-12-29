@@ -4,28 +4,58 @@ description: "Tax invoices: draft, then issue. On issue the figures are frozen a
 ---
 
 
+<Info>Part of **Finance** · Receivables & Payables. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Tax invoices: draft, then issue. On issue the figures are frozen and the invoice gets a number from your series. Cancelling needs a reason and a second person. An issued invoice is never edited.
 
-## In detail
+In short: Tax invoices for customers: drafts, issue with a frozen tax calculation and a number from the own series of each legal entity, cancellation with a reason and a second person. Issued invoices are never edited or deleted.
 
-Tax invoices for customers: drafts, issue with a frozen tax calculation and a number from the own series of each legal entity, cancellation with a reason and a second person. Issued invoices are never edited or deleted.
+## Why you need it
+
+The tax invoice is a legal document. Clikoz works out the tax once, freezes it on the invoice and numbers it from your series.
+
+## How to use it
+
+<Steps>
+  <Step title="Make an invoice from an order or delivery, or click New invoice." />
+  <Step title="Check lines, prices and tax." />
+  <Step title="Save as draft, then Issue: the number is given and the figures are frozen." />
+  <Step title="Print or e-mail it." />
+  <Step title="To undo, cancel with a reason or raise a credit note." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Customer Invoices') · __('Owing now') · __('No invoices yet') · __('Receivables') · __('Nothing is owed') · __('Invoice delivered orders') · __('No delivered orders waiting for an invoice') · __('Legal Entities') · __('Additional invoice information')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Finance & Accounts → Invoices, Recurring invoices, Receivables, Invoice Delivered Orders, Legal Entities
+**Menu:** Finance & Accounts → Invoices, Recurring invoices, Receivables, Invoice Delivered Orders, Legal Entities
 
-**New button:** *New Invoice*, also in the **+ Create** menu
+**New button:** *New Invoice*, also in the **+ Create** menu at the top
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Customer Ledger & Payments. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Customer Ledger & Payments. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **15 settings** for this feature in **Control Center → Customer Invoices → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **15 settings**. Open them in **Control Center → Customer Invoices → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="How invoices start" icon="sliders">
+  <Accordion title="How invoices start (3)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Invoices can be created on their own** | Off: an invoice is only made from orders (Invoice Delivered Orders) or a project; no blank invoice. | On / off | On |
@@ -33,30 +63,51 @@ The company can choose **15 settings** for this feature in **Control Center → 
     | **TCS on invoices** | Tax collected at source on the sale of goods. Off: invoices have no TCS box and carry no TCS (a services business never collects it). | On / off | On |
 
   </Accordion>
-  <Accordion title="Numbering and dates" icon="sliders">
+  <Accordion title="Numbering and dates (5)" icon="sliders">
     Each legal entity has its own series. Issued numbers are never reused; a cancelled number stays on record.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Invoice number format** | Tokens: &#123;FY&#125; 26-27 · &#123;YYYY&#125; · &#123;YY&#125; · &#123;MM&#125; · &#123;SEQ&#125; running number (restarts each financial year). | Text | INV/&#123;FY&#125;/&#123;SEQ&#125; |
-    | **Digits in the running number** | **Allowed:** 1 to 8 | Number | 4 |
-    | **Credit note number format** | — | Text | CN/&#123;FY&#125;/&#123;SEQ&#125; |
-    | **Debit note number format** | — | Text | DN/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Digits in the running number** | The number Clikoz uses for *digits in the running number*.<br />**Allowed:** 1 to 8 | Number | 4 |
+    | **Credit note number format** | The text to use for *credit note number format*; leave blank to keep the standard. | Text | CN/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Debit note number format** | The text to use for *debit note number format*; leave blank to keep the standard. | Text | DN/&#123;FY&#125;/&#123;SEQ&#125; |
     | **Days until payment is due** | Used when an invoice has no due date of its own.<br />**Allowed:** 0 to 365 | Number | 30 |
 
   </Accordion>
-  <Accordion title="Rules" icon="sliders">
+  <Accordion title="Rules (7)" icon="sliders">
     What may change after an invoice is issued.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Days an issued invoice can be cancelled** | 0 means never: correct it with a credit note.<br />**Allowed:** 0 to 365 | Number | 7 |
     | **Days an invoice may be back-dated** | 0 means the invoice date is today or later. Older dates are refused.<br />**Allowed:** 0 to 90 | Number | 0 |
-    | **Round the total** | **Choices:** Do not round · To the nearest whole amount · Up · Down | Pick one | Do not round |
-    | **A credit or debit note is issued by someone other than its author** | — | On / off | On |
-    | **Prices include tax** | — | On / off | Off |
+    | **Round the total** | Choose how *round the total* works for your company.<br />**Choices:** Do not round · To the nearest whole amount · Up · Down | Pick one | Do not round |
+    | **A credit or debit note is issued by someone other than its author** | Switch on to use *a credit or debit note is issued by someone other than its author*; switch off and it is not used. | On / off | On |
+    | **Prices include tax** | Switch on to use *prices include tax*; switch off and it is not used. | On / off | Off |
     | **Payments recorded on an order settle that order's invoices** | Oldest invoice first. What is left stays as the customer's credit. | On / off | On |
     | **Payments recorded on the customer settle their open invoices** | Oldest invoice first, once the payment is approved, and again when a new invoice is issued. Payments recorded on an order follow the rule above. What is left stays as the customer's credit; any allocation can still be reversed on the invoice. | On / off | Off |
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>CGST and SGST are each half of the rate and always equal.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Customer Receivables" href="/modules/finance/customer-receivables">
+    Outstanding per customer: open a customer for the running ledger and to record receipts.
+  </Card>
+  <Card title="Payment Links & Gateways" href="/modules/finance/payment-links">
+    Send a customer a secure link to pay online (full, part or advance for COD) through a gateway such as PayU. The payment shows up by…
+  </Card>
+  <Card title="Supplier Bills & Payments" href="/modules/finance/supplier-bills">
+    Supplier invoices checked against the purchase order and goods received ("three-way match"); a difference needs approval. Payments to…
+  </Card>
+  <Card title="Credit & Debit Notes" href="/modules/finance/credit-debit-notes">
+    One list of credit notes (you owe the customer, for example after a return) and debit notes (the customer or supplier owes you). Each is…
+  </Card>
+</CardGroup>

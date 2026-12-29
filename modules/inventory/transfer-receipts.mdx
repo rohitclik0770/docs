@@ -4,26 +4,55 @@ description: "Goods 'in transit' wait until the receiving place confirms them, i
 ---
 
 
+<Info>Part of **Trading** · Inventory. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Goods "in transit" wait until the receiving place confirms them, in full or with short or damaged quantities. Differences go back to the sender, and late receipts are flagged.
 
-## In detail
+In short: Transfers wait in transit until the receiving place confirms them, in full or with short / damaged quantities and a reason. Differences go back to the sender as a list; challans not received in time are flagged.
 
-Transfers wait in transit until the receiving place confirms them, in full or with short / damaged quantities and a reason. Differences go back to the sender as a list; challans not received in time are flagged.
+## Why you need it
+
+Goods in transit can be lost or damaged. The receiving place confirms what actually arrived, so differences are caught.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Receive Stock Transfers." />
+  <Step title="Open a transfer in transit." />
+  <Step title="Confirm in full, or enter short and damaged quantities with a reason." />
+  <Step title="Differences go back to the sender as a list to resolve." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Receive stock transfers') · __('No differences')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Inventory & Warehouse → Receive Stock Transfers
+**Menu:** Inventory & Warehouse → Receive Stock Transfers
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Stock Transfers. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Stock Transfers. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **2 settings** for this feature in **Control Center → Receive Stock Transfers → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **2 settings**. Open them in **Control Center → Receive Stock Transfers → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Receipt of transfers" icon="sliders">
+  <Accordion title="Receipt of transfers (2)" icon="sliders">
     A transfer to a place that confirms receipt leaves the sender at dispatch and waits in transit until the receiving place confirms it, line by line, as received, damaged or short.
 
     | Setting | What it does | Type | Starts as |
@@ -33,3 +62,20 @@ The company can choose **2 settings** for this feature in **Control Center → R
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Stock Overview" href="/modules/inventory/stock">
+    Current stock in each warehouse. Changes are protected by a one-time code (OTP).
+  </Card>
+  <Card title="Products & Variants" href="/modules/inventory/products">
+    Your product list with categories, sub-categories and units (piece, kg, litre …). Sizes or colours can be variants.
+  </Card>
+  <Card title="Barcode Labels" href="/modules/inventory/barcode-labels">
+    Print stickers with name, code, MRP and a barcode. Printing never changes stock.
+  </Card>
+  <Card title="Stock Transfers" href="/modules/inventory/transfers">
+    Move goods from one warehouse or rack to another, issue samples, and make delivery challans. A transfer can also turn one item into…
+  </Card>
+</CardGroup>

@@ -4,16 +4,79 @@ description: "Current stock in each warehouse. Changes are protected by a one-ti
 ---
 
 
+<Info>Part of **Trading** · Inventory. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Current stock in each warehouse. Changes are protected by a one-time code (OTP).
 
-## In detail
+In short: Current stock by warehouse with import and OTP-protected adjustments.
 
-Current stock by warehouse with import and OTP-protected adjustments.
+## Why you need it
+
+The first question in any warehouse is 'how many do we have?'. Stock Overview answers it for every item in every place.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Stock Overview." />
+  <Step title="Search an item or filter by warehouse and category." />
+  <Step title="Read quantity on hand per place." />
+  <Step title="Import opening figures from a file, or make an adjustment (protected by a one-time code)." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Lists">
+    The columns of its lists and tables:
+
+    Warehouse · Stock · Status · Last movement · Date · Type · Change · Balance · Remarks
+  </Tab>
+  <Tab title="Forms">
+    The fields you fill in:
+
+    Warehouse · Adjustment Type · Qty · Remarks · Approved Phone Number · Enter OTP
+  </Tab>
+  <Tab title="Buttons">
+    The buttons and actions:
+
+    **Import Stock** · **Stock Adjustment** · **Send OTP** · **Verify OTP** · **Save Adjustment**
+  </Tab>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    Recent Stock Activity · Stock Adjustment
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Inventory & Warehouse → Stock Overview
+**Menu:** Inventory & Warehouse → Stock Overview
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
+## Settings
+
 <Check>Nothing to set up: switch it on and it is ready to use.</Check>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Products & Variants" href="/modules/inventory/products">
+    Your product list with categories, sub-categories and units (piece, kg, litre …). Sizes or colours can be variants.
+  </Card>
+  <Card title="Barcode Labels" href="/modules/inventory/barcode-labels">
+    Print stickers with name, code, MRP and a barcode. Printing never changes stock.
+  </Card>
+  <Card title="Stock Transfers" href="/modules/inventory/transfers">
+    Move goods from one warehouse or rack to another, issue samples, and make delivery challans. A transfer can also turn one item into…
+  </Card>
+  <Card title="Direct Outward" href="/modules/inventory/direct-outward">
+    Send goods to a customer without an order, such as samples or replacements, with a challan.
+  </Card>
+</CardGroup>

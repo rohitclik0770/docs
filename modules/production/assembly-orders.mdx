@@ -4,28 +4,65 @@ description: "Build items from their BOM: release the order, issue parts, record
 ---
 
 
+<Info>Part of **Assembly** · Assembly. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Build items from their BOM: release the order, issue parts, record good and rejected output and scrap, reverse mistakes, or close the order short.
 
-## In detail
+In short: Build items from their production BOM: release, issue material, record good and rejected output, scrap, reverse and close short.
 
-Build items from their production BOM: release, issue material, record good and rejected output, scrap, reverse and close short.
+## Why you need it
+
+An assembly order builds items from their BOM and records every unit and every component used, so stock is always right.
+
+## How to use it
+
+<Steps>
+  <Step title="Click New assembly order: choose the item and quantity (or press Make on a sales order)." />
+  <Step title="Release it; the BOM is copied onto the order." />
+  <Step title="Issue components from the store (or let output consume them, by your setting)." />
+  <Step title="Record output: good units and rejected units." />
+  <Step title="Record scrap with a reason." />
+  <Step title="Close it when done, or close short if fewer are needed." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  Order for 20 units: 12 made Monday, 1 rejected; 7 made Tuesday; closed short at 19.
+</Card>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Production entries') · __('No entries here')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Production → Assembly Orders, Production Entries
+**Menu:** Production → Assembly Orders, Production Entries
 
-**New button:** *New Assembly Order*, also in the **+ Create** menu
+**New button:** *New Assembly Order*, also in the **+ Create** menu at the top
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Production BOMs, Stock Overview. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Production BOMs, Stock Overview. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **2 settings** for this feature in **Control Center → Assembly Orders → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **2 settings**. Open them in **Control Center → Assembly Orders → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Material" icon="sliders">
+  <Accordion title="Material (2)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **How output uses material** | Issue first keeps every unit traceable to an issue document. Consume at output saves a step where material is issued as it is used.<br />**Choices:** Issue first — output uses material already issued to the order · Consume at output — output takes what is still needed from the component store | Pick one | Issue first — output uses material already issued to the order |
@@ -33,3 +70,18 @@ The company can choose **2 settings** for this feature in **Control Center → A
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>Any entry can be reversed; nothing is edited.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Component Consumption" href="/modules/production/component-consumption">
+    Components used by each output, from the production entries.
+  </Card>
+  <Card title="Disassembly" href="/modules/production/disassembly">
+    Take an item apart and put its parts back into stock. The cost is shared among the parts. It can be reversed.
+  </Card>
+</CardGroup>

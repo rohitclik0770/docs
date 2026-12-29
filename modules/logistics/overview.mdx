@@ -1,14 +1,38 @@
 ---
 title: "Logistics"
-description: "Getting goods out of the warehouse and to the customer, with proof."
+description: "Pick, pack, dispatch and deliver every order, with proof that the customer received it."
 icon: "truck-fast"
 sidebarTitle: "Overview"
+mode: "wide"
 ---
 
 
+<CardGroup cols={3}>
+  <Card title="14 features" icon="puzzle-piece">Each one can be switched on or off.</Card>
+  <Card title="56 settings" icon="sliders">Shape it to your way of working, no code.</Card>
+  <Card title="Any device" icon="mobile-screen">Computer, tablet or phone.</Card>
+</CardGroup>
+
+## What it does for you
+
+<CardGroup cols={2}>
+  <Card title="One fulfilment board" icon="circle-check">
+    Every order from confirmation to delivery, step by step.
+  </Card>
+  <Card title="Plan the day's dispatch" icon="circle-check">
+    Group pick tickets into plans and give them vehicles.
+  </Card>
+  <Card title="Proof of delivery" icon="circle-check">
+    Photo, signature or the customer's one-time code.
+  </Card>
+  <Card title="Couriers built in" icon="circle-check">
+    AWB, labels, pickup, tracking, failed deliveries and returns.
+  </Card>
+</CardGroup>
+
 <Info>**Who uses it:** Dispatch staff, packers, transport planners, drivers and delivery partners.</Info>
 
-## How it works
+## How it works, from start to finish
 
 <Steps>
   <Step title="Confirmed orders appear on the order fulfilment board with the steps your…">
@@ -30,42 +54,70 @@ sidebarTitle: "Overview"
   </Step>
 </Steps>
 
-## Features
+## Words you will see
 
-This module has **14 features**. Each one can be switched on or off in the Control Center.
+| Word | What it means |
+|---|---|
+| **Pick ticket** | The list for the warehouse of what to take off the shelf for an order. |
+| **Dispatch plan** | A group of pick tickets sent together on one vehicle or route. |
+| **POD** | Proof of Delivery: evidence the customer received the goods. |
+| **AWB** | Air Way Bill: the courier's tracking number for a parcel. |
+| **NDR / RTO** | Non-Delivery Report (courier could not deliver) / Return To Origin (parcel coming back). |
+
+## What's included
 
 ### Dispatch
 
 <CardGroup cols={2}>
   <Card title="Dispatch Orders & Pick Lists" href="/modules/logistics/pick-tickets">
     Make pick tickets from orders (the list a store person uses to collect goods), print delivery challans and attach invoices.
+
+    **Comes switched on**
   </Card>
   <Card title="Pick Exceptions" href="/modules/logistics/pick-exceptions">
-    Record a problem found while picking (short, damaged, wrong batch, a substitute proposed) for a manager to approve or reject. It is a record only…
+    Record a problem found while picking (short, damaged, wrong batch, a substitute proposed) for a manager to approve or reject. It is a…
+
+    **Optional**
   </Card>
   <Card title="Dispatch Planning" href="/modules/logistics/planning">
     Group pick tickets into dispatch plans and assign vehicles.
+
+    **Comes switched on**
   </Card>
   <Card title="Proof of Delivery (POD)" href="/modules/logistics/delivery">
     Invoice, deliver and keep proof that the customer received the goods (signature, photo).
+
+    **Comes switched on**
   </Card>
   <Card title="Order Fulfilment" href="/modules/logistics/fulfilment">
-    Every order from confirmation to delivery on one board (picking, packing, dispatch, invoice, shipping, proof), using only the steps your business…
+    Every order from confirmation to delivery on one board (picking, packing, dispatch, invoice, shipping, proof), using only the steps your…
+
+    **Comes switched on · 32 settings**
   </Card>
   <Card title="Courier Integration" href="/modules/logistics/courier">
-    Send orders to a courier company (Shiprocket first), get the tracking number (AWB), label and pickup, follow each parcel and handle failed…
+    Send orders to a courier company (Shiprocket first), get the tracking number (AWB), label and pickup, follow each parcel and handle…
+
+    **Optional · 8 settings**
   </Card>
   <Card title="Returned Parcels" href="/modules/logistics/returns">
     Parcels that come back go to a returns area, not straight back on sale. Someone inspects them and either restocks or writes them off.
+
+    **Optional · 1 settings**
   </Card>
   <Card title="Packing Station" href="/modules/logistics/packing">
     Orders waiting to be packed, with a checklist per line. Packing marks the "Packed" step done.
+
+    **Optional · 2 settings**
   </Card>
   <Card title="Dispatch Notes" href="/modules/logistics/dispatch-notes">
     Several orders of one customer sent together, with bill number, courier, tracking and copies of documents, e-mailed to the customer.
+
+    **Optional**
   </Card>
   <Card title="Short / Damaged / Failed Deliveries" href="/modules/logistics/short-damaged-failed-deliveries">
-    Record a delivery that went wrong and sort it out: send again, take back as a return, claim from the transporter, or write off with approval.
+    Record a delivery that went wrong and sort it out: send again, take back as a return, claim from the transporter, or write off with…
+
+    **Optional**
   </Card>
 </CardGroup>
 
@@ -73,10 +125,14 @@ This module has **14 features**. Each one can be switched on or off in the Contr
 
 <CardGroup cols={2}>
   <Card title="Delivery Desk & OTP Proof of Delivery" href="/modules/logistics/last-mile">
-    Upload the day's deliveries from Excel, give them to delivery partners and follow each one (unassigned, assigned, on the way, delivered, failed).…
+    Upload the day's deliveries from Excel, give them to delivery partners and follow each one (unassigned, assigned, on the way, delivered,…
+
+    **Comes switched on · 13 settings**
   </Card>
   <Card title="My Deliveries (partner phone screens)" href="/modules/logistics/my-deliveries">
-    The delivery partner's own screens in a phone browser, with no app to install: their deliveries, customer details, start delivery, enter the…
+    The delivery partner's own screens in a phone browser, with no app to install: their deliveries, customer details, start delivery, enter…
+
+    **Comes switched on**
   </Card>
 </CardGroup>
 
@@ -85,8 +141,30 @@ This module has **14 features**. Each one can be switched on or off in the Contr
 <CardGroup cols={2}>
   <Card title="Transporters & Vehicles" href="/modules/logistics/vehicles">
     Your list of vehicles and transporters, used when planning dispatch.
+
+    **Comes switched on**
   </Card>
   <Card title="Delivery & Dispatch Reports · shortcut" href="/modules/logistics/delivery-reports">
     The dispatch register (each outward with its stage, transporter, expected and actual delivery, days late) and delivery performance per…
+
+    **Optional**
   </Card>
 </CardGroup>
+
+## Works together with
+
+- **Customers & Sales**: deliveries are made against sales orders
+- **Inventory & Warehouse**: stock leaves when goods are dispatched
+- **Finance & Accounts**: invoices are attached at dispatch
+- **Communications**: customers get SMS / WhatsApp updates and codes
+
+## Questions people ask
+
+<AccordionGroup>
+  <Accordion title="Can I use Logistics without Sales?">
+    Yes. On its own it is a delivery business: upload the day's deliveries, give them to partners and close each with the customer's code.
+  </Accordion>
+  <Accordion title="What happens to a failed delivery?">
+    It is recorded with the reason and can be sent again, taken back or closed.
+  </Accordion>
+</AccordionGroup>

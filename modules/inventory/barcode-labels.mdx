@@ -4,37 +4,87 @@ description: "Print stickers with name, code, MRP and a barcode. Printing never 
 ---
 
 
+<Info>Part of **Trading** · Inventory. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Print stickers with name, code, MRP and a barcode. Printing never changes stock.
 
-## In detail
+In short: Print stickers with the product name, item code, MRP and a scannable barcode, one or many. Printing never changes stock.
 
-Print stickers with the product name, item code, MRP and a scannable barcode, one or many. Printing never changes stock.
+## Why you need it
+
+Scanning is faster and safer than typing. Print stickers with the name, code, MRP and a barcode for one product or many.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Barcode Labels." />
+  <Step title="Choose products and how many labels each." />
+  <Step title="Pick the label layout." />
+  <Step title="Print." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Barcode labels') · __('No products found')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Inventory & Warehouse → Barcode Labels
+**Menu:** Inventory & Warehouse → Barcode Labels
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Products & Variants. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Products & Variants. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **7 settings** for this feature in **Control Center → Barcode Labels → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **7 settings**. Open them in **Control Center → Barcode Labels → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Label" icon="sliders">
+  <Accordion title="Label (7)" icon="sliders">
     The size of one sticker and what is printed on it. Printing a label never changes stock.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Label width (mm)** | **Allowed:** 20 to 150 | Number | 50 |
-    | **Label height (mm)** | **Allowed:** 15 to 150 | Number | 30 |
+    | **Label width (mm)** | The number Clikoz uses for *label width (mm)*.<br />**Allowed:** 20 to 150 | Number | 50 |
+    | **Label height (mm)** | The number Clikoz uses for *label height (mm)*.<br />**Allowed:** 15 to 150 | Number | 30 |
     | **Labels across one row of the sheet** | Use 1 for a roll printer, 3 for a sheet of A4 stickers.<br />**Allowed:** 1 to 8 | Number | 3 |
-    | **Print the product name** | — | On / off | On |
-    | **Print the item code** | — | On / off | On |
-    | **Print the MRP** | — | On / off | On |
-    | **Most labels in one print** | **Allowed:** 1 to 2000 | Number | 300 |
+    | **Print the product name** | Switch on to use *print the product name*; switch off and it is not used. | On / off | On |
+    | **Print the item code** | Switch on to use *print the item code*; switch off and it is not used. | On / off | On |
+    | **Print the MRP** | Switch on to use *print the MRP*; switch off and it is not used. | On / off | On |
+    | **Most labels in one print** | The number Clikoz uses for *most labels in one print*.<br />**Allowed:** 1 to 2000 | Number | 300 |
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>Printing never changes stock.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Stock Overview" href="/modules/inventory/stock">
+    Current stock in each warehouse. Changes are protected by a one-time code (OTP).
+  </Card>
+  <Card title="Products & Variants" href="/modules/inventory/products">
+    Your product list with categories, sub-categories and units (piece, kg, litre …). Sizes or colours can be variants.
+  </Card>
+  <Card title="Stock Transfers" href="/modules/inventory/transfers">
+    Move goods from one warehouse or rack to another, issue samples, and make delivery challans. A transfer can also turn one item into…
+  </Card>
+  <Card title="Direct Outward" href="/modules/inventory/direct-outward">
+    Send goods to a customer without an order, such as samples or replacements, with a challan.
+  </Card>
+</CardGroup>

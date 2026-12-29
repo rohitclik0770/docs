@@ -4,31 +4,80 @@ description: "Ratings and comments per shop, bill or advance order. The customer
 ---
 
 
+<Info>Part of **Sales** · Sales Documents. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Ratings and comments per shop, bill or advance order. The customer is messaged only if they agreed to it.
 
-## In detail
+In short: Ratings and comments per outlet, bill and advance order. The customer is messaged only when the consent tick was recorded with the feedback.
 
-Ratings and comments per outlet, bill and advance order. The customer is messaged only when the consent tick was recorded with the feedback.
+## Why you need it
+
+Customer opinions show what to fix. Feedback collects ratings and comments per outlet, bill or order.
+
+## How to use it
+
+<Steps>
+  <Step title="Record feedback from the counter or a link." />
+  <Step title="Tick consent if the customer agrees to be messaged." />
+  <Step title="Review ratings by outlet." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Customer feedback') · __('Record feedback') · __('No feedback yet')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Customers & Sales → Feedback
+**Menu:** Customers & Sales → Feedback
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
 ## Settings
 
-The company can choose **3 settings** for this feature in **Control Center → Customer Feedback → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **3 settings**. Open them in **Control Center → Customer Feedback → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Feedback and consent" icon="sliders">
+  <Accordion title="Feedback and consent (3)" icon="sliders">
     Feedback is only a record. A message goes to the customer only when the consent tick was recorded with the feedback and someone with the right chooses to send it.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Wording of the consent tick** | — | Text | The customer agrees to receive a message about this feedback. |
+    | **Wording of the consent tick** | The text to use for *wording of the consent tick*; leave blank to keep the standard. | Text | The customer agrees to receive a message about this feedback. |
     | **Send the thank-you message by** | The channel must be switched on under Communications and have a working provider.<br />**Choices:** SMS · WhatsApp | Pick one | SMS |
     | **Thank-you message** | Use &#123;customer_name&#125; and &#123;company&#125;. | Text | Thank you for your feedback, &#123;customer_name&#125;. We are glad you told us. - &#123;company&#125; |
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>The customer is messaged only if consent was ticked.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Quotations" href="/modules/sales/quotations">
+    Make a price offer for a customer. Totals, tax and discounts work themselves out as you type; you print or e-mail it, and later turn it…
+  </Card>
+  <Card title="Specification Sheet" href="/modules/sales/quote-spec-sheet">
+    For technical sales: add your own sections of technical details (such as size, power, options) and a scope of work that shows what you…
+  </Card>
+  <Card title="Quotation Costing" href="/modules/sales/quote-costing">
+    An internal sheet, never shown to the customer. It adds up parts at purchase price, labour, transport and overheads, then shows your…
+  </Card>
+  <Card title="Proforma Invoices" href="/modules/sales/proforma">
+    A "price confirmation" document that a customer often needs before paying an advance. You make it from a quotation and track the PIs…
+  </Card>
+</CardGroup>

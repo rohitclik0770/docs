@@ -4,31 +4,70 @@ description: "Employees claim what they spent, with a receipt. Their manager or 
 ---
 
 
+<Info>Part of **HR** · Payroll. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Employees claim what they spent, with a receipt. Their manager or HR approves (never their own claim), it goes to the books and it is paid back.
 
-## In detail
+In short: Employees claim what they spent with a receipt, the reporting manager or HR approves (never their own), it posts to the books and is reimbursed from cash or bank.
 
-Employees claim what they spent with a receipt, the reporting manager or HR approves (never their own), it posts to the books and is reimbursed from cash or bank.
+## Why you need it
+
+Employees claim with a receipt; the manager or HR approves (never their own).
+
+## How to use it
+
+<Steps>
+  <Step title="Add a claim with the receipt." />
+  <Step title="It is approved or rejected." />
+  <Step title="Approved claims post to the books." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('New claim') · __('No claims yet') · __('Waiting for a decision') · __('Nothing to decide') · __('Approved, to reimburse') · __('Nothing to reimburse')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** HR & People → My Claims, Claims to Decide
+**Menu:** HR & People → My Claims, Claims to Decide
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
 ## Settings
 
-The company can choose **3 settings** for this feature in **Control Center → Employee Expenses → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **3 settings**. Open them in **Control Center → Employee Expenses → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Claim rules" icon="sliders">
+  <Accordion title="Claim rules (3)" icon="sliders">
     What an employee may claim. The reporting manager or HR approves; nobody approves their own claim.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **A receipt is needed for claims of this amount or more** | **Allowed:** at least 0 | Number | 500 |
-    | **Largest single claim (0 = no limit)** | **Allowed:** at least 0 | Number | 0 |
-    | **Claim within this many days of spending** | **Allowed:** 1 to 365 | Number | 60 |
+    | **A receipt is needed for claims of this amount or more** | The number Clikoz uses for *a receipt is needed for claims of this amount or more*.<br />**Allowed:** at least 0 | Number | 500 |
+    | **Largest single claim (0 = no limit)** | The number Clikoz uses for *largest single claim (0 = no limit)*.<br />**Allowed:** at least 0 | Number | 0 |
+    | **Claim within this many days of spending** | The number Clikoz uses for *claim within this many days of spending*.<br />**Allowed:** 1 to 365 | Number | 60 |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Payroll" href="/modules/hr/payroll">
+    India payroll: salary structures and a monthly pay run with PF, ESI, professional tax and TDS, minus unpaid leave. A second person…
+  </Card>
+  <Card title="HR Reports" href="/modules/hr/hr-reports">
+    Leave balances and requests, shift roster, late arrivals and document expiry in the Reports Centre, with filters and export.
+  </Card>
+</CardGroup>

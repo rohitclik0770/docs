@@ -4,31 +4,74 @@ description: "Every call to and from a connected service, with secrets hidden. O
 ---
 
 
+<Info>Part of **Integrations** · Platform. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Every call to and from a connected service, with secrets hidden. Old entries are removed after a set period.
 
-## In detail
+In short: Every call to and from a connected service, with secrets masked; old entries are removed after the retention period.
 
-Every call to and from a connected service, with secrets masked; old entries are removed after the retention period.
+## Why you need it
+
+Every call to and from a connected service, secrets masked.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Integration Logs and filter by service." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Integration logs') · __('Nothing logged')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Integrations & Compliance → Integration Logs
+**Menu:** Integrations & Compliance → Integration Logs
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Connections. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Connections. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **1 settings** for this feature in **Control Center → Integration Logs → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **1 settings**. Open them in **Control Center → Integration Logs → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Keeping logs" icon="sliders">
+  <Accordion title="Keeping logs (1)" icon="sliders">
     Log entries and processed webhooks older than this are removed every night. Failed webhooks are kept until they are handled.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Keep for (days)** | **Allowed:** 7 to 3650 | Number | 90 |
+    | **Keep for (days)** | The number Clikoz uses for *keep for (days)*.<br />**Allowed:** 7 to 3650 | Number | 90 |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Connections" href="/modules/integrations/connections">
+    Connect couriers, payment gateways, messaging providers and online stores. Passwords and keys are stored encrypted and shown masked.
+  </Card>
+  <Card title="Webhook Inbox & Retries" href="/modules/integrations/webhooks">
+    Messages that outside services send to Clikoz (for example "payment received") are checked, stored and processed in the background.…
+  </Card>
+  <Card title="Outbound Webhooks & API Keys" href="/modules/integrations/outbound">
+    Tell your other software when something happens here (quote accepted, invoice issued, payment received, order shipped, lead created).…
+  </Card>
+  <Card title="Sales Channels" href="/modules/integrations/sales-channels">
+    Connect Shopify stores and websites that send orders, customers and abandoned carts. Clikoz stays the master of stock and can send stock…
+  </Card>
+</CardGroup>

@@ -4,31 +4,64 @@ description: "Each project has a number, customer (optional), manager, dates, st
 ---
 
 
+<Info>Part of **Projects** · Projects & Tasks. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Each project has a number, customer (optional), manager, dates, status and an hours budget. The project office sees every project, a manager sees their own and team members see theirs.
 
-## In detail
+In short: Projects with a number, customer, manager, dates, status and an hours budget, and the tasks linked to them. Project Management sees every project; a manager runs their own; team members see theirs.
 
-Projects with a number, customer, manager, dates, status and an hours budget, and the tasks linked to them. Project Management sees every project; a manager runs their own; team members see theirs.
+## Why you need it
+
+A project groups the work for a customer: number, manager, dates, status and hours budget.
+
+## How to use it
+
+<Steps>
+  <Step title="Click New project (number like PRJ-0001)." />
+  <Step title="Choose customer (optional), manager, dates and hours budget." />
+  <Step title="Add milestones and the team." />
+</Steps>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Projects → Projects
+**Menu:** Projects → Projects
 
-**New button:** *New Project*, also in the **+ Create** menu
+**New button:** *New Project*, also in the **+ Create** menu at the top
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
 ## Settings
 
-The company can choose **1 settings** for this feature in **Control Center → Projects → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **1 settings**. Open them in **Control Center → Projects → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Numbering" icon="sliders">
+  <Accordion title="Numbering (1)" icon="sliders">
     Each new project gets the next number after this prefix, for example PRJ-0001.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Project number prefix** | — | Text | PRJ- |
+    | **Project number prefix** | The text to use for *project number prefix*; leave blank to keep the standard. | Text | PRJ- |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Project Overview" href="/modules/projects/project-overview">
+    Open projects with progress (milestones done, hours used against budget), late milestones, what is due in the next two weeks and hours…
+  </Card>
+  <Card title="Milestones" href="/modules/projects/milestones">
+    Key points with due dates on each project, marked done by the manager, plus one list of what is due or late everywhere.
+  </Card>
+  <Card title="Team Assignments" href="/modules/projects/team-assignments">
+    Who is on each project, their role, share of time and dates. You can also see who is booked on what across projects; over 100 % shows.
+  </Card>
+  <Card title="Timesheets" href="/modules/projects/timesheets">
+    Each person logs hours per day on a project. With approval on, the project manager approves them or sends them back. Hours only: nothing…
+  </Card>
+</CardGroup>

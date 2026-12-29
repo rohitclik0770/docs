@@ -4,41 +4,87 @@ description: "The job of installing equipment at a site, usually from a won quot
 ---
 
 
+<Info>Part of **Service** · Service Desk. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 The job of installing equipment at a site, usually from a won quotation, moved through your own stages. Each stage can carry a share of the price as a billing milestone.
 
-## In detail
+In short: The job of installing equipment at a site, usually from a won quotation: number of units, site, technician and target date, moved through your own stages. Each stage can carry a share of the price as a payment schedule, with what was received read from the customer's receipts in Finance. When the last stage is done, the units go into the Installed Units register. Nothing is invoiced, posted or moved from stock here.
 
-The job of installing equipment at a site, usually from a won quotation: number of units, site, technician and target date, moved through your own stages. Each stage can carry a share of the price as a payment schedule, with what was received read from the customer's receipts in Finance. When the last stage is done, the units go into the Installed Units register. Nothing is invoiced, posted or moved from stock here.
+## Why you need it
+
+Installing equipment is a job of its own: units, site, technician and target date, usually from a won quotation.
+
+## How to use it
+
+<Steps>
+  <Step title="Create the installation from the quotation." />
+  <Step title="Give it a technician and a target date." />
+  <Step title="Mark progress." />
+  <Step title="On completion, installed units are created." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Installations') · __('In progress') · __('Past target date') · __('Handed over')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Service & Support → Installations
+**Menu:** Service & Support → Installations
 
-**New button:** *New Installation*, also in the **+ Create** menu
+**New button:** *New Installation*, also in the **+ Create** menu at the top
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Installed Units. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Installed Units. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **6 settings** for this feature in **Control Center → Installations → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **6 settings**. Open them in **Control Center → Installations → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Stages and numbering" icon="sliders">
+  <Accordion title="Stages and numbering (5)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Installation number format** | Tokens: &#123;SEQ&#125;, &#123;FY&#125;, &#123;YYYY&#125;, &#123;YY&#125;. | Text | INS/&#123;FY&#125;/&#123;SEQ&#125; |
     | **Installation form** | The single form keeps the price from the quotation or lead and the stages from the setting above.<br />**Choices:** Full: quotation, price, several units, technician, stages · One elevator: site, elevator ID / type / capacity / floors, order date, expected completion | Pick one | Full: quotation, price, several units, technician, stages |
     | **Lead field that holds the number of units** | The key of a lead form field, e.g. number_of_lifts. A new installation from that lead or its quotation starts with this many units. | Text | Blank |
-    | **Digits in the running number** | **Allowed:** 1 to 8 | Number | 4 |
+    | **Digits in the running number** | The number Clikoz uses for *digits in the running number*.<br />**Allowed:** 1 to 8 | Number | 4 |
     | **Stages, in order** | One per line as "Stage \| % of the price due when it is reached". The % is optional; the shares should add up to 100. Each installation can change its own. | Long text | Order confirmed \| 40 Site ready Material delivered \| 50 Installation Testing Handed over \| 10 |
 
   </Accordion>
-  <Accordion title="When the last stage is done" icon="sliders">
+  <Accordion title="When the last stage is done (1)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Free service after handover (months)** | Each unit handed over goes into the Installed Units register with free service until this many months later. 0 = none.<br />**Allowed:** 0 to 120 | Number | 12 |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Support Desk" href="/modules/service/support-desk">
+    Support tickets from calls or entered by hand, given to the support agents who are free in turn, followed up, solved and closed, with a…
+  </Card>
+  <Card title="Service Requests" href="/modules/service/requests">
+    Log a request against a product the customer bought and turn it into a service job.
+  </Card>
+  <Card title="Service Jobs & Complaints" href="/modules/service/complaints">
+    Give jobs to technicians and track them: waiting → given → in progress → completed. A job can also be created for a customer or a unit…
+  </Card>
+  <Card title="Spare Parts Consumption" href="/modules/service/spare-parts">
+    Parts used on a job, with a warranty check, taken out of stock.
+  </Card>
+</CardGroup>

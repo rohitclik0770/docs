@@ -4,33 +4,83 @@ description: "Each person logs hours per day on a project. With approval on, the
 ---
 
 
+<Info>Part of **Projects** · Projects & Tasks. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Each person logs hours per day on a project. With approval on, the project manager approves them or sends them back. Hours only: nothing is paid or billed from here.
 
-## In detail
+In short: Each person logs the hours they spent on a project by day, optionally against a milestone; with approval on, the project manager approves them. Hours only: nothing is paid or billed.
 
-Each person logs the hours they spent on a project by day, optionally against a milestone; with approval on, the project manager approves them. Hours only: nothing is paid or billed.
+## Why you need it
+
+Each person logs hours by day; the manager approves or sends back with a reason; approved time is locked.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Timesheets for the week." />
+  <Step title="Enter hours per day per project." />
+  <Step title="Submit." />
+  <Step title="The manager approves or sends back." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('No project to log time on') · __('Log time') · __('Nothing waiting')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Projects → My Timesheet, Time to Approve
+**Menu:** Projects → My Timesheet, Time to Approve
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Projects. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Projects. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **3 settings** for this feature in **Control Center → Timesheets → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **3 settings**. Open them in **Control Center → Timesheets → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Logging time" icon="sliders">
+  <Accordion title="Logging time (3)" icon="sliders">
     People log the hours they spent on a project they are on. These rules apply to everyone.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Time needs the project manager's approval** | Off: logged time counts at once. On: it waits for the project's manager (or Project Management), and approved time is locked. | On / off | Off |
-    | **Time may be logged up to this many days back** | **Allowed:** 0 to 90 | Number | 7 |
-    | **Most hours a person may log in a day** | **Allowed:** 1 to 24 | Number | 12 |
+    | **Time may be logged up to this many days back** | The number Clikoz uses for *time may be logged up to this many days back*.<br />**Allowed:** 0 to 90 | Number | 7 |
+    | **Most hours a person may log in a day** | The number Clikoz uses for *most hours a person may log in a day*.<br />**Allowed:** 1 to 24 | Number | 12 |
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>At most 12 hours a day, 7 days back.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Project Overview" href="/modules/projects/project-overview">
+    Open projects with progress (milestones done, hours used against budget), late milestones, what is due in the next two weeks and hours…
+  </Card>
+  <Card title="Projects" href="/modules/projects/projects">
+    Each project has a number, customer (optional), manager, dates, status and an hours budget. The project office sees every project, a…
+  </Card>
+  <Card title="Milestones" href="/modules/projects/milestones">
+    Key points with due dates on each project, marked done by the manager, plus one list of what is due or late everywhere.
+  </Card>
+  <Card title="Team Assignments" href="/modules/projects/team-assignments">
+    Who is on each project, their role, share of time and dates. You can also see who is booked on what across projects; over 100 % shows.
+  </Card>
+</CardGroup>

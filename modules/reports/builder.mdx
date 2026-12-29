@@ -4,40 +4,80 @@ description: "Build your own report: choose a source (customers, orders, invoice
 ---
 
 
+<Info>Part of **Reports** · Reports Centre. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Build your own report: choose a source (customers, orders, invoices, stock …), the columns, filters, totals and sorting, and save it for yourself or your team.
 
-## In detail
+In short: Build your own report: pick a source (customers, quotations, orders, invoices, bills, products, stock, leads, expenses), the columns, filters, grouping with totals and sorting, save it for yourself or share it, and have it e-mailed daily, weekly or monthly. Everyone sees only the rows and columns their own rights allow.
 
-Build your own report: pick a source (customers, quotations, orders, invoices, bills, products, stock, leads, expenses), the columns, filters, grouping with totals and sorting, save it for yourself or share it, and have it e-mailed daily, weekly or monthly. Everyone sees only the rows and columns their own rights allow.
+## Why you need it
+
+Build your own report: pick a source, columns, filters, grouping and totals.
+
+## How to use it
+
+<Steps>
+  <Step title="Click New report." />
+  <Step title="Choose the source and columns." />
+  <Step title="Add filters and grouping." />
+  <Step title="Save it." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Report builder') · __('My reports') · __('No custom reports yet') · __('E-mail schedules') · __('No schedules')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Reports & Analytics → Report Builder
+**Menu:** Reports & Analytics → Report Builder
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Reports Centre. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Reports Centre. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **3 settings** for this feature in **Control Center → Report Builder → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **3 settings**. Open them in **Control Center → Report Builder → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Data sources" icon="sliders">
+  <Accordion title="Data sources (1)" icon="sliders">
     What a custom report may be built on. A person still sees only the sources, columns and rows their own rights and data scope allow.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Sources** | **Choices:** Customers · Quotations · Sales orders · Sales invoices · Supplier bills · Products · Current stock · Leads · Expenses | Pick several | Customers, Quotations, Sales orders, Sales invoices, Supplier bills, Products, Current stock, Leads, Expenses |
+    | **Sources** | Tick every option that applies for *sources*.<br />**Choices:** Customers · Quotations · Sales orders · Sales invoices · Supplier bills · Products · Current stock · Leads · Expenses | Pick several | Customers, Quotations, Sales orders, Sales invoices, Supplier bills, Products, Current stock, Leads, Expenses |
 
   </Accordion>
-  <Accordion title="E-mail of saved reports" icon="sliders">
+  <Accordion title="E-mail of saved reports (2)" icon="sliders">
     A report owner can have a saved report e-mailed daily, weekly or monthly as a CSV file, run with their own rights.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Allow scheduled e-mails** | — | On / off | On |
+    | **Allow scheduled e-mails** | Switch on to use *allow scheduled e-mails*; switch off and it is not used. | On / off | On |
     | **Allow addresses of people who are not users** | Off: only addresses of active users can receive a report. Turn on only if report data may leave the company.<br />*Shown only when* *Allow scheduled e-mails* is On | On / off | Off |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Reports Centre" href="/modules/reports/centre">
+    One place for the standard reports (orders, staff and customer performance, payments, stock, leads, support, calls, attendance) with…
+  </Card>
+  <Card title="Desk Dashboards" href="/modules/reports/desk-dashboards">
+    One page per working desk for a date range: phone calls by agent, website orders, courier stages and more.
+  </Card>
+</CardGroup>

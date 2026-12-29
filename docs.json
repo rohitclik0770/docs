@@ -51,173 +51,202 @@
         "icon": "grid-2",
         "groups": [
           {
-            "group": "Run the business",
+            "group": "Pick your modules",
             "pages": [
+              "modules/index",
               {
-                "group": "Dashboard",
-                "icon": "gauge-high",
-                "pages": [
-                  "modules/dashboard/overview",
-                  "modules/dashboard/command-center",
-                  "modules/dashboard/business",
-                  "modules/dashboard/inventory",
-                  "modules/dashboard/delivery-desk",
-                  "modules/dashboard/dispatch",
-                  "modules/dashboard/pos",
-                  "modules/dashboard/service",
-                  "modules/dashboard/action-center",
-                  "modules/dashboard/business-health",
-                  "modules/dashboard/daily-brief",
-                  "modules/dashboard/tasks",
-                  "modules/dashboard/my-dashboard"
-                ]
-              },
-              {
-                "group": "Customers & Sales",
+                "group": "Sales",
                 "icon": "handshake",
                 "pages": [
                   "modules/sales/overview",
-                  "modules/sales/leads",
-                  "modules/sales/customers",
-                  "modules/sales/partners",
-                  "modules/sales/quotations",
-                  "modules/sales/quote-spec-sheet",
-                  "modules/sales/quote-costing",
-                  "modules/sales/proforma",
-                  "modules/sales/orders",
-                  "modules/sales/order-ownership",
-                  "modules/sales/order-outcomes",
-                  "modules/sales/order-revisions",
-                  "modules/sales/order-slips",
-                  "modules/sales/order-customer-change",
-                  "modules/sales/delivery-challans",
-                  "modules/sales/direct-delivery",
-                  "modules/sales/backorders",
-                  "modules/sales/returns",
-                  "modules/sales/credit-notes",
-                  "modules/sales/pos",
-                  "modules/sales/pos-offline",
-                  "modules/sales/outlet-indents",
-                  "modules/sales/advance-orders",
-                  "modules/sales/feedback",
-                  "modules/sales/customer-360",
-                  "modules/sales/customer-segments",
-                  "modules/sales/customer-addresses",
-                  "modules/sales/customer-contacts",
-                  "modules/sales/customer-fields",
-                  "modules/sales/customer-individuals",
-                  "modules/sales/customer-ledger",
-                  "modules/sales/customer-pricing",
-                  "modules/sales/customer-price-tiers",
-                  "modules/sales/customer-credit",
-                  "modules/sales/customer-controls",
-                  "modules/sales/customer-portal",
-                  "modules/sales/portal",
-                  "modules/sales/customer-documents",
-                  "modules/sales/customer-import",
-                  "modules/sales/sales-pipeline",
-                  "modules/sales/sales-performance"
+                  {
+                    "group": "CRM & Relationships",
+                    "pages": [
+                      "modules/sales/leads",
+                      "modules/sales/customers",
+                      "modules/sales/partners"
+                    ]
+                  },
+                  {
+                    "group": "Sales Documents",
+                    "pages": [
+                      "modules/sales/quotations",
+                      "modules/sales/quote-spec-sheet",
+                      "modules/sales/quote-costing",
+                      "modules/sales/proforma",
+                      "modules/sales/orders",
+                      "modules/sales/order-ownership",
+                      "modules/sales/order-outcomes",
+                      "modules/sales/order-revisions",
+                      "modules/sales/order-slips",
+                      "modules/sales/order-customer-change",
+                      "modules/sales/delivery-challans",
+                      "modules/sales/direct-delivery",
+                      "modules/sales/backorders",
+                      "modules/sales/returns",
+                      "modules/sales/credit-notes",
+                      "modules/sales/pos",
+                      "modules/sales/pos-offline",
+                      "modules/sales/outlet-indents",
+                      "modules/sales/advance-orders",
+                      "modules/sales/feedback"
+                    ]
+                  },
+                  {
+                    "group": "Customer Capabilities",
+                    "pages": [
+                      "modules/sales/customer-360",
+                      "modules/sales/customer-segments",
+                      "modules/sales/customer-addresses",
+                      "modules/sales/customer-contacts",
+                      "modules/sales/customer-fields",
+                      "modules/sales/customer-individuals",
+                      "modules/sales/customer-ledger",
+                      "modules/sales/customer-pricing",
+                      "modules/sales/customer-price-tiers",
+                      "modules/sales/customer-credit",
+                      "modules/sales/customer-controls",
+                      "modules/sales/customer-portal",
+                      "modules/sales/portal",
+                      "modules/sales/customer-documents",
+                      "modules/sales/customer-import"
+                    ]
+                  },
+                  {
+                    "group": "Sales Insights",
+                    "pages": [
+                      "modules/sales/sales-pipeline",
+                      "modules/sales/sales-performance"
+                    ]
+                  }
                 ]
               },
               {
-                "group": "Procurement",
+                "group": "Trading",
                 "icon": "cart-shopping",
                 "pages": [
-                  "modules/procurement/overview",
-                  "modules/procurement/purchase-requests",
-                  "modules/procurement/purchase-enquiries",
-                  "modules/procurement/rfqs",
-                  "modules/procurement/suppliers",
-                  "modules/procurement/supplier-items",
-                  "modules/procurement/supplier-portal",
-                  "modules/procurement/purchase-orders",
-                  "modules/procurement/grn",
-                  "modules/procurement/returns",
-                  "modules/procurement/supplier-quotations",
-                  "modules/procurement/debit-notes",
-                  "modules/procurement/supplier-performance",
-                  "modules/procurement/pending-purchases",
-                  "modules/procurement/purchase-analysis"
+                  "modules/trading/overview",
+                  {
+                    "group": "Procurement",
+                    "pages": [
+                      "modules/procurement/overview",
+                      "modules/procurement/purchase-requests",
+                      "modules/procurement/purchase-enquiries",
+                      "modules/procurement/rfqs",
+                      "modules/procurement/suppliers",
+                      "modules/procurement/supplier-items",
+                      "modules/procurement/supplier-portal",
+                      "modules/procurement/purchase-orders",
+                      "modules/procurement/grn",
+                      "modules/procurement/returns",
+                      "modules/procurement/supplier-quotations",
+                      "modules/procurement/debit-notes",
+                      "modules/procurement/supplier-performance",
+                      "modules/procurement/pending-purchases",
+                      "modules/procurement/purchase-analysis"
+                    ]
+                  },
+                  {
+                    "group": "Inventory & Warehouse",
+                    "pages": [
+                      "modules/inventory/overview",
+                      "modules/inventory/stock",
+                      "modules/inventory/products",
+                      "modules/inventory/barcode-labels",
+                      "modules/inventory/transfers",
+                      "modules/inventory/direct-outward",
+                      "modules/inventory/purchase-entry",
+                      "modules/inventory/direct-inward",
+                      "modules/inventory/direct-purchase-return",
+                      "modules/inventory/direct-sale-return",
+                      "modules/inventory/transfer-receipts",
+                      "modules/inventory/outlet-returns",
+                      "modules/inventory/stock-counts",
+                      "modules/inventory/scrap",
+                      "modules/inventory/stock-ledger",
+                      "modules/inventory/batch-serial",
+                      "modules/inventory/count-schedules",
+                      "modules/inventory/putaway",
+                      "modules/inventory/stock-adjustments",
+                      "modules/inventory/stock-valuation",
+                      "modules/inventory/opening-stock",
+                      "modules/inventory/reservations",
+                      "modules/inventory/warehouses",
+                      "modules/inventory/reorder",
+                      "modules/inventory/stock-ageing",
+                      "modules/inventory/serial-ageing",
+                      "modules/inventory/stock-by-category"
+                    ]
+                  },
+                  {
+                    "group": "Quality",
+                    "pages": [
+                      "modules/quality/overview",
+                      "modules/quality/plans",
+                      "modules/quality/inspections",
+                      "modules/quality/holds",
+                      "modules/quality/ncr",
+                      "modules/quality/reports"
+                    ]
+                  }
                 ]
               },
               {
-                "group": "Inventory & Warehouse",
-                "icon": "boxes-stacked",
+                "group": "Assembly",
+                "icon": "screwdriver-wrench",
                 "pages": [
-                  "modules/inventory/overview",
-                  "modules/inventory/stock",
-                  "modules/inventory/products",
-                  "modules/inventory/barcode-labels",
-                  "modules/inventory/transfers",
-                  "modules/inventory/direct-outward",
-                  "modules/inventory/purchase-entry",
-                  "modules/inventory/direct-inward",
-                  "modules/inventory/direct-purchase-return",
-                  "modules/inventory/direct-sale-return",
-                  "modules/inventory/transfer-receipts",
-                  "modules/inventory/outlet-returns",
-                  "modules/inventory/stock-counts",
-                  "modules/inventory/scrap",
-                  "modules/inventory/stock-ledger",
-                  "modules/inventory/batch-serial",
-                  "modules/inventory/count-schedules",
-                  "modules/inventory/putaway",
-                  "modules/inventory/stock-adjustments",
-                  "modules/inventory/stock-valuation",
-                  "modules/inventory/opening-stock",
-                  "modules/inventory/reservations",
-                  "modules/inventory/warehouses",
-                  "modules/inventory/reorder",
-                  "modules/inventory/stock-ageing",
-                  "modules/inventory/serial-ageing",
-                  "modules/inventory/stock-by-category"
+                  "modules/assembly/overview",
+                  {
+                    "group": "Production basics",
+                    "pages": [
+                      "modules/production/overview",
+                      "modules/production/bom",
+                      "modules/production/production-boms",
+                      "modules/production/production-overview",
+                      "modules/production/material-requirements",
+                      "modules/production/material-issue-return",
+                      "modules/production/finished-goods",
+                      "modules/production/scrap-rejection",
+                      "modules/production/production-substitutes",
+                      "modules/production/production-change-requests",
+                      "modules/production/production-costing"
+                    ]
+                  },
+                  {
+                    "group": "Assembly",
+                    "pages": [
+                      "modules/production/assembly-orders",
+                      "modules/production/component-consumption",
+                      "modules/production/disassembly"
+                    ]
+                  }
                 ]
-              }
-            ]
-          },
-          {
-            "group": "Make, check and deliver",
-            "pages": [
+              },
               {
-                "group": "Production",
+                "group": "Manufacturing",
                 "icon": "industry",
                 "pages": [
-                  "modules/production/overview",
-                  "modules/production/bom",
-                  "modules/production/production-boms",
-                  "modules/production/production-overview",
-                  "modules/production/material-requirements",
-                  "modules/production/material-issue-return",
-                  "modules/production/finished-goods",
-                  "modules/production/scrap-rejection",
-                  "modules/production/production-substitutes",
-                  "modules/production/production-change-requests",
-                  "modules/production/production-costing",
-                  "modules/production/assembly-orders",
-                  "modules/production/component-consumption",
-                  "modules/production/disassembly",
-                  "modules/production/production-planning-mrp",
-                  "modules/production/capacity-planning",
-                  "modules/production/rework-orders",
-                  "modules/production/routing-work-centers",
-                  "modules/production/work-orders",
-                  "modules/production/work-in-progress-wip",
-                  "modules/production/production-entries",
-                  "modules/production/rework-variance",
-                  "modules/production/department-orders",
-                  "modules/production/department-issues"
-                ]
-              },
-              {
-                "group": "Quality",
-                "icon": "badge-check",
-                "pages": [
-                  "modules/quality/overview",
-                  "modules/quality/plans",
-                  "modules/quality/inspections",
-                  "modules/quality/holds",
-                  "modules/quality/ncr",
-                  "modules/quality/reports"
+                  "modules/manufacturing/overview",
+                  {
+                    "group": "Manufacturing",
+                    "pages": [
+                      "modules/production/production-planning-mrp",
+                      "modules/production/capacity-planning",
+                      "modules/production/rework-orders",
+                      "modules/production/routing-work-centers",
+                      "modules/production/work-orders",
+                      "modules/production/work-in-progress-wip",
+                      "modules/production/production-entries",
+                      "modules/production/rework-variance"
+                    ]
+                  },
+                  {
+                    "group": "Department production",
+                    "pages": [
+                      "modules/production/department-orders",
+                      "modules/production/department-issues"
+                    ]
+                  }
                 ]
               },
               {
@@ -225,82 +254,112 @@
                 "icon": "truck-fast",
                 "pages": [
                   "modules/logistics/overview",
-                  "modules/logistics/pick-tickets",
-                  "modules/logistics/pick-exceptions",
-                  "modules/logistics/planning",
-                  "modules/logistics/delivery",
-                  "modules/logistics/fulfilment",
-                  "modules/logistics/courier",
-                  "modules/logistics/returns",
-                  "modules/logistics/packing",
-                  "modules/logistics/dispatch-notes",
-                  "modules/logistics/short-damaged-failed-deliveries",
-                  "modules/logistics/last-mile",
-                  "modules/logistics/my-deliveries",
-                  "modules/logistics/vehicles",
-                  "modules/logistics/delivery-reports"
-                ]
-              }
-            ]
-          },
-          {
-            "group": "Money",
-            "pages": [
-              {
-                "group": "Finance & Accounts",
-                "icon": "wallet",
-                "pages": [
-                  "modules/finance/overview",
-                  "modules/finance/customer-receivables",
-                  "modules/finance/payment-links",
-                  "modules/finance/sales-invoices",
-                  "modules/finance/supplier-bills",
-                  "modules/finance/credit-debit-notes",
-                  "modules/finance/general-ledger",
-                  "modules/finance/journal-entries",
-                  "modules/finance/chart-of-accounts",
-                  "modules/finance/cash-bank",
-                  "modules/finance/currencies",
-                  "modules/finance/bank-reconciliation",
-                  "modules/finance/expenses",
-                  "modules/finance/advance-balance",
-                  "modules/finance/einvoice",
-                  "modules/finance/return-notes",
-                  "modules/finance/statutory",
-                  "modules/finance/trial-balance",
-                  "modules/finance/profit-loss",
-                  "modules/finance/balance-sheet",
-                  "modules/finance/cash-flow"
-                ]
-              }
-            ]
-          },
-          {
-            "group": "Service and people",
-            "pages": [
-              {
-                "group": "Service & Support",
-                "icon": "screwdriver-wrench",
-                "pages": [
-                  "modules/service/overview",
-                  "modules/service/support-desk",
-                  "modules/service/requests",
-                  "modules/service/complaints",
-                  "modules/service/spare-parts",
-                  "modules/service/expenses",
-                  "modules/service/technician-assignment",
-                  "modules/service/service-visits",
-                  "modules/service/installed-units",
-                  "modules/service/installations",
-                  "modules/service/warranty-management",
-                  "modules/service/amc-contracts",
-                  "modules/service/service-reports",
-                  "modules/service/masters"
+                  {
+                    "group": "Dispatch",
+                    "pages": [
+                      "modules/logistics/pick-tickets",
+                      "modules/logistics/pick-exceptions",
+                      "modules/logistics/planning",
+                      "modules/logistics/delivery",
+                      "modules/logistics/fulfilment",
+                      "modules/logistics/courier",
+                      "modules/logistics/returns",
+                      "modules/logistics/packing",
+                      "modules/logistics/dispatch-notes",
+                      "modules/logistics/short-damaged-failed-deliveries"
+                    ]
+                  },
+                  {
+                    "group": "Last-mile Delivery",
+                    "pages": [
+                      "modules/logistics/last-mile",
+                      "modules/logistics/my-deliveries"
+                    ]
+                  },
+                  {
+                    "group": "Transport",
+                    "pages": [
+                      "modules/logistics/vehicles",
+                      "modules/logistics/delivery-reports"
+                    ]
+                  }
                 ]
               },
               {
-                "group": "Assets & Maintenance",
-                "icon": "toolbox",
+                "group": "Finance",
+                "icon": "indian-rupee-sign",
+                "pages": [
+                  "modules/finance/overview",
+                  {
+                    "group": "Receivables & Payables",
+                    "pages": [
+                      "modules/finance/customer-receivables",
+                      "modules/finance/payment-links",
+                      "modules/finance/sales-invoices",
+                      "modules/finance/supplier-bills",
+                      "modules/finance/credit-debit-notes"
+                    ]
+                  },
+                  {
+                    "group": "Accounting",
+                    "pages": [
+                      "modules/finance/general-ledger",
+                      "modules/finance/journal-entries",
+                      "modules/finance/chart-of-accounts",
+                      "modules/finance/cash-bank",
+                      "modules/finance/currencies",
+                      "modules/finance/bank-reconciliation",
+                      "modules/finance/expenses"
+                    ]
+                  },
+                  {
+                    "group": "Tax & Reports",
+                    "pages": [
+                      "modules/finance/advance-balance",
+                      "modules/finance/einvoice",
+                      "modules/finance/return-notes",
+                      "modules/finance/statutory",
+                      "modules/finance/trial-balance",
+                      "modules/finance/profit-loss",
+                      "modules/finance/balance-sheet",
+                      "modules/finance/cash-flow"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Service",
+                "icon": "headset",
+                "pages": [
+                  "modules/service/overview",
+                  {
+                    "group": "Service Desk",
+                    "pages": [
+                      "modules/service/support-desk",
+                      "modules/service/requests",
+                      "modules/service/complaints",
+                      "modules/service/spare-parts",
+                      "modules/service/expenses",
+                      "modules/service/technician-assignment",
+                      "modules/service/service-visits",
+                      "modules/service/installed-units",
+                      "modules/service/installations",
+                      "modules/service/warranty-management",
+                      "modules/service/amc-contracts",
+                      "modules/service/service-reports"
+                    ]
+                  },
+                  {
+                    "group": "Service Setup",
+                    "pages": [
+                      "modules/service/masters"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Assets",
+                "icon": "briefcase",
                 "pages": [
                   "modules/assets/overview",
                   "modules/assets/register",
@@ -333,27 +392,79 @@
                 "icon": "users",
                 "pages": [
                   "modules/hr/overview",
-                  "modules/hr/hr-overview",
-                  "modules/hr/employees",
-                  "modules/hr/organisation",
-                  "modules/hr/employee-documents",
-                  "modules/hr/attendance",
-                  "modules/hr/tracking",
-                  "modules/hr/shifts",
-                  "modules/hr/leave-management",
-                  "modules/hr/payroll",
-                  "modules/hr/employee-expenses",
-                  "modules/hr/hr-reports"
+                  {
+                    "group": "People",
+                    "pages": [
+                      "modules/hr/hr-overview",
+                      "modules/hr/employees",
+                      "modules/hr/organisation",
+                      "modules/hr/employee-documents"
+                    ]
+                  },
+                  {
+                    "group": "Time & Attendance",
+                    "pages": [
+                      "modules/hr/attendance",
+                      "modules/hr/tracking",
+                      "modules/hr/shifts",
+                      "modules/hr/leave-management"
+                    ]
+                  },
+                  {
+                    "group": "Payroll",
+                    "pages": [
+                      "modules/hr/payroll",
+                      "modules/hr/employee-expenses",
+                      "modules/hr/hr-reports"
+                    ]
+                  }
                 ]
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "tab": "Included in every plan",
+        "icon": "gift",
+        "groups": [
           {
-            "group": "Talk, measure and ask",
+            "group": "Included in every plan",
             "pages": [
               {
-                "group": "Communications",
-                "icon": "comments",
+                "group": "Dashboard",
+                "icon": "gauge-high",
+                "pages": [
+                  "modules/dashboard/overview",
+                  "modules/dashboard/command-center",
+                  "modules/dashboard/business",
+                  "modules/dashboard/inventory",
+                  "modules/dashboard/delivery-desk",
+                  "modules/dashboard/dispatch",
+                  "modules/dashboard/pos",
+                  "modules/dashboard/service",
+                  "modules/dashboard/action-center",
+                  "modules/dashboard/business-health",
+                  "modules/dashboard/daily-brief",
+                  "modules/dashboard/tasks",
+                  "modules/dashboard/my-dashboard"
+                ]
+              },
+              {
+                "group": "AI assistant",
+                "icon": "sparkles",
+                "pages": [
+                  "modules/intelligence/overview",
+                  "modules/intelligence/workspace",
+                  "modules/intelligence/natural-language-reports",
+                  "modules/intelligence/forecasts",
+                  "modules/intelligence/kpi-explanations",
+                  "modules/intelligence/contextual-ai"
+                ]
+              },
+              {
+                "group": "WhatsApp & Communications",
+                "icon": "whatsapp",
                 "pages": [
                   "modules/communications/overview",
                   "modules/communications/whatsapp",
@@ -370,7 +481,7 @@
                 ]
               },
               {
-                "group": "Reports & Analytics",
+                "group": "Reports",
                 "icon": "chart-line",
                 "pages": [
                   "modules/reports/overview",
@@ -392,24 +503,21 @@
                 ]
               },
               {
-                "group": "Clikoz Intelligence",
-                "icon": "sparkles",
+                "group": "Integrations",
+                "icon": "plug",
                 "pages": [
-                  "modules/intelligence/overview",
-                  "modules/intelligence/workspace",
-                  "modules/intelligence/natural-language-reports",
-                  "modules/intelligence/forecasts",
-                  "modules/intelligence/kpi-explanations",
-                  "modules/intelligence/contextual-ai"
+                  "modules/integrations/overview",
+                  "modules/integrations/gst-api",
+                  "modules/integrations/pan-api",
+                  "modules/integrations/connections",
+                  "modules/integrations/logs",
+                  "modules/integrations/webhooks",
+                  "modules/integrations/outbound",
+                  "modules/integrations/sales-channels"
                 ]
-              }
-            ]
-          },
-          {
-            "group": "Set up and control",
-            "pages": [
+              },
               {
-                "group": "Masters & Configuration",
+                "group": "Masters",
                 "icon": "list-check",
                 "pages": [
                   "modules/masters/overview",
@@ -424,21 +532,7 @@
                 ]
               },
               {
-                "group": "Integrations & Compliance",
-                "icon": "plug",
-                "pages": [
-                  "modules/integrations/overview",
-                  "modules/integrations/gst-api",
-                  "modules/integrations/pan-api",
-                  "modules/integrations/connections",
-                  "modules/integrations/logs",
-                  "modules/integrations/webhooks",
-                  "modules/integrations/outbound",
-                  "modules/integrations/sales-channels"
-                ]
-              },
-              {
-                "group": "Administration & Access",
+                "group": "Administration",
                 "icon": "user-shield",
                 "pages": [
                   "modules/administration/overview",
@@ -471,7 +565,7 @@
                 ]
               },
               {
-                "group": "System Settings & Security",
+                "group": "System & Security",
                 "icon": "gear",
                 "pages": [
                   "modules/system/overview",
@@ -494,7 +588,13 @@
       "type": "button",
       "label": "Open Clikoz",
       "href": "https://clikoz.com"
-    }
+    },
+    "links": [
+      {
+        "label": "Pricing",
+        "href": "https://clikoz.com/pricing"
+      }
+    ]
   },
   "footer": {
     "socials": {

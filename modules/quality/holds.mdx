@@ -4,26 +4,54 @@ description: "Stock that failed is blocked. It cannot be issued, moved or dispat
 ---
 
 
+<Info>Part of **Trading** · Quality Management. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Stock that failed is blocked. It cannot be issued, moved or dispatched until a second person releases it, or it is scrapped or returned to the supplier.
 
-## In detail
+In short: Stock that failed inspection is held: it cannot be issued, transferred or dispatched until a second person releases it, or it is scrapped or returned to the supplier. Release goes through the approvals engine.
 
-Stock that failed inspection is held: it cannot be issued, transferred or dispatched until a second person releases it, or it is scrapped or returned to the supplier. Release goes through the approvals engine.
+## Why you need it
+
+Stock that failed is blocked: it cannot be issued, transferred or dispatched until a second person releases it, or it is scrapped or returned.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Quality Holds." />
+  <Step title="Review the held stock and the inspection." />
+  <Step title="Release it, scrap it or return it to the supplier." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Quality holds') · __('No quality holds')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Quality → Quality Holds
+**Menu:** Quality → Quality Holds
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Stock Overview. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Stock Overview. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **1 settings** for this feature in **Control Center → Quality Holds → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **1 settings**. Open them in **Control Center → Quality Holds → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Releasing held stock" icon="sliders">
+  <Accordion title="Releasing held stock (1)" icon="sliders">
     Stock that failed inspection cannot be issued, transferred or dispatched until a second person releases or disposes of it. With the Approvals feature on, the release is an approval request (Administration → Approvals); otherwise the person who releases must hold the release right and must not be the person who placed the hold.
 
     | Setting | What it does | Type | Starts as |
@@ -32,3 +60,20 @@ The company can choose **1 settings** for this feature in **Control Center → Q
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Quality Plans & Parameters" href="/modules/quality/plans">
+    A checklist per item or step: pass / fail checks, measurements with minimum and maximum, and notes. Used for checking incoming goods,…
+  </Card>
+  <Card title="Inspections (Incoming, In-Process, Final)" href="/modules/quality/inspections">
+    Check goods against the plan: a result for each check, photos, and a decision (accept, accept with deviation, reject). Inspections can…
+  </Card>
+  <Card title="Rejection & Non-Conformance" href="/modules/quality/ncr">
+    A report of what went wrong: cause, what to do with it (rework, scrap, return, use as is), who owns it, and closing it.
+  </Card>
+  <Card title="Quality Reports" href="/modules/quality/reports">
+    Pass rate by item, supplier and period, and which defects happen most often.
+  </Card>
+</CardGroup>

@@ -1,14 +1,38 @@
 ---
 title: "HR & People"
-description: "Your staff: who they are, when they work, leave, documents and pay."
+description: "Your people: departments, attendance, shifts, leave, documents, payroll and expense claims."
 icon: "users"
 sidebarTitle: "Overview"
+mode: "wide"
 ---
 
 
+<CardGroup cols={3}>
+  <Card title="11 features" icon="puzzle-piece">Each one can be switched on or off.</Card>
+  <Card title="21 settings" icon="sliders">Shape it to your way of working, no code.</Card>
+  <Card title="Any device" icon="mobile-screen">Computer, tablet or phone.</Card>
+</CardGroup>
+
+## What it does for you
+
+<CardGroup cols={2}>
+  <Card title="HR home" icon="circle-check">
+    Headcount, who is in, who is on leave, what is waiting.
+  </Card>
+  <Card title="Attendance" icon="circle-check">
+    Day start and end with location, from web and mobile.
+  </Card>
+  <Card title="Leave" icon="circle-check">
+    Types, balances, requests and approval.
+  </Card>
+  <Card title="Payroll" icon="circle-check">
+    Salary structures and monthly pay runs with PF, ESI, PT and TDS.
+  </Card>
+</CardGroup>
+
 <Info>**Who uses it:** HR managers, team leads (who approve leave) and every employee (self-service).</Info>
 
-## How it works
+## How it works, from start to finish
 
 <Steps>
   <Step title="Set up departments, designations and shifts, and add employees with their…">
@@ -25,24 +49,38 @@ sidebarTitle: "Overview"
   <Step title="Employees claim expenses with receipts for approval and reimbursement" />
 </Steps>
 
-## Features
+## Words you will see
 
-This module has **11 features**. Each one can be switched on or off in the Control Center.
+| Word | What it means |
+|---|---|
+| **Shift** | Working hours with a grace time and working days. |
+| **Leave balance** | Days of a leave type still available. |
+| **Pay run** | The monthly salary calculation for everyone. |
+
+## What's included
 
 ### People
 
 <CardGroup cols={2}>
   <Card title="HR Overview" href="/modules/hr/hr-overview">
-    The HR home page: headcount, who is in today, who is on leave, leave waiting for a decision, documents about to expire, and a directory of every…
+    The HR home page: headcount, who is in today, who is on leave, leave waiting for a decision, documents about to expire, and a directory…
+
+    **Comes switched on**
   </Card>
   <Card title="Sales Ladder Staff Screens" href="/modules/hr/employees">
     Older per-type staff screens, only for companies moved from that earlier setup. Everyone else uses User Management.
+
+    **Optional**
   </Card>
   <Card title="Departments & Designations" href="/modules/hr/organisation">
     Your organisation structure (Sales, Accounts …; Manager, Executive …).
+
+    **Comes switched on**
   </Card>
   <Card title="Employee Documents" href="/modules/hr/employee-documents">
     ID and address proofs, contracts and certificates per employee, kept privately with expiry reminders.
+
+    **Comes switched on**
   </Card>
 </CardGroup>
 
@@ -51,15 +89,23 @@ This module has **11 features**. Each one can be switched on or off in the Contr
 <CardGroup cols={2}>
   <Card title="Attendance" href="/modules/hr/attendance">
     Staff press "Start day" and "End day" from the web or phone. Their location is recorded.
+
+    **Comes switched on · 6 settings**
   </Card>
   <Card title="Field Location Tracking" href="/modules/hr/tracking">
     Where field staff are now and where they have been, on a map.
+
+    **Optional**
   </Card>
   <Card title="Shifts" href="/modules/hr/shifts">
     Define shifts (start, end, grace time, working days) and give people a shift. A late-arrival report compares attendance with it.
+
+    **Comes switched on**
   </Card>
   <Card title="Leave Management" href="/modules/hr/leave-management">
     Leave types with yearly days, balances, requests and approval by the manager or HR. People on leave are skipped when work is shared out.
+
+    **Comes switched on · 4 settings**
   </Card>
 </CardGroup>
 
@@ -67,12 +113,34 @@ This module has **11 features**. Each one can be switched on or off in the Contr
 
 <CardGroup cols={2}>
   <Card title="Payroll" href="/modules/hr/payroll">
-    India payroll: salary structures and a monthly pay run with PF, ESI, professional tax and TDS, minus unpaid leave. A second person approves it and…
+    India payroll: salary structures and a monthly pay run with PF, ESI, professional tax and TDS, minus unpaid leave. A second person…
+
+    **Comes switched on · 8 settings**
   </Card>
   <Card title="Employee Expenses" href="/modules/hr/employee-expenses">
-    Employees claim what they spent, with a receipt. Their manager or HR approves (never their own claim), it goes to the books and it is paid back.
+    Employees claim what they spent, with a receipt. Their manager or HR approves (never their own claim), it goes to the books and it is…
+
+    **Comes switched on · 3 settings**
   </Card>
   <Card title="HR Reports · shortcut" href="/modules/hr/hr-reports">
     Leave balances and requests, shift roster, late arrivals and document expiry in the Reports Centre, with filters and export.
+
+    **Comes switched on**
   </Card>
 </CardGroup>
+
+## Works together with
+
+- **Finance & Accounts**: payroll posts a salary journal
+- **Assets & Maintenance**: assets given to employees
+
+## Questions people ask
+
+<AccordionGroup>
+  <Accordion title="Who approves leave?">
+    The reporting manager or HR.
+  </Accordion>
+  <Accordion title="Can I approve my own claim?">
+    No, never (admins excepted).
+  </Accordion>
+</AccordionGroup>

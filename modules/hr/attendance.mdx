@@ -4,24 +4,52 @@ description: "Staff press 'Start day' and 'End day' from the web or phone. Their
 ---
 
 
+<Info>Part of **HR** · Time & Attendance. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Staff press "Start day" and "End day" from the web or phone. Their location is recorded.
 
-## In detail
+In short: Day start / day end with geo-location from web and mobile.
 
-Day start / day end with geo-location from web and mobile.
+## Why you need it
+
+Day start and day end with location, from the web or phone.
+
+## How to use it
+
+<Steps>
+  <Step title="Press Start day in the header." />
+  <Step title="Press End day when you leave." />
+  <Step title="HR sees attendance by day." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Days worked')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** HR & People → Attendance
+**Menu:** HR & People → Attendance
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
 ## Settings
 
-The company can choose **6 settings** for this feature in **Control Center → Attendance → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **6 settings**. Open them in **Control Center → Attendance → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Breaks" icon="sliders">
+  <Accordion title="Breaks (2)" icon="sliders">
     People can take a break during the day; someone on a break is not given new orders.
 
     | Setting | What it does | Type | Starts as |
@@ -30,15 +58,29 @@ The company can choose **6 settings** for this feature in **Control Center → A
     | **Break reasons** | Separated by commas. | Text | Lunch, Tea, Personal |
 
   </Accordion>
-  <Accordion title="Day-start photo" icon="sliders">
+  <Accordion title="Day-start photo (4)" icon="sliders">
     A photo taken when the day is started, visible only to managers who can see the attendance.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Ask for a photo at Start Day** | — | On / off | Off |
-    | **Also ask for a photo at End Day** | *Shown only when* *Ask for a photo at Start Day* is On | On / off | Off |
+    | **Ask for a photo at Start Day** | Switch on to use *ask for a photo at Start Day*; switch off and it is not used. | On / off | Off |
+    | **Also ask for a photo at End Day** | Switch on to use *also ask for a photo at End Day*; switch off and it is not used.<br />*Shown only when* *Ask for a photo at Start Day* is On | On / off | Off |
     | **How the photo is taken** | Live camera needs the browser to allow the camera (a secure address). On a phone, "choose a file" opens the front camera.<br />**Choices:** Live camera only: a face photo taken now, no uploads · Camera, or choose a file<br />*Shown only when* *Ask for a photo at Start Day* is On | Pick one | Camera, or choose a file |
     | **Photo is required** | The day cannot be started (or ended, when asked) without one.<br />*Shown only when* *Ask for a photo at Start Day* is On | On / off | Off |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Field Location Tracking" href="/modules/hr/tracking">
+    Where field staff are now and where they have been, on a map.
+  </Card>
+  <Card title="Shifts" href="/modules/hr/shifts">
+    Define shifts (start, end, grace time, working days) and give people a shift. A late-arrival report compares attendance with it.
+  </Card>
+  <Card title="Leave Management" href="/modules/hr/leave-management">
+    Leave types with yearly days, balances, requests and approval by the manager or HR. People on leave are skipped when work is shared out.
+  </Card>
+</CardGroup>

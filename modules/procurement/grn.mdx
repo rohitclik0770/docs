@@ -4,18 +4,58 @@ description: "Record goods as they arrive against a PO. Stock goes up, and a reg
 ---
 
 
+<Info>Part of **Trading** · Purchasing. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Record goods as they arrive against a PO. Stock goes up, and a register of receipts is kept.
 
-## In detail
+In short: Receive stock against purchase orders and keep the MRN register.
 
-Receive stock against purchase orders and keep the MRN register.
+## Why you need it
+
+When goods arrive, the store records exactly what came. The Goods Receipt Note puts the stock in and is the proof for the supplier's bill.
+
+## How to use it
+
+<Steps>
+  <Step title="Open the PO and click Receive (or open Goods Receipt Notes)." />
+  <Step title="Enter the quantity received for each line, and batch or serial numbers if tracked." />
+  <Step title="Save. Stock goes up in the chosen warehouse." />
+  <Step title="The register (MRN) lists every receipt." />
+</Steps>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Procurement → Receive Stock, MRN Register, MRN Product-wise
+**Menu:** Procurement → Receive Stock, MRN Register, MRN Product-wise
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Purchase Orders. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Purchase Orders. These are switched on with it in the Control Center.</Note>
+
+## Settings
 
 <Check>Nothing to set up: switch it on and it is ready to use.</Check>
+
+## Good to know
+
+<Tip>If Quality is on, received goods can wait for inspection before they are available.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Suppliers" href="/modules/procurement/suppliers">
+    Your list of suppliers, with spreadsheet import and the items each one supplies.
+  </Card>
+  <Card title="Supplier Items" href="/modules/procurement/supplier-items">
+    Which products each supplier sells. A purchase order then offers only that supplier's items.
+  </Card>
+  <Card title="Supplier Portal" href="/modules/procurement/supplier-portal">
+    Suppliers sign in to see your purchase orders, accept or reject them, and upload their invoice. The upload arrives as a draft bill that…
+  </Card>
+  <Card title="Purchase Orders" href="/modules/procurement/purchase-orders">
+    The official order to a supplier: raise it, get it approved and follow what has arrived, in part or in full.
+  </Card>
+</CardGroup>

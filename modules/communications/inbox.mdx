@@ -4,42 +4,86 @@ description: "One shared inbox for customer WhatsApp chats, matched to customers
 ---
 
 
+<Info>Part of **WhatsApp & Communications** · Channels. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 One shared inbox for customer WhatsApp chats, matched to customers and leads, with unread counts and replies.
 
-## In detail
+In short: A shared inbox for customer chats: messages from the connected WhatsApp provider, matched to customers and leads, with unread counts, replies inside the 24-hour window, approved templates outside it, and private media.
 
-A shared inbox for customer chats: messages from the connected WhatsApp provider, matched to customers and leads, with unread counts, replies inside the 24-hour window, approved templates outside it, and private media.
+## Why you need it
+
+One shared inbox for customer chats, matched to customers and leads.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Inbox." />
+  <Step title="Reply, assign or tag a chat." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('WhatsApp') · __('Choose a chat')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Communications → Inbox
+**Menu:** Communications → Inbox
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Customers. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Customers. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **5 settings** for this feature in **Control Center → Communication Inbox → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **5 settings**. Open them in **Control Center → Communication Inbox → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Replies" icon="sliders">
+  <Accordion title="Replies (3)" icon="sliders">
     A provider allows free-text replies only for a limited time after the customer last wrote. Later, an approved template message is needed.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Reply window (hours)** | Text and media replies are allowed this long after the customer's last message.<br />**Allowed:** at least 1 | Number | 24 |
-    | **Give new conversations to** | **Choices:** Nobody (managers hand them out) · Staff with the reply right, in turn | Pick one | Nobody (managers hand them out) |
+    | **Give new conversations to** | Choose how *give new conversations to* works for your company.<br />**Choices:** Nobody (managers hand them out) · Staff with the reply right, in turn | Pick one | Nobody (managers hand them out) |
     | **Tell the assigned person about new messages** | Shown as an alert in the Inbox and as a header notification. | On / off | On |
 
   </Accordion>
-  <Accordion title="Media" icon="sliders">
+  <Accordion title="Media (2)" icon="sliders">
     Pictures, videos, audio and documents are checked and kept privately; they open only through a signed, expiring link for people who may see the conversation.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Largest file (MB)** | **Allowed:** 1 to 50 | Number | 10 |
-    | **Allowed media** | **Choices:** Images · Videos · Audio · Documents (PDF, Office, text) | Pick several | Images, Videos, Audio, Documents (PDF, Office, text) |
+    | **Largest file (MB)** | The number Clikoz uses for *largest file (MB)*.<br />**Allowed:** 1 to 50 | Number | 10 |
+    | **Allowed media** | Tick every option that applies for *allowed media*.<br />**Choices:** Images · Videos · Audio · Documents (PDF, Office, text) | Pick several | Images, Videos, Audio, Documents (PDF, Office, text) |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="WhatsApp" href="/modules/communications/whatsapp">
+    Send approved WhatsApp templates to customers through your connected provider.
+  </Card>
+  <Card title="Email" href="/modules/communications/email">
+    Send e-mails written from templates through your company's mail setup.
+  </Card>
+  <Card title="SMS" href="/modules/communications/sms">
+    Send text messages through your SMS gateway, with the DLT template ids Indian law asks for.
+  </Card>
+  <Card title="Voice Notifications" href="/modules/communications/voice">
+    Automated calls that read a message aloud, through a voice provider you connect.
+  </Card>
+</CardGroup>

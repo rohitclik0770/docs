@@ -4,29 +4,61 @@ description: "Prepare an enquiry to suppliers from what is needed. Making it sen
 ---
 
 
+<Info>Part of **Trading** · Purchase Planning. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Prepare an enquiry to suppliers from what is needed. Making it sends nothing and buys nothing.
 
-## In detail
+In short: Prepare a supplier enquiry from item requirements; issuing it never sends a message, creates an order, moves stock or posts money.
 
-Prepare a supplier enquiry from item requirements; issuing it never sends a message, creates an order, moves stock or posts money.
+## Why you need it
+
+Before ordering, you often ask suppliers what they can offer. An enquiry collects the items you need into one document you can send to several suppliers.
+
+## How to use it
+
+<Steps>
+  <Step title="Create an enquiry from item requirements or by hand." />
+  <Step title="Choose the suppliers." />
+  <Step title="Issue it and share it with them yourself." />
+  <Step title="Record their answers as supplier quotations." />
+</Steps>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Procurement → Purchase Enquiries
+**Menu:** Procurement → Purchase Enquiries
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Suppliers. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Suppliers. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **1 settings** for this feature in **Control Center → Purchase Enquiries → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **1 settings**. Open them in **Control Center → Purchase Enquiries → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Numbering" icon="sliders">
+  <Accordion title="Numbering (1)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Purchase enquiry prefix** | The purchase enquiry number starts with this text. | Text | PE- |
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>Issuing an enquiry sends no message by itself and creates no order.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Purchase Requirements" href="/modules/procurement/purchase-requests">
+    Any team, such as production, asks the purchase team for items by a date. Purchase then raises an order or says no with a reason. A…
+  </Card>
+  <Card title="Requests for Quotation (RFQ)" href="/modules/procurement/rfqs">
+    Ask several suppliers for prices, record their offers, compare them and choose the winner, with a separate approval.
+  </Card>
+</CardGroup>

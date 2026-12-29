@@ -4,16 +4,62 @@ description: "Tell your other software when something happens here (quote accept
 ---
 
 
+<Info>Part of **Integrations** · Platform. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Tell your other software when something happens here (quote accepted, invoice issued, payment received, order shipped, lead created). API keys let other software read your data, with limits.
 
-## In detail
+In short: Tell your other systems when a quotation is accepted, an invoice is issued, a payment arrives, an order ships or a lead is created: signed, retried and logged. Read-only API keys with scopes, limits and a usage log.
 
-Tell your other systems when a quotation is accepted, an invoice is issued, a payment arrives, an order ships or a lead is created: signed, retried and logged. Read-only API keys with scopes, limits and a usage log.
+## Why you need it
+
+Tell your other systems when something happens, and give them API keys.
+
+## How to use it
+
+<Steps>
+  <Step title="Add a webhook URL and choose events." />
+  <Step title="Create an API key." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Outbound webhooks') · __('No endpoints yet') · __('Delivery log') · __('Nothing sent yet') · __('API keys') · __('No API keys yet') · __('Recent calls') · __('No calls yet')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Integrations & Compliance → Outbound Webhooks, API Keys
+**Menu:** Integrations & Compliance → Outbound Webhooks, API Keys
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
+## Settings
+
 <Check>Nothing to set up: switch it on and it is ready to use.</Check>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Connections" href="/modules/integrations/connections">
+    Connect couriers, payment gateways, messaging providers and online stores. Passwords and keys are stored encrypted and shown masked.
+  </Card>
+  <Card title="Integration Logs" href="/modules/integrations/logs">
+    Every call to and from a connected service, with secrets hidden. Old entries are removed after a set period.
+  </Card>
+  <Card title="Webhook Inbox & Retries" href="/modules/integrations/webhooks">
+    Messages that outside services send to Clikoz (for example "payment received") are checked, stored and processed in the background.…
+  </Card>
+  <Card title="Sales Channels" href="/modules/integrations/sales-channels">
+    Connect Shopify stores and websites that send orders, customers and abandoned carts. Clikoz stays the master of stock and can send stock…
+  </Card>
+</CardGroup>

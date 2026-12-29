@@ -4,26 +4,54 @@ description: "Connect Shopify stores and websites that send orders, customers an
 ---
 
 
+<Info>Part of **Integrations** · Platform. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Connect Shopify stores and websites that send orders, customers and abandoned carts. Clikoz stays the master of stock and can send stock and prices back to the store.
 
-## In detail
+In short: Shopify stores and websites that send orders, customers and abandoned checkouts; Clikoz stays the stock master and can push stock and prices back.
 
-Shopify stores and websites that send orders, customers and abandoned checkouts; Clikoz stays the stock master and can push stock and prices back.
+## Why you need it
+
+Shopify stores and websites send orders and customers in; Clikoz stays the stock master.
+
+## How to use it
+
+<Steps>
+  <Step title="Add a channel." />
+  <Step title="Connect it." />
+  <Step title="Orders arrive in the order book." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Sales Channels') · __('No channels yet') · __('Channel orders') · __('No channel orders here') · __('Abandoned checkouts') · __('No abandoned checkouts') · __('Stock differences') · __('No differences') · __('Sync log') · __('Nothing synced yet')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Integrations & Compliance → Sales Channels, Channel Orders, Abandoned Checkouts, Stock Differences, Sync Log
+**Menu:** Integrations & Compliance → Sales Channels, Channel Orders, Abandoned Checkouts, Stock Differences, Sync Log
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Connections, Sales Orders. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Connections, Sales Orders. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **8 settings** for this feature in **Control Center → Sales Channels → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **8 settings**. Open them in **Control Center → Sales Channels → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Web orders" icon="sliders">
+  <Accordion title="Web orders (4)" icon="sliders">
     What happens to orders that arrive from a Shopify store or a website.
 
     | Setting | What it does | Type | Starts as |
@@ -34,7 +62,7 @@ The company can choose **8 settings** for this feature in **Control Center → S
     | **Shopify Admin API version** | Used when Clikoz calls the store (prices, stock, locations, catalogue). | Text | 2024-10 |
 
   </Accordion>
-  <Accordion title="Stock" icon="sliders">
+  <Accordion title="Stock (1)" icon="sliders">
     Clikoz is the stock master. A store's own stock changes are never written to Clikoz.
 
     | Setting | What it does | Type | Starts as |
@@ -42,7 +70,7 @@ The company can choose **8 settings** for this feature in **Control Center → S
     | **Stock between Clikoz and the store** | Pushing replaces the quantity shown on the store for every mapped product of a channel whose stock policy is "Clikoz pushes stock levels". Leave on "Log only" unless Clikoz is the only place stock is managed.<br />**Choices:** Log only: show the store's stock next to ours as a difference (recommended) · Push Clikoz available stock to the store (overwrites the stock the store shows) | Pick one | Log only: show the store's stock next to ours as a difference (recommended) |
 
   </Accordion>
-  <Accordion title="Products and customers" icon="sliders">
+  <Accordion title="Products and customers (3)" icon="sliders">
     How "Sync products" brings the store's catalogue in. One product per variant; stock is never touched.
 
     | Setting | What it does | Type | Starts as |
@@ -53,3 +81,20 @@ The company can choose **8 settings** for this feature in **Control Center → S
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Connections" href="/modules/integrations/connections">
+    Connect couriers, payment gateways, messaging providers and online stores. Passwords and keys are stored encrypted and shown masked.
+  </Card>
+  <Card title="Integration Logs" href="/modules/integrations/logs">
+    Every call to and from a connected service, with secrets hidden. Old entries are removed after a set period.
+  </Card>
+  <Card title="Webhook Inbox & Retries" href="/modules/integrations/webhooks">
+    Messages that outside services send to Clikoz (for example "payment received") are checked, stored and processed in the background.…
+  </Card>
+  <Card title="Outbound Webhooks & API Keys" href="/modules/integrations/outbound">
+    Tell your other software when something happens here (quote accepted, invoice issued, payment received, order shipped, lead created).…
+  </Card>
+</CardGroup>

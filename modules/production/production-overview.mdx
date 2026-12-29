@@ -4,18 +4,52 @@ description: "Running and late orders with their progress, and the last 30 days 
 ---
 
 
+<Info>Part of **Assembly** · Common. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Running and late orders with their progress, and the last 30 days of output and rejects.
 
-## In detail
+In short: Running and late orders with their progress, and the last 30 days of output, rejects and reject rate. Read only.
 
-Running and late orders with their progress, and the last 30 days of output, rejects and reject rate. Read only.
+## Why you need it
+
+One page for the production head: running and late orders with progress, and the last 30 days of output and reject rate.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Production Overview." />
+  <Step title="Open late orders first." />
+</Steps>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Production → Production Overview
+**Menu:** Production → Production Overview
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Work Orders. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Work Orders. These are switched on with it in the Control Center.</Note>
+
+## Settings
 
 <Check>Nothing to set up: switch it on and it is ready to use.</Check>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Bill of Materials (BOM)" href="/modules/production/bom">
+    The list of stock items a sold product is made of, shipped together with the sale. Can be imported from a spreadsheet.
+  </Card>
+  <Card title="Production BOMs" href="/modules/production/production-boms">
+    The "recipe" for making one unit (or a batch) of an item: which components and how much. Kept as versions (draft, active, archived), so…
+  </Card>
+  <Card title="Material Requirements" href="/modules/production/material-requirements">
+    Components still to issue for open orders against stock and open purchase orders.
+  </Card>
+  <Card title="Material Issue & Return" href="/modules/production/material-issue-return">
+    Material issued to production orders and returned to the store.
+  </Card>
+</CardGroup>

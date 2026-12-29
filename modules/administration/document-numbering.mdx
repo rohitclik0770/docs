@@ -4,36 +4,73 @@ description: "The number format for orders, purchase orders, challans and dispat
 ---
 
 
-<Tip>This feature is **always on**.</Tip>
+<Info>Part of **Administration** · Company. **Always on.**</Info>
 
 ## What it is
 
 The number format for orders, purchase orders, challans and dispatch notes (prefix, financial year, running number), for example `SO/26-27/0001`.
 
-## In detail
+In short: Number formats for sales orders, purchase orders, stock challans and dispatch notes — prefixes, financial year, date and time parts, running number.
 
-Number formats for sales orders, purchase orders, stock challans and dispatch notes — prefixes, financial year, date and time parts, running number.
+## Why you need it
+
+Number formats for orders, POs, challans and dispatch notes.
+
+## How to use it
+
+<Steps>
+  <Step title="Choose prefix, year and sequence for each document." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  SO/25-26/0001
+</Card>
+
+## Where to find it
+
+<Info>
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
+</Info>
 
 ## Settings
 
-The company can choose **10 settings** for this feature in **Control Center → Document Numbering → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **10 settings**. Open them in **Control Center → Document Numbering → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Document numbers" icon="sliders">
+  <Accordion title="Document numbers (10)" icon="sliders">
     How new documents are numbered. Existing documents keep their numbers; a new format continues after the highest number already used.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Sales orders** | Tokens: &#123;FY&#125; 26-27 · &#123;YYYY&#125; · &#123;YY&#125; · &#123;MM&#125; · &#123;DD&#125; · &#123;HH&#125; · &#123;MI&#125; · &#123;SS&#125; · &#123;SEQ&#125; running number (restarts each financial year). | Text | SO/&#123;FY&#125;/&#123;SEQ&#125; |
-    | **Purchase orders** | — | Text | PO/&#123;FY&#125;/&#123;SEQ&#125; |
-    | **Stock transfers** | — | Text | TRF/&#123;FY&#125;/&#123;SEQ&#125; |
-    | **Direct outwards** | — | Text | DO/&#123;FY&#125;/&#123;SEQ&#125; |
-    | **Sample issues** | — | Text | SMP/&#123;FY&#125;/&#123;SEQ&#125; |
-    | **Dispatch notes** | — | Text | DN/&#123;FY&#125;/&#123;SEQ&#125; |
-    | **Assembly orders** | — | Text | AO/&#123;FY&#125;/&#123;SEQ&#125; |
-    | **Production entries** | — | Text | PE/&#123;FY&#125;/&#123;SEQ&#125; |
-    | **Work orders** | — | Text | WO/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Purchase orders** | The text to use for *purchase orders*; leave blank to keep the standard. | Text | PO/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Stock transfers** | The text to use for *stock transfers*; leave blank to keep the standard. | Text | TRF/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Direct outwards** | The text to use for *direct outwards*; leave blank to keep the standard. | Text | DO/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Sample issues** | The text to use for *sample issues*; leave blank to keep the standard. | Text | SMP/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Dispatch notes** | The text to use for *dispatch notes*; leave blank to keep the standard. | Text | DN/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Assembly orders** | The text to use for *assembly orders*; leave blank to keep the standard. | Text | AO/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Production entries** | The text to use for *production entries*; leave blank to keep the standard. | Text | PE/&#123;FY&#125;/&#123;SEQ&#125; |
+    | **Work orders** | The text to use for *work orders*; leave blank to keep the standard. | Text | WO/&#123;FY&#125;/&#123;SEQ&#125; |
     | **Digits in the running number** | 3 gives 001, 002 …; 1 gives 1, 2 …<br />**Allowed:** 1 to 8 | Number | 3 |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Company Settings" href="/modules/administration/company-settings">
+    Company profile, logo, GST number, invoice numbering and terms.
+  </Card>
+  <Card title="Appearance" href="/modules/administration/appearance">
+    Brand colour, font, corner style, spacing and table style for every screen.
+  </Card>
+  <Card title="Regional Settings" href="/modules/administration/regional">
+    Country, currency, how numbers are written (lakh / crore or million), time zone, date format and financial year. It decides how every…
+  </Card>
+  <Card title="Comments & Files on Records" href="/modules/administration/record-activity">
+    Comments with @mentions, private files, related documents and a timeline on a quote, invoice or customer. Only people who can open the…
+  </Card>
+</CardGroup>

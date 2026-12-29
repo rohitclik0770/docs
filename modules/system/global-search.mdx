@@ -4,39 +4,72 @@ description: "The search box finds customers, leads, quotes, orders, invoices, p
 ---
 
 
+<Info>Part of **System & Security** · System. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 The search box finds customers, leads, quotes, orders, invoices, purchase orders, products and screens, only among what you are allowed to open.
 
-## In detail
+In short: The header search finds records — customers, leads, quotations, orders, invoices, purchase orders and products — as well as screens, within what each user may open.
 
-The header search finds records — customers, leads, quotations, orders, invoices, purchase orders and products — as well as screens, within what each user may open.
+## Why you need it
+
+Find customers, leads, quotations, orders, invoices, POs, products and screens from the header.
+
+## How to use it
+
+<Steps>
+  <Step title="Press Ctrl+K and type." />
+</Steps>
+
+## Where to find it
+
+<Info>
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
+</Info>
 
 ## Settings
 
-The company can choose **10 settings** for this feature in **Control Center → Global Search → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **10 settings**. Open them in **Control Center → Global Search → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="What the header search finds" icon="sliders">
+  <Accordion title="What the header search finds (8)" icon="sliders">
     Screens are always searchable; these record types are searched as well.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Customers and partners (name, company, mobile, e-mail, GSTIN, code)** | — | On / off | On |
-    | **Leads (number, contact, mobile, requirement)** | — | On / off | On |
-    | **Quotations and proforma invoices (number, customer)** | — | On / off | On |
-    | **Sales orders (number, customer)** | — | On / off | On |
-    | **Invoices (invoice / challan number, customer)** | — | On / off | On |
-    | **Purchase orders (number, supplier)** | — | On / off | On |
-    | **Products (name, barcode, HSN)** | — | On / off | On |
-    | **Serial numbers (needs Batch & Serial Tracking)** | — | On / off | On |
+    | **Customers and partners (name, company, mobile, e-mail, GSTIN, code)** | Switch on to use *customers and partners (name, company, mobile, e-mail, GSTIN, code)*; switch off and it is not used. | On / off | On |
+    | **Leads (number, contact, mobile, requirement)** | Switch on to use *leads (number, contact, mobile, requirement)*; switch off and it is not used. | On / off | On |
+    | **Quotations and proforma invoices (number, customer)** | Switch on to use *quotations and proforma invoices (number, customer)*; switch off and it is not used. | On / off | On |
+    | **Sales orders (number, customer)** | Switch on to use *sales orders (number, customer)*; switch off and it is not used. | On / off | On |
+    | **Invoices (invoice / challan number, customer)** | Switch on to use *invoices (invoice / challan number, customer)*; switch off and it is not used. | On / off | On |
+    | **Purchase orders (number, supplier)** | Switch on to use *purchase orders (number, supplier)*; switch off and it is not used. | On / off | On |
+    | **Products (name, barcode, HSN)** | Switch on to use *products (name, barcode, HSN)*; switch off and it is not used. | On / off | On |
+    | **Serial numbers (needs Batch & Serial Tracking)** | Switch on to use *serial numbers (needs Batch & Serial Tracking)*; switch off and it is not used. | On / off | On |
 
   </Accordion>
-  <Accordion title="Behaviour" icon="sliders">
+  <Accordion title="Behaviour (2)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Search records from (characters typed)** | **Allowed:** 1 to 6 | Number | 2 |
-    | **Results per record type** | **Allowed:** 1 to 20 | Number | 5 |
+    | **Search records from (characters typed)** | The number Clikoz uses for *search records from (characters typed)*.<br />**Allowed:** 1 to 6 | Number | 2 |
+    | **Results per record type** | The number Clikoz uses for *results per record type*.<br />**Allowed:** 1 to 20 | Number | 5 |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="User Guide" href="/modules/system/user-guide">
+    The Help Centre, built from your own Control Center, so you see help only for what your company uses. It has buttons to every screen,…
+  </Card>
+  <Card title="Custom Fields & Forms" href="/modules/system/custom-fields">
+    One place to add your own fields and arrange the forms for customers, products, leads, suppliers, quotes, orders, invoices, bills,…
+  </Card>
+  <Card title="Security Policies" href="/modules/system/security-policies">
+    Password rules (special character, no common passwords, expiry, no reuse), two-step sign-in, allowed networks, and single sign-on.
+  </Card>
+  <Card title="Session Settings" href="/modules/system/session-settings">
+    Sign staff out after a period of inactivity or after a maximum time. A user can be signed in on only one device at a time.
+  </Card>
+</CardGroup>

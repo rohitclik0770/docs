@@ -4,26 +4,61 @@ description: "Change an order without losing the old one. The system keeps each 
 ---
 
 
+<Info>Part of **Sales** · Sales Documents. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Change an order without losing the old one. The system keeps each version. If the new total is lower than what was already collected, it records a refund due. Discount and price limits can need a manager's approval.
 
-## In detail
+In short: Create orders from a call and edit them as revisions: the old version is kept, open payment links expire and a refund due is recorded when the new total is lower than what was collected. Discount and price limits with approval by people who hold the approve-discount right, and order-value slab discounts. No edit once the order is with the courier.
 
-Create orders from a call and edit them as revisions: the old version is kept, open payment links expire and a refund due is recorded when the new total is lower than what was collected. Discount and price limits with approval by people who hold the approve-discount right, and order-value slab discounts. No edit once the order is with the courier.
+## Why you need it
+
+Customers change their minds: a different size, fewer pieces, a new price. Editing the order in place would lose what was agreed before. Revisions keep every version and handle money safely.
+
+## How to use it
+
+<Steps>
+  <Step title="Open the order and click Edit (or create it from a call)." />
+  <Step title="Change lines or prices and save: a new revision is created." />
+  <Step title="Any open payment link for the old amount expires." />
+  <Step title="If the new total is below what was paid, a refund due is recorded." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  Revision 2 lowers the order from ₹12,000 to ₹10,500 after a discount; ₹1,500 is recorded as a refund due.
+</Card>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Discount approvals') · __('Nothing waiting')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Customers & Sales → Discount approvals
+**Menu:** Customers & Sales → Discount approvals
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Sales Orders, Order Outcomes & Timeline. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Sales Orders, Order Outcomes & Timeline. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **4 settings** for this feature in **Control Center → Order Edit & Price Control → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **4 settings**. Open them in **Control Center → Order Edit & Price Control → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Discount and price limits" icon="sliders">
+  <Accordion title="Discount and price limits (2)" icon="sliders">
     Beyond these an order line needs approval from someone who holds the "Approve order discounts" right (separate from the right to edit).
 
     | Setting | What it does | Type | Starts as |
@@ -32,7 +67,7 @@ The company can choose **4 settings** for this feature in **Control Center → O
     | **Allow a unit price below the customer's list price** | Off: a price below the list price needs approval. | On / off | Off |
 
   </Accordion>
-  <Accordion title="Order-value discounts" icon="sliders">
+  <Accordion title="Order-value discounts (1)" icon="sliders">
     A discount on the whole order that depends on its value (after line discounts, before tax).
 
     | Setting | What it does | Type | Starts as |
@@ -40,12 +75,29 @@ The company can choose **4 settings** for this feature in **Control Center → O
     | **Discount by order value** | Pairs of "order value from : discount %". Example: 0:5, 4000:8 gives 5 % below 4,000 and 8 % from 4,000. Leave empty for none. | Text | Blank |
 
   </Accordion>
-  <Accordion title="Editing an order" icon="sliders">
+  <Accordion title="Editing an order (1)" icon="sliders">
     An edit makes a new revision; the old one is kept. Not possible once the order is with the courier or a challan exists.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **A reason is required for every edit** | — | On / off | On |
+    | **A reason is required for every edit** | Switch on to use *a reason is required for every edit*; switch off and it is not used. | On / off | On |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Quotations" href="/modules/sales/quotations">
+    Make a price offer for a customer. Totals, tax and discounts work themselves out as you type; you print or e-mail it, and later turn it…
+  </Card>
+  <Card title="Specification Sheet" href="/modules/sales/quote-spec-sheet">
+    For technical sales: add your own sections of technical details (such as size, power, options) and a scope of work that shows what you…
+  </Card>
+  <Card title="Quotation Costing" href="/modules/sales/quote-costing">
+    An internal sheet, never shown to the customer. It adds up parts at purchase price, labour, transport and overheads, then shows your…
+  </Card>
+  <Card title="Proforma Invoices" href="/modules/sales/proforma">
+    A "price confirmation" document that a customer often needs before paying an advance. You make it from a quotation and track the PIs…
+  </Card>
+</CardGroup>

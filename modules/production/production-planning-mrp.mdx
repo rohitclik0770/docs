@@ -4,18 +4,65 @@ description: "For all open orders: material still to issue, what is in stock, wh
 ---
 
 
+<Info>Part of **Manufacturing** · Manufacturing. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 For all open orders: material still to issue, what is in stock, what is on order and what is short.
 
-## In detail
+In short: Material requirements of all open orders: still to issue, in stock, on purchase orders and short.
 
-Material requirements of all open orders: still to issue, in stock, on purchase orders and short.
+## Why you need it
+
+Material planning for all open orders together: what is still to issue, in stock, on purchase orders and short.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Production Planning / MRP." />
+  <Step title="Read the shortage column." />
+  <Step title="Raise purchase requirements for what is short." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Material requirements')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Production → Production Planning / MRP
+**Menu:** Production → Production Planning / MRP
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Production BOMs. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Production BOMs. These are switched on with it in the Control Center.</Note>
+
+## Settings
 
 <Check>Nothing to set up: switch it on and it is ready to use.</Check>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Capacity Planning" href="/modules/production/capacity-planning">
+    Hours of work still to do against the hours each machine or line can give, with shifts, working days and holidays. The system proposes…
+  </Card>
+  <Card title="Rework Orders" href="/modules/production/rework-orders">
+    Units that failed a check go to a small rework order with its own steps and cost, then return to the main line.
+  </Card>
+  <Card title="Routing & Work Centers" href="/modules/production/routing-work-centers">
+    Work centers are machines, lines or manual cells, each with hours, cost per hour and breakdowns. A routing is the order of steps, kept…
+  </Card>
+  <Card title="Work Orders" href="/modules/production/work-orders">
+    Make products from a recipe and its steps: progress per step, material issue, output (including by-products), work in progress and the…
+  </Card>
+</CardGroup>

@@ -4,26 +4,54 @@ description: "GSTR-1 data, the GSTR-3B working sheet, input-credit, purchase and
 ---
 
 
+<Info>Part of **Finance** · Tax & Reports. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 GSTR-1 data, the GSTR-3B working sheet, input-credit, purchase and sales registers, and the TCS report for a month, quarter or year.
 
-## In detail
+In short: GSTR-1 data (B2B, B2C, credit / debit notes, exports, HSN summary, document series), the GSTR-3B working sheet, the input-credit, purchase and sales registers and the TCS report for a month, quarter or financial year and a legal entity. Totals are checked against the invoices; CSV downloads.
 
-GSTR-1 data (B2B, B2C, credit / debit notes, exports, HSN summary, document series), the GSTR-3B working sheet, the input-credit, purchase and sales registers and the TCS report for a month, quarter or financial year and a legal entity. Totals are checked against the invoices; CSV downloads.
+## Why you need it
+
+Your accountant needs GST data every month. Get GSTR-1 data, the GSTR-3B working sheet and the registers.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Statutory Reports." />
+  <Step title="Choose the month." />
+  <Step title="Download GSTR-1 sections, HSN summary and the 3B working." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Statutory Reports') · __('GSTR-1 at a glance') · __('TDS') · __('Nothing in this period') · __('Check against the documents')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Finance & Accounts → Overview, GSTR-1, GSTR-3B, Input Credit, Registers, TCS
+**Menu:** Finance & Accounts → Overview, GSTR-1, GSTR-3B, Input Credit, Registers, TCS
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Customer Invoices. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Customer Invoices. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **11 settings** for this feature in **Control Center → Statutory Reports (GST) → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **11 settings**. Open them in **Control Center → Statutory Reports (GST) → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="GST reports" icon="sliders">
+  <Accordion title="GST reports (1)" icon="sliders">
     Limits the GST reports use to sort invoices. Confirm them with your chartered accountant: the law changes them from time to time.
 
     | Setting | What it does | Type | Starts as |
@@ -31,21 +59,38 @@ The company can choose **11 settings** for this feature in **Control Center → 
     | **Large B2C invoice: inter-state invoice value above** | An inter-state invoice to a buyer without a GSTIN above this value is listed one by one (GSTR-1 "B2C large"); the rest are summed by state and rate ("B2C small"). Check the current limit with your CA before filing.<br />**Allowed:** 0 to 999999999 | Number | 100000 |
 
   </Accordion>
-  <Accordion title="Tally export" icon="sliders">
+  <Accordion title="Tally export (10)" icon="sliders">
     The ledger and group names written in the Tally vouchers CSV. Use the names your Tally company already has. &#123;rate&#125; stands for the GST rate of the line.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Customer ledger group** | — | Text | Sundry Debtors |
-    | **Supplier ledger group** | — | Text | Sundry Creditors |
-    | **Sales ledger name** | — | Text | Sales @ &#123;rate&#125;% |
-    | **Sales ledger group** | — | Text | Sales Accounts |
-    | **Purchase ledger name** | — | Text | NET PURCHASE @ &#123;rate&#125;% |
-    | **Purchase ledger group** | — | Text | Purchase Accounts |
-    | **Tax ledger group (CGST / SGST / IGST / cess / TCS)** | — | Text | Duties & Taxes |
-    | **TCS ledger name** | — | Text | TCS |
-    | **Round-off ledger name** | — | Text | Round Off |
-    | **Round-off ledger group** | — | Text | Indirect Expenses |
+    | **Customer ledger group** | The text to use for *customer ledger group*; leave blank to keep the standard. | Text | Sundry Debtors |
+    | **Supplier ledger group** | The text to use for *supplier ledger group*; leave blank to keep the standard. | Text | Sundry Creditors |
+    | **Sales ledger name** | The text to use for *sales ledger name*; leave blank to keep the standard. | Text | Sales @ &#123;rate&#125;% |
+    | **Sales ledger group** | The text to use for *sales ledger group*; leave blank to keep the standard. | Text | Sales Accounts |
+    | **Purchase ledger name** | The text to use for *purchase ledger name*; leave blank to keep the standard. | Text | NET PURCHASE @ &#123;rate&#125;% |
+    | **Purchase ledger group** | The text to use for *purchase ledger group*; leave blank to keep the standard. | Text | Purchase Accounts |
+    | **Tax ledger group (CGST / SGST / IGST / cess / TCS)** | The text to use for *tax ledger group (CGST / SGST / IGST / cess / TCS)*; leave blank to keep the standard. | Text | Duties & Taxes |
+    | **TCS ledger name** | The text to use for *tCS ledger name*; leave blank to keep the standard. | Text | TCS |
+    | **Round-off ledger name** | The text to use for *round-off ledger name*; leave blank to keep the standard. | Text | Round Off |
+    | **Round-off ledger group** | The text to use for *round-off ledger group*; leave blank to keep the standard. | Text | Indirect Expenses |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Customer Advances" href="/modules/finance/advance-balance">
+    Money a customer paid before an invoice exists, kept separately. Part of it can be held for a specific order.
+  </Card>
+  <Card title="E-Invoice & E-Way Bill" href="/modules/finance/einvoice">
+    Generate the government e-invoice number (IRN) and the e-way bill for an issued invoice through Masters India. Needs your own Masters…
+  </Card>
+  <Card title="Returns Awaiting Notes" href="/modules/finance/return-notes">
+    Sales and purchase returns that still need a credit or debit note. A draft note is prepared from the original invoice's prices and tax.
+  </Card>
+  <Card title="Trial Balance" href="/modules/finance/trial-balance">
+    Debit and credit totals of every account as on a date; it shows at once whether the books balance.
+  </Card>
+</CardGroup>

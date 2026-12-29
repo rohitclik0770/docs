@@ -1,42 +1,88 @@
 ---
 title: "Quotation Costing"
-description: "An internal sheet, never shown to the customer. It adds up parts at purchase price, labour, transport and overheads, then shows your **margin**. It…"
+description: "An internal sheet, never shown to the customer. It adds up parts at purchase price, labour, transport and overheads, then shows your margin. It also…"
 ---
 
+
+<Info>Part of **Sales** · Sales Documents. **Optional**: switch it on in the Control Center when you need it.</Info>
 
 ## What it is
 
 An internal sheet, never shown to the customer. It adds up parts at purchase price, labour, transport and overheads, then shows your **margin**. It also tells you what price would reach your target margin.
 
-## In detail
+In short: An internal costing sheet on each quotation: parts from the item master at their purchase price, labour, transport and overhead rows, total cost against the price before tax, margin and the price that would reach the target margin. Seen only with the "See and edit quotation costing" right; ticked rows can print on the quotation as included (description only). Copied to a new revision.
 
-An internal costing sheet on each quotation: parts from the item master at their purchase price, labour, transport and overhead rows, total cost against the price before tax, margin and the price that would reach the target margin. Seen only with the "See and edit quotation costing" right; ticked rows can print on the quotation as included (description only). Copied to a new revision.
+## Why you need it
 
-<Note>**Needs first:** Quotations. Switch these on in the Control Center before this feature.</Note>
+Before you give a price, you need to know what the job costs you. The costing sheet sits inside the quotation, visible only to your team, and shows the margin.
+
+## How to use it
+
+<Steps>
+  <Step title="Open a quotation and its Costing tab." />
+  <Step title="Add parts from the item master: their purchase price fills in." />
+  <Step title="Add labour, transport and overhead rows." />
+  <Step title="Compare the total cost with the price before tax to see the margin." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  Price ₹2,40,000, cost ₹1,86,000, margin 22.5%. The manager agrees to a 5% discount knowing there is still room.
+</Card>
+
+## Where to find it
+
+<Info>
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
+</Info>
+
+<Note>**Needs first:** Quotations. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **5 settings** for this feature in **Control Center → Quotation Costing → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **5 settings**. Open them in **Control Center → Quotation Costing → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Cost rows" icon="sliders">
+  <Accordion title="Cost rows (2)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Kinds of cost** | One per line. Rows picked from the item master are always "Material" (the first kind). | Long text | Material Labour Transport Overhead Other |
     | **Ready-made rows** | Added to a new costing sheet, one per line: "Kind \| Description \| Qty \| Unit cost", e.g. "Labour \| Installation team \| 1 \| 45000". Unit cost may be empty. | Long text | Blank |
 
   </Accordion>
-  <Accordion title="Margin" icon="sliders">
+  <Accordion title="Margin (1)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Target margin (%)** | Margin on the price before tax. The sheet shows the price that would reach it; the quotation is changed only by editing it.<br />**Allowed:** 0 to 95 | Number | 25 |
 
   </Accordion>
-  <Accordion title="On the quotation" icon="sliders">
+  <Accordion title="On the quotation (2)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Print ticked rows as "included" (description only)** | — | On / off | On |
-    | **Heading** | — | Text | Included in this offer |
+    | **Print ticked rows as "included" (description only)** | Switch on to use *print ticked rows as "included" (description only)*; switch off and it is not used. | On / off | On |
+    | **Heading** | The text to use for *heading*; leave blank to keep the standard. | Text | Included in this offer |
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>The costing never prints on the customer's copy.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Quotations" href="/modules/sales/quotations">
+    Make a price offer for a customer. Totals, tax and discounts work themselves out as you type; you print or e-mail it, and later turn it…
+  </Card>
+  <Card title="Specification Sheet" href="/modules/sales/quote-spec-sheet">
+    For technical sales: add your own sections of technical details (such as size, power, options) and a scope of work that shows what you…
+  </Card>
+  <Card title="Proforma Invoices" href="/modules/sales/proforma">
+    A "price confirmation" document that a customer often needs before paying an advance. You make it from a quotation and track the PIs…
+  </Card>
+  <Card title="Sales Orders" href="/modules/sales/orders">
+    The confirmed order book, from new to completed, including cancelled orders.
+  </Card>
+</CardGroup>

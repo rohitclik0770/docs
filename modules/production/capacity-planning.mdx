@@ -4,35 +4,81 @@ description: "Hours of work still to do against the hours each machine or line c
 ---
 
 
+<Info>Part of **Manufacturing** · Manufacturing. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Hours of work still to do against the hours each machine or line can give, with shifts, working days and holidays. The system proposes start and finish dates for each step and a planner confirms them.
 
-## In detail
+In short: Hours still to work on open work orders against what each work center can give, with shifts, working days and holidays. Planned dates: on a work order the system proposes a start and finish for every operation within the work centers' free shift time, and a planner confirms them; the Schedule shows the confirmed work by work center.
 
-Hours still to work on open work orders against what each work center can give, with shifts, working days and holidays. Planned dates: on a work order the system proposes a start and finish for every operation within the work centers' free shift time, and a planner confirms them; the Schedule shows the confirmed work by work center.
+## Why you need it
+
+Can the factory finish everything on time? Compare hours still to work with what each work center can give, with shifts and holidays, and plan dates.
+
+## How to use it
+
+<Steps>
+  <Step title="Set work-center shifts, working days and holidays." />
+  <Step title="Open Capacity Planning to see load against capacity." />
+  <Step title="On a work order, ask for Planned dates: Clikoz proposes start and finish per operation." />
+  <Step title="A planner confirms them." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Capacity') · __('No work centers yet') · __('Schedule')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Production → Capacity, Schedule
+**Menu:** Production → Capacity, Schedule
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Work Orders. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Work Orders. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **7 settings** for this feature in **Control Center → Capacity Planning → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **7 settings**. Open them in **Control Center → Capacity Planning → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Working days" icon="sliders">
+  <Accordion title="Working days (7)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Monday** | — | On / off | On |
-    | **Tuesday** | — | On / off | On |
-    | **Wednesday** | — | On / off | On |
-    | **Thursday** | — | On / off | On |
-    | **Friday** | — | On / off | On |
+    | **Monday** | Switch on to use *monday*; switch off and it is not used. | On / off | On |
+    | **Tuesday** | Switch on to use *tuesday*; switch off and it is not used. | On / off | On |
+    | **Wednesday** | Switch on to use *wednesday*; switch off and it is not used. | On / off | On |
+    | **Thursday** | Switch on to use *thursday*; switch off and it is not used. | On / off | On |
+    | **Friday** | Switch on to use *friday*; switch off and it is not used. | On / off | On |
     | **Saturday** | Switch off the days your work centers do not run. All on counts every day. | On / off | On |
-    | **Sunday** | — | On / off | On |
+    | **Sunday** | Switch on to use *sunday*; switch off and it is not used. | On / off | On |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Production Planning / MRP" href="/modules/production/production-planning-mrp">
+    For all open orders: material still to issue, what is in stock, what is on order and what is short.
+  </Card>
+  <Card title="Rework Orders" href="/modules/production/rework-orders">
+    Units that failed a check go to a small rework order with its own steps and cost, then return to the main line.
+  </Card>
+  <Card title="Routing & Work Centers" href="/modules/production/routing-work-centers">
+    Work centers are machines, lines or manual cells, each with hours, cost per hour and breakdowns. A routing is the order of steps, kept…
+  </Card>
+  <Card title="Work Orders" href="/modules/production/work-orders">
+    Make products from a recipe and its steps: progress per step, material issue, output (including by-products), work in progress and the…
+  </Card>
+</CardGroup>

@@ -4,48 +4,81 @@ description: "A daily business brief, a business health score, recommended actio
 ---
 
 
+<Info>Part of **AI assistant** · AI Workspace. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 A daily business brief, a business health score, recommended actions and answers to questions such as "who owes me the most?". It only uses data the person asking may see. **It recommends; it never makes changes by itself.**
 
-## In detail
+In short: Daily business brief, business health score, recommended actions and answers to business questions from the data each user may see. It recommends; transactions stay with their screens, permissions and approvals.
 
-Daily business brief, business health score, recommended actions and answers to business questions from the data each user may see. It recommends; transactions stay with their screens, permissions and approvals.
+## Why you need it
+
+Brief, health score, recommended actions and answers to business questions.
+
+## How to use it
+
+<Steps>
+  <Step title="Open the AI workspace." />
+  <Step title="Read the brief and actions." />
+  <Step title="Ask a question." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Buttons">
+    The buttons and actions:
+
+    **Business Overview** · **Configure** · **Ask**
+  </Tab>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    config('erp.brand.ai') · 'Ask '.config('erp.brand.ai') · Recommended actions · All clear · Business health · No health score yet · Today’s business brief
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Clikoz Intelligence → Ask Clikoz Intelligence, Daily Business Brief, Business Health Score, Recommended Actions
+**Menu:** Clikoz Intelligence → Ask Clikoz Intelligence, Daily Business Brief, Business Health Score, Recommended Actions
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
 ## Settings
 
-The company can choose **14 settings** for this feature in **Control Center → AI Workspace → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **14 settings**. Open them in **Control Center → AI Workspace → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Business questions" icon="sliders">
+  <Accordion title="Business questions (4)" icon="sliders">
     The thresholds the built-in questions use. Each answer says which rule it applied.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **A customer is inactive after (days without an order)** | **Allowed:** 7 to 730 | Number | 60 |
+    | **A customer is inactive after (days without an order)** | The number Clikoz uses for *a customer is inactive after (days without an order)*.<br />**Allowed:** 7 to 730 | Number | 60 |
     | **Demand is averaged over the last (days)** | Used to work out how many days the current stock will last.<br />**Allowed:** 7 to 365 | Number | 30 |
-    | **Warn when stock covers fewer than (days)** | **Allowed:** 1 to 120 | Number | 7 |
-    | **Rows shown per answer** | **Allowed:** 5 to 100 | Number | 15 |
+    | **Warn when stock covers fewer than (days)** | The number Clikoz uses for *warn when stock covers fewer than (days)*.<br />**Allowed:** 1 to 120 | Number | 7 |
+    | **Rows shown per answer** | The number Clikoz uses for *rows shown per answer*.<br />**Allowed:** 5 to 100 | Number | 15 |
 
   </Accordion>
-  <Accordion title="Business health score" icon="sliders">
+  <Accordion title="Business health score (6)" icon="sliders">
     The score is the weighted average of the parts the user can see. Set a weight to 0 to leave a part out.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Weight · sales momentum** | **Allowed:** 0 to 100 | Number | 30 |
-    | **Weight · pending work under control** | **Allowed:** 0 to 100 | Number | 30 |
-    | **Weight · orders dispatched on time** | **Allowed:** 0 to 100 | Number | 20 |
-    | **Weight · stock above reorder level** | **Allowed:** 0 to 100 | Number | 20 |
-    | **Healthy from (score)** | **Allowed:** 1 to 100 | Number | 75 |
-    | **Needs watching from (score)** | **Allowed:** 1 to 100 | Number | 50 |
+    | **Weight · sales momentum** | The number Clikoz uses for *weight · sales momentum*.<br />**Allowed:** 0 to 100 | Number | 30 |
+    | **Weight · pending work under control** | The number Clikoz uses for *weight · pending work under control*.<br />**Allowed:** 0 to 100 | Number | 30 |
+    | **Weight · orders dispatched on time** | The number Clikoz uses for *weight · orders dispatched on time*.<br />**Allowed:** 0 to 100 | Number | 20 |
+    | **Weight · stock above reorder level** | The number Clikoz uses for *weight · stock above reorder level*.<br />**Allowed:** 0 to 100 | Number | 20 |
+    | **Healthy from (score)** | The number Clikoz uses for *healthy from (score)*.<br />**Allowed:** 1 to 100 | Number | 75 |
+    | **Needs watching from (score)** | The number Clikoz uses for *needs watching from (score)*.<br />**Allowed:** 1 to 100 | Number | 50 |
 
   </Accordion>
-  <Accordion title="Header assistant" icon="sliders">
+  <Accordion title="Header assistant (4)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Assistant name** | The name the assistant introduces itself with. Empty: your company name followed by AI (e.g. Elevate Lifts AI).<br />**Allowed:** at most 40 | Text | Blank |
@@ -55,3 +88,20 @@ The company can choose **14 settings** for this feature in **Control Center → 
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Natural-language Reports" href="/modules/intelligence/natural-language-reports">
+    Ask in your own words, in any language, and the answer comes from the matching report, run with your own rights.
+  </Card>
+  <Card title="Forecasts" href="/modules/intelligence/forecasts">
+    Expected sales for the next three months, items about to run out and money expected in, worked out from your own figures.
+  </Card>
+  <Card title="KPI Explanations" href="/modules/intelligence/kpi-explanations">
+    Why sales went up or down compared with last period, broken down by customer, product and salesperson, with an AI explanation on request.
+  </Card>
+  <Card title="Contextual AI in every module" href="/modules/intelligence/contextual-ai">
+    The assistant on each screen understands what you are looking at, so you can ask about "this customer" or "these orders".
+  </Card>
+</CardGroup>

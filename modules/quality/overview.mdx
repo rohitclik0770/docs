@@ -1,14 +1,38 @@
 ---
 title: "Quality"
-description: "Checking that what you buy and make is good, and dealing with what is not."
+description: "Check goods as they arrive, while they are made and before they leave, and stop bad stock from moving."
 icon: "badge-check"
 sidebarTitle: "Overview"
+mode: "wide"
 ---
 
 
+<CardGroup cols={3}>
+  <Card title="5 features" icon="puzzle-piece">Each one can be switched on or off.</Card>
+  <Card title="11 settings" icon="sliders">Shape it to your way of working, no code.</Card>
+  <Card title="Any device" icon="mobile-screen">Computer, tablet or phone.</Card>
+</CardGroup>
+
+## What it does for you
+
+<CardGroup cols={2}>
+  <Card title="Your own checklists" icon="circle-check">
+    Plans per item or stage with pass / fail, measured and text checks.
+  </Card>
+  <Card title="Inspect at every gate" icon="circle-check">
+    Incoming, in-process and final inspections with photos.
+  </Card>
+  <Card title="Holds that really hold" icon="circle-check">
+    Failed stock cannot be issued, moved or sent until released.
+  </Card>
+  <Card title="Learn from defects" icon="circle-check">
+    Non-conformance reports and the most common failures.
+  </Card>
+</CardGroup>
+
 <Info>**Who uses it:** Quality inspectors and quality managers; store and production staff see the holds.</Info>
 
-## How it works
+## How it works, from start to finish
 
 <Steps>
   <Step title="Write a quality plan for an item or a step">
@@ -27,26 +51,56 @@ sidebarTitle: "Overview"
   <Step title="Quality reports show the pass rate and the most common defects" />
 </Steps>
 
-## Features
+## Words you will see
 
-This module has **5 features**. Each one can be switched on or off in the Control Center.
+| Word | What it means |
+|---|---|
+| **Inspection plan** | The checklist for an item: what to check and the allowed range. |
+| **Quality hold** | Stock that failed and is blocked until someone decides. |
+| **NCR** | Non-Conformance Report: the record of a defect, its cause and what was done. |
+
+## What's included
 
 ### Quality Management
 
 <CardGroup cols={2}>
   <Card title="Quality Plans & Parameters" href="/modules/quality/plans">
-    A checklist per item or step: pass / fail checks, measurements with minimum and maximum, and notes. Used for checking incoming goods, work in…
+    A checklist per item or step: pass / fail checks, measurements with minimum and maximum, and notes. Used for checking incoming goods,…
+
+    **Comes switched on**
   </Card>
   <Card title="Inspections (Incoming, In-Process, Final)" href="/modules/quality/inspections">
-    Check goods against the plan: a result for each check, photos, and a decision (accept, accept with deviation, reject). Inspections can start by…
+    Check goods against the plan: a result for each check, photos, and a decision (accept, accept with deviation, reject). Inspections can…
+
+    **Comes switched on · 8 settings**
   </Card>
   <Card title="Quality Holds" href="/modules/quality/holds">
-    Stock that failed is blocked. It cannot be issued, moved or dispatched until a second person releases it, or it is scrapped or returned to the…
+    Stock that failed is blocked. It cannot be issued, moved or dispatched until a second person releases it, or it is scrapped or returned…
+
+    **Comes switched on · 1 settings**
   </Card>
   <Card title="Rejection & Non-Conformance" href="/modules/quality/ncr">
     A report of what went wrong: cause, what to do with it (rework, scrap, return, use as is), who owns it, and closing it.
+
+    **Comes switched on · 2 settings**
   </Card>
   <Card title="Quality Reports" href="/modules/quality/reports">
     Pass rate by item, supplier and period, and which defects happen most often.
+
+    **Comes switched on**
   </Card>
 </CardGroup>
+
+## Works together with
+
+- **Procurement**: incoming inspection on goods receipts
+- **Production**: in-process checks at operations
+- **Logistics**: final check before dispatch
+
+## Questions people ask
+
+<AccordionGroup>
+  <Accordion title="Does Quality come on its own?">
+    It comes with Trading, Assembly and Manufacturing.
+  </Accordion>
+</AccordionGroup>

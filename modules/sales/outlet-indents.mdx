@@ -4,20 +4,73 @@ description: "A branch shop orders goods from the main warehouse for a delivery 
 ---
 
 
+<Info>Part of **Sales** · Sales Documents. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 A branch shop orders goods from the main warehouse for a delivery date at its own prices. This feeds the production plan. Nothing moves in stock until goods are sent.
 
-## In detail
+In short: An outlet orders from the main warehouse by order type and delivery date at its own buy prices. The indent is a sales order for the outlet and feeds the Production Plan. No stock moves.
 
-An outlet orders from the main warehouse by order type and delivery date at its own buy prices. The indent is a sales order for the outlet and feeds the Production Plan. No stock moves.
+## Why you need it
+
+Shops of a chain order daily from the main kitchen or warehouse. An indent is that order, by order type and delivery date, at the outlet's buy prices.
+
+## How to use it
+
+<Steps>
+  <Step title="The outlet opens Outlet Orders and adds items for a delivery date." />
+  <Step title="Submit. It becomes a sales order for the outlet." />
+  <Step title="The main warehouse sees it in the Production Plan and delivers." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  Outlet 3 orders 40 cakes and 200 buns for tomorrow morning.
+</Card>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Outlet orders') · __('No indents here')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Customers & Sales → Outlet Orders
+**Menu:** Customers & Sales → Outlet Orders
 
-**New button:** *New Outlet Indent*, also in the **+ Create** menu
+**New button:** *New Outlet Indent*, also in the **+ Create** menu at the top
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Order Types, Department Work Orders. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Order Types, Department Work Orders. These are switched on with it in the Control Center.</Note>
+
+## Settings
 
 <Check>Nothing to set up: switch it on and it is ready to use.</Check>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Quotations" href="/modules/sales/quotations">
+    Make a price offer for a customer. Totals, tax and discounts work themselves out as you type; you print or e-mail it, and later turn it…
+  </Card>
+  <Card title="Specification Sheet" href="/modules/sales/quote-spec-sheet">
+    For technical sales: add your own sections of technical details (such as size, power, options) and a scope of work that shows what you…
+  </Card>
+  <Card title="Quotation Costing" href="/modules/sales/quote-costing">
+    An internal sheet, never shown to the customer. It adds up parts at purchase price, labour, transport and overheads, then shows your…
+  </Card>
+  <Card title="Proforma Invoices" href="/modules/sales/proforma">
+    A "price confirmation" document that a customer often needs before paying an advance. You make it from a quotation and track the PIs…
+  </Card>
+</CardGroup>

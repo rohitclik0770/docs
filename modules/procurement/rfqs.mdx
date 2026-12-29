@@ -4,29 +4,64 @@ description: "Ask several suppliers for prices, record their offers, compare the
 ---
 
 
+<Info>Part of **Trading** · Purchase Planning. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Ask several suppliers for prices, record their offers, compare them and choose the winner, with a separate approval.
 
-## In detail
+In short: Invite one or more suppliers, record their offers, compare terms and award a quote with a separate approval.
 
-Invite one or more suppliers, record their offers, compare terms and award a quote with a separate approval.
+## Why you need it
+
+For larger buys you want prices from several suppliers and a fair, recorded choice. An RFQ invites suppliers, records offers and awards one with a separate approval.
+
+## How to use it
+
+<Steps>
+  <Step title="Create the RFQ with items and quantities." />
+  <Step title="Invite one or more suppliers." />
+  <Step title="Record each offer: price, delivery time, terms." />
+  <Step title="Compare them side by side." />
+  <Step title="Award one; a second person approves the award." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  Three suppliers quote for 1,000 cartons: ₹18, ₹17.50 and ₹19. The ₹17.50 offer is awarded and approved by the purchase head.
+</Card>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Procurement → Requests for Quotation (RFQ)
+**Menu:** Procurement → Requests for Quotation (RFQ)
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Suppliers. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Suppliers. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **1 settings** for this feature in **Control Center → Requests for Quotation (RFQ) → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **1 settings**. Open them in **Control Center → Requests for Quotation (RFQ) → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Numbering" icon="sliders">
+  <Accordion title="Numbering (1)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **RFQ prefix** | The request-for-quotation number starts with this text. | Text | RFQ- |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Purchase Requirements" href="/modules/procurement/purchase-requests">
+    Any team, such as production, asks the purchase team for items by a date. Purchase then raises an order or says no with a reason. A…
+  </Card>
+  <Card title="Purchase Enquiries" href="/modules/procurement/purchase-enquiries">
+    Prepare an enquiry to suppliers from what is needed. Making it sends nothing and buys nothing.
+  </Card>
+</CardGroup>

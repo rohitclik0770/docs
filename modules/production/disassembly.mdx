@@ -4,26 +4,54 @@ description: "Take an item apart and put its parts back into stock. The cost is 
 ---
 
 
+<Info>Part of **Assembly** · Assembly. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Take an item apart and put its parts back into stock. The cost is shared among the parts. It can be reversed.
 
-## In detail
+In short: Take an item apart and put its parts back into stock from its active BOM; parts carry a share of the cost of the item by BOM cost, the rest shows as disassembly loss. Reversible; optional approval. Not for batch or serial items yet.
 
-Take an item apart and put its parts back into stock from its active BOM; parts carry a share of the cost of the item by BOM cost, the rest shows as disassembly loss. Reversible; optional approval. Not for batch or serial items yet.
+## Why you need it
+
+Take an item apart and put its parts back into stock from its BOM; each part carries a share of the item's cost.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Disassembly and choose the item and quantity." />
+  <Step title="Check the parts that come back." />
+  <Step title="Save. Parts enter stock." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Nothing taken apart yet')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Production → Disassembly
+**Menu:** Production → Disassembly
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Production BOMs, Stock Overview. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Production BOMs, Stock Overview. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **1 settings** for this feature in **Control Center → Disassembly → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **1 settings**. Open them in **Control Center → Disassembly → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Disassembly" icon="sliders">
+  <Accordion title="Disassembly (1)" icon="sliders">
     Taking items apart moves stock: the item out, its parts in.
 
     | Setting | What it does | Type | Starts as |
@@ -32,3 +60,14 @@ The company can choose **1 settings** for this feature in **Control Center → D
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Assembly Orders" href="/modules/production/assembly-orders">
+    Build items from their BOM: release the order, issue parts, record good and rejected output and scrap, reverse mistakes, or close the…
+  </Card>
+  <Card title="Component Consumption" href="/modules/production/component-consumption">
+    Components used by each output, from the production entries.
+  </Card>
+</CardGroup>

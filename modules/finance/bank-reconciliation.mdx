@@ -4,16 +4,71 @@ description: "Import the bank statement (CSV) and match its lines to the entries
 ---
 
 
+<Info>Part of **Finance** · Accounting. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 <Tip>This is a **shortcut**: a quick link to screens or reports that belong to another feature, placed where people look for them.</Tip>
 
 ## What it is
 
 Import the bank statement (CSV) and match its lines to the entries in the books, automatically by amount and date or by hand, with what is still open on each side.
 
+## Why you need it
+
+Make sure the books agree with the bank. Import the statement and match lines automatically or by hand.
+
+## How to use it
+
+<Steps>
+  <Step title="Import the bank statement (any CSV layout)." />
+  <Step title="Clikoz matches lines by amount and date." />
+  <Step title="Match the rest by hand, or post a line as a new entry." />
+  <Step title="See what is still open." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Buttons">
+    The buttons and actions:
+
+    **'.e(__('Move money')).'** · **'.e(__('Add account')).'**
+  </Tab>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Which account does each payment mode use?')
+  </Tab>
+</Tabs>
+
+## Where to find it
+
 <Info>
-**Where to find it:** Finance & Accounts → Bank Reconciliation
+**Menu:** Finance & Accounts → Bank Reconciliation
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** General Ledger. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** General Ledger. These are switched on with it in the Control Center.</Note>
+
+## Settings
 
 <Check>Nothing to set up: switch it on and it is ready to use.</Check>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="General Ledger" href="/modules/finance/general-ledger">
+    The books of account. Invoices, notes, bills, receipts, payments and approved expenses post into a standard chart of accounts by…
+  </Card>
+  <Card title="Journal Entries" href="/modules/finance/journal-entries">
+    Entries by hand for what no document covers (rent, depreciation, opening balances), balanced debit and credit, posted and reversed with…
+  </Card>
+  <Card title="Chart of Accounts" href="/modules/finance/chart-of-accounts">
+    The standard Indian chart of accounts, ready on first use and editable: add accounts and bank accounts, rename, switch off. Accounts…
+  </Card>
+  <Card title="Cash & Bank" href="/modules/finance/cash-bank">
+    Every cash box and bank account with its balance from the books, and moving money between them.
+  </Card>
+</CardGroup>

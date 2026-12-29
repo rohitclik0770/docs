@@ -4,18 +4,69 @@ description: "What your stock is worth: quantity × average cost, by item or by 
 ---
 
 
+<Info>Part of **Trading** · Inventory. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 What your stock is worth: quantity × average cost, by item or by warehouse. For information only; it does not post to the accounts.
 
-## In detail
+In short: What stock is worth: quantity on hand x weighted average cost per item, by item or by warehouse. Every movement is valued as it happens; information only, no accounting entry.
 
-What stock is worth: quantity on hand x weighted average cost per item, by item or by warehouse. Every movement is valued as it happens; information only, no accounting entry.
+## Why you need it
+
+What is the stock worth? Quantity times weighted average cost, by item or warehouse.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Stock Valuation." />
+  <Step title="Group by item or warehouse." />
+  <Step title="Read the value." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Stock valuation') · __('No stock to value')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Inventory & Warehouse → Stock Valuation
+**Menu:** Inventory & Warehouse → Stock Valuation
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Stock Overview. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Stock Overview. These are switched on with it in the Control Center.</Note>
+
+## Settings
 
 <Check>Nothing to set up: switch it on and it is ready to use.</Check>
+
+## Good to know
+
+<Tip>Information only; it posts nothing to the books.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Stock Overview" href="/modules/inventory/stock">
+    Current stock in each warehouse. Changes are protected by a one-time code (OTP).
+  </Card>
+  <Card title="Products & Variants" href="/modules/inventory/products">
+    Your product list with categories, sub-categories and units (piece, kg, litre …). Sizes or colours can be variants.
+  </Card>
+  <Card title="Barcode Labels" href="/modules/inventory/barcode-labels">
+    Print stickers with name, code, MRP and a barcode. Printing never changes stock.
+  </Card>
+  <Card title="Stock Transfers" href="/modules/inventory/transfers">
+    Move goods from one warehouse or rack to another, issue samples, and make delivery challans. A transfer can also turn one item into…
+  </Card>
+</CardGroup>

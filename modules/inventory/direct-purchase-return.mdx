@@ -4,31 +4,75 @@ description: "Send goods back to a supplier without a PO or GRN, with a printabl
 ---
 
 
+<Info>Part of **Trading** · Inventory. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Send goods back to a supplier without a PO or GRN, with a printable return note.
 
-## In detail
+In short: Send goods back to a supplier without a purchase order or goods receipt: choose the supplier, the products and the reason, and the stock goes out at once with a printable return challan.
 
-Send goods back to a supplier without a purchase order or goods receipt: choose the supplier, the products and the reason, and the stock goes out at once with a printable return challan.
+## Why you need it
+
+Send goods back to a supplier when there was no PO or receipt in Clikoz.
+
+## How to use it
+
+<Steps>
+  <Step title="Choose the supplier, products and reason." />
+  <Step title="Save. Stock goes out and a return slip prints." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Buttons">
+    The buttons and actions:
+
+    **' + erpEsc(txt.pickAll) + '** · **' + erpEsc(txt.pickClear) + '** · **' + erpEsc(n) + '**
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Inventory & Warehouse → Purchase Return
+**Menu:** Inventory & Warehouse → Purchase Return
 
-**New button:** *New Purchase Return*, also in the **+ Create** menu
+**New button:** *New Purchase Return*, also in the **+ Create** menu at the top
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Stock Overview. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Stock Overview. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **1 settings** for this feature in **Control Center → Direct Purchase Return → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **1 settings**. Open them in **Control Center → Direct Purchase Return → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Numbering" icon="sliders">
+  <Accordion title="Numbering (1)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Purchase return number format** | Use &#123;FY&#125; for the financial year and &#123;SEQ&#125; for the running number. | Text | DPR/&#123;FY&#125;/&#123;SEQ&#125; |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Stock Overview" href="/modules/inventory/stock">
+    Current stock in each warehouse. Changes are protected by a one-time code (OTP).
+  </Card>
+  <Card title="Products & Variants" href="/modules/inventory/products">
+    Your product list with categories, sub-categories and units (piece, kg, litre …). Sizes or colours can be variants.
+  </Card>
+  <Card title="Barcode Labels" href="/modules/inventory/barcode-labels">
+    Print stickers with name, code, MRP and a barcode. Printing never changes stock.
+  </Card>
+  <Card title="Stock Transfers" href="/modules/inventory/transfers">
+    Move goods from one warehouse or rack to another, issue samples, and make delivery challans. A transfer can also turn one item into…
+  </Card>
+</CardGroup>

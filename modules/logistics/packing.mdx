@@ -4,32 +4,78 @@ description: "Orders waiting to be packed, with a checklist per line. Packing ma
 ---
 
 
+<Info>Part of **Logistics** · Dispatch. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Orders waiting to be packed, with a checklist per line. Packing marks the "Packed" step done.
 
-## In detail
+In short: Orders waiting to be packed, with a pick and pack checklist per line; packing an order completes the Packed step of Order Fulfilment.
 
-Orders waiting to be packed, with a pick and pack checklist per line; packing an order completes the Packed step of Order Fulfilment.
+## Why you need it
+
+The packer needs to see what goes in each box and tick it off, so nothing is missed.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Packing Station." />
+  <Step title="Open an order waiting to be packed." />
+  <Step title="Tick each line as it goes into the box." />
+  <Step title="Mark it packed; the order moves to the next step." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Packing station') · __('Nothing to pack')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Logistics → Packing Station
+**Menu:** Logistics → Packing Station
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Order Fulfilment. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Order Fulfilment. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **2 settings** for this feature in **Control Center → Packing Station → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **2 settings**. Open them in **Control Center → Packing Station → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Pick and pack checklist" icon="sliders">
+  <Accordion title="Pick and pack checklist (2)" icon="sliders">
     Orders to pack with a tick for every line picked and packed. Packing the order feeds the Packed step of Order Fulfilment.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Every line must be ticked before the order is packed** | — | On / off | On |
-    | **Largest number of boxes for one order** | **Allowed:** 1 to 500 | Number | 20 |
+    | **Every line must be ticked before the order is packed** | Switch on to use *every line must be ticked before the order is packed*; switch off and it is not used. | On / off | On |
+    | **Largest number of boxes for one order** | The number Clikoz uses for *largest number of boxes for one order*.<br />**Allowed:** 1 to 500 | Number | 20 |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Dispatch Orders & Pick Lists" href="/modules/logistics/pick-tickets">
+    Make pick tickets from orders (the list a store person uses to collect goods), print delivery challans and attach invoices.
+  </Card>
+  <Card title="Pick Exceptions" href="/modules/logistics/pick-exceptions">
+    Record a problem found while picking (short, damaged, wrong batch, a substitute proposed) for a manager to approve or reject. It is a…
+  </Card>
+  <Card title="Dispatch Planning" href="/modules/logistics/planning">
+    Group pick tickets into dispatch plans and assign vehicles.
+  </Card>
+  <Card title="Proof of Delivery (POD)" href="/modules/logistics/delivery">
+    Invoice, deliver and keep proof that the customer received the goods (signature, photo).
+  </Card>
+</CardGroup>

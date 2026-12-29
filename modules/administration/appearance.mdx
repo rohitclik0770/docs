@@ -4,40 +4,56 @@ description: "Brand colour, font, corner style, spacing and table style for ever
 ---
 
 
-<Tip>This feature is **always on**.</Tip>
+<Info>Part of **Administration** · Company. **Always on.**</Info>
 
 ## What it is
 
 Brand colour, font, corner style, spacing and table style for every screen.
 
-## In detail
+In short: Brand colour, font, corners, density and table style shared by every screen.
 
-Brand colour, font, corners, density and table style shared by every screen.
+## Why you need it
+
+Brand colour, font, corners, density and table style for every screen.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Appearance." />
+  <Step title="Pick colour and style." />
+  <Step title="Save; every screen follows." />
+</Steps>
+
+## Where to find it
+
+<Info>
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
+</Info>
 
 ## Settings
 
-The company can choose **12 settings** for this feature in **Control Center → Appearance → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **12 settings**. Open them in **Control Center → Appearance → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Brand" icon="sliders">
+  <Accordion title="Brand (2)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Brand colour** | Buttons, links, active tabs, highlights. | Colour | #2563eb |
-    | **Page background** | **Choices:** Soft grey (cards stand out) · White | Pick one | Soft grey (cards stand out) |
+    | **Page background** | Choose how *page background* works for your company.<br />**Choices:** Soft grey (cards stand out) · White | Pick one | Soft grey (cards stand out) |
 
   </Accordion>
-  <Accordion title="Header and branding" icon="sliders">
+  <Accordion title="Header and branding (4)" icon="sliders">
     What the top-left corner of every screen shows. A logo that already carries the name usually looks best alone.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Show the logo** | The logo uploaded in Company Settings (the product mark when none is uploaded). | On / off | On |
-    | **Show the company name** | — | On / off | On |
-    | **Show the product name under the company name** | — | On / off | On |
-    | **Show “Powered by” in the footer and on the sign-in page** | — | On / off | On |
+    | **Show the company name** | Switch on to use *show the company name*; switch off and it is not used. | On / off | On |
+    | **Show the product name under the company name** | Switch on to use *show the product name under the company name*; switch off and it is not used. | On / off | On |
+    | **Show “Powered by” in the footer and on the sign-in page** | Switch on to use *show “Powered by” in the footer and on the sign-in page*; switch off and it is not used. | On / off | On |
 
   </Accordion>
-  <Accordion title="Page headings" icon="sliders">
+  <Accordion title="Page headings (1)" icon="sliders">
     How much a screen says under its title.
 
     | Setting | What it does | Type | Starts as |
@@ -45,19 +61,36 @@ The company can choose **12 settings** for this feature in **Control Center → 
     | **Show the explanatory line under each page title** | Switch it off for a cleaner, shorter header once your team knows the screens. | On / off | On |
 
   </Accordion>
-  <Accordion title="Typography" icon="sliders">
+  <Accordion title="Typography (2)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Font** | **Choices:** Inter · Nunito · Poppins · Roboto · Open Sans · Lato · System font (no download) | Pick one | Inter |
-    | **Text size** | **Choices:** Small (13 px) · Standard (14 px) · Large (15 px) | Pick one | Standard (14 px) |
+    | **Font** | Choose how *font* works for your company.<br />**Choices:** Inter · Nunito · Poppins · Roboto · Open Sans · Lato · System font (no download) | Pick one | Inter |
+    | **Text size** | Choose how *text size* works for your company.<br />**Choices:** Small (13 px) · Standard (14 px) · Large (15 px) | Pick one | Standard (14 px) |
 
   </Accordion>
-  <Accordion title="Components" icon="sliders">
+  <Accordion title="Components (3)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Corners** | **Choices:** Sharp · Rounded · Soft | Pick one | Rounded |
-    | **Density** | **Choices:** Comfortable · Compact (more rows on screen) | Pick one | Comfortable |
-    | **Tables** | **Choices:** Row lines · Striped rows · Bordered cells | Pick one | Row lines |
+    | **Corners** | Choose how *corners* works for your company.<br />**Choices:** Sharp · Rounded · Soft | Pick one | Rounded |
+    | **Density** | Choose how *density* works for your company.<br />**Choices:** Comfortable · Compact (more rows on screen) | Pick one | Comfortable |
+    | **Tables** | Choose how *tables* works for your company.<br />**Choices:** Row lines · Striped rows · Bordered cells | Pick one | Row lines |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Company Settings" href="/modules/administration/company-settings">
+    Company profile, logo, GST number, invoice numbering and terms.
+  </Card>
+  <Card title="Regional Settings" href="/modules/administration/regional">
+    Country, currency, how numbers are written (lakh / crore or million), time zone, date format and financial year. It decides how every…
+  </Card>
+  <Card title="Document Numbering" href="/modules/administration/document-numbering">
+    The number format for orders, purchase orders, challans and dispatch notes (prefix, financial year, running number), for example…
+  </Card>
+  <Card title="Comments & Files on Records" href="/modules/administration/record-activity">
+    Comments with @mentions, private files, related documents and a timeline on a quote, invoice or customer. Only people who can open the…
+  </Card>
+</CardGroup>

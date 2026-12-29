@@ -4,18 +4,65 @@ description: "Goods that just arrived wait as 'unplaced' until someone puts them
 ---
 
 
+<Info>Part of **Trading** · Inventory. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Goods that just arrived wait as "unplaced" until someone puts them on a rack. The total does not change; every move is recorded.
 
-## In detail
+In short: Goods received into a warehouse wait as unplaced stock until someone puts them in a bin. Put-away is a transfer inside the warehouse, so the stock total never changes and every move is in the ledger. Needs sub-locations (bins) switched on.
 
-Goods received into a warehouse wait as unplaced stock until someone puts them in a bin. Put-away is a transfer inside the warehouse, so the stock total never changes and every move is in the ledger. Needs sub-locations (bins) switched on.
+## Why you need it
+
+Received goods first sit at the door. Put-away moves them into bins, so pickers can find them.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Put-away to see unplaced stock." />
+  <Step title="Choose the bin for each item." />
+  <Step title="Save. It is a transfer inside the warehouse; the total does not change." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Put-away') · __('Nothing waiting to be put away') · __('Recent put-aways') · __('No put-aways yet')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Inventory & Warehouse → Put-away
+**Menu:** Inventory & Warehouse → Put-away
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Stock Overview, Stock Transfers. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Stock Overview, Stock Transfers. These are switched on with it in the Control Center.</Note>
+
+## Settings
 
 <Check>Nothing to set up: switch it on and it is ready to use.</Check>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Stock Overview" href="/modules/inventory/stock">
+    Current stock in each warehouse. Changes are protected by a one-time code (OTP).
+  </Card>
+  <Card title="Products & Variants" href="/modules/inventory/products">
+    Your product list with categories, sub-categories and units (piece, kg, litre …). Sizes or colours can be variants.
+  </Card>
+  <Card title="Barcode Labels" href="/modules/inventory/barcode-labels">
+    Print stickers with name, code, MRP and a barcode. Printing never changes stock.
+  </Card>
+  <Card title="Stock Transfers" href="/modules/inventory/transfers">
+    Move goods from one warehouse or rack to another, issue samples, and make delivery challans. A transfer can also turn one item into…
+  </Card>
+</CardGroup>

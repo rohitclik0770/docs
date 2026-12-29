@@ -4,28 +4,61 @@ description: "Receive goods without a purchase order. A reason and a second pers
 ---
 
 
+<Info>Part of **Trading** · Inventory. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Receive goods without a purchase order. A reason and a second person's approval are needed.
 
-## In detail
+In short: Goods received without a purchase order: a reason and a second person approval are required, then the stock is posted like any goods receipt.
 
-Goods received without a purchase order: a reason and a second person approval are required, then the stock is posted like any goods receipt.
+## Why you need it
+
+Goods arrive without a purchase order: a free sample, a return of your own goods. To stop misuse, a reason and a second person's approval are needed.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Direct Inward and enter items with a reason." />
+  <Step title="Submit for approval." />
+  <Step title="Another person approves; then the stock is posted like a goods receipt." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Buttons">
+    The buttons and actions:
+
+    **' + erpEsc(txt.pickAll) + '** · **' + erpEsc(txt.pickClear) + '** · **' + erpEsc(n) + '**
+  </Tab>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Direct inward')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Inventory & Warehouse → Direct Inward
+**Menu:** Inventory & Warehouse → Direct Inward
 
-**New button:** *New Direct Inward*, also in the **+ Create** menu
+**New button:** *New Direct Inward*, also in the **+ Create** menu at the top
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Stock Overview. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Stock Overview. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **2 settings** for this feature in **Control Center → Direct Inward (no PO) → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **2 settings**. Open them in **Control Center → Direct Inward (no PO) → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Approval" icon="sliders">
+  <Accordion title="Approval (1)" icon="sliders">
     Whether goods received without a purchase order wait for a second person before the stock is added.
 
     | Setting | What it does | Type | Starts as |
@@ -33,10 +66,27 @@ The company can choose **2 settings** for this feature in **Control Center → D
     | **Approval before stock is added** | With None the goods are posted at once (goods receipt, stock ledger and audit log as usual) and the reason is optional.<br />**Choices:** Required: another person approves, and a reason is needed · None: stock is added as soon as it is saved | Pick one | Required: another person approves, and a reason is needed |
 
   </Accordion>
-  <Accordion title="Numbering" icon="sliders">
+  <Accordion title="Numbering (1)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Direct inward number format** | Use &#123;FY&#125; for the financial year and &#123;SEQ&#125; for the running number. | Text | DIN/&#123;FY&#125;/&#123;SEQ&#125; |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Stock Overview" href="/modules/inventory/stock">
+    Current stock in each warehouse. Changes are protected by a one-time code (OTP).
+  </Card>
+  <Card title="Products & Variants" href="/modules/inventory/products">
+    Your product list with categories, sub-categories and units (piece, kg, litre …). Sizes or colours can be variants.
+  </Card>
+  <Card title="Barcode Labels" href="/modules/inventory/barcode-labels">
+    Print stickers with name, code, MRP and a barcode. Printing never changes stock.
+  </Card>
+  <Card title="Stock Transfers" href="/modules/inventory/transfers">
+    Move goods from one warehouse or rack to another, issue samples, and make delivery challans. A transfer can also turn one item into…
+  </Card>
+</CardGroup>

@@ -1,0 +1,150 @@
+---
+title: "Manufacturing"
+description: "Make products step by step through operations at work centers: work orders, routings, WIP, capacity, rework and variance."
+icon: "industry"
+sidebarTitle: "Overview"
+mode: "wide"
+---
+
+
+<CardGroup cols={3}>
+  <Card title="10 features" icon="puzzle-piece">Each one can be switched on or off.</Card>
+  <Card title="10 settings" icon="sliders">Shape it to your way of working, no code.</Card>
+  <Card title="Any device" icon="mobile-screen">Computer, tablet or phone.</Card>
+</CardGroup>
+
+## What it does for you
+
+<CardGroup cols={2}>
+  <Card title="Recipes with revisions" icon="circle-check">
+    Bills of material kept as draft, active and archived versions.
+  </Card>
+  <Card title="Orders that track everything" icon="circle-check">
+    Release, issue material, record good and rejected output, close short.
+  </Card>
+  <Card title="Shortages before they hurt" icon="circle-check">
+    Material requirements against stock and open purchase orders.
+  </Card>
+  <Card title="Real cost per unit" icon="circle-check">
+    Material at average cost plus work-center time.
+  </Card>
+</CardGroup>
+
+<Info>**Who uses it:** Production managers, planners, shop-floor supervisors and the store.</Info>
+
+## How it works, from start to finish
+
+<Steps>
+  <Step title="Write the BOM (recipe) for each product you make and make it active">
+    For manufacturing, add the **routing** (steps and work centers).
+  </Step>
+  <Step title="Make an assembly order or a work order for a quantity, often with the Make…">
+    Make an **assembly order** or a **work order** for a quantity, often with the Make button on a sales order.
+  </Step>
+  <Step title="Check material requirements">
+    what is in stock, what is on order, what is short. Buy what is short.
+  </Step>
+  <Step title="Release the order, then issue material from the store to it" />
+  <Step title="For manufacturing, record progress at each step, with the minutes taken and…">
+    For manufacturing, record progress at each step, with the minutes taken and units rejected.
+  </Step>
+  <Step title="Record the output">
+    good units go into stock; rejected units and scrap are recorded with a reason.
+  </Step>
+  <Step title="Mistakes are reversed, never edited">
+    When done, the order is completed or closed short.
+  </Step>
+  <Step title="See what it cost (material plus machine time) and how it differed from the plan" />
+</Steps>
+
+## Words you will see
+
+| Word | What it means |
+|---|---|
+| **BOM** | Bill of Materials: the list of components and quantities that make one unit (or one batch) of an item. |
+| **Assembly order** | An order to build items from their BOM, without operations. |
+| **Work order** | A manufacturing order that also follows a routing of operations at work centers. |
+| **Routing** | The steps (operations) an item goes through, each at a work center with setup and run minutes. |
+| **Work center** | A machine, line or manual cell with working hours and a cost per hour. |
+| **WIP** | Work in Progress: units started but not finished. |
+| **Scrap / rejection** | Material or output that cannot be used, written off with a reason. |
+
+## What's included
+
+### Manufacturing
+
+<CardGroup cols={2}>
+  <Card title="Production Planning / MRP" href="/modules/production/production-planning-mrp">
+    For all open orders: material still to issue, what is in stock, what is on order and what is short.
+
+    **Optional**
+  </Card>
+  <Card title="Capacity Planning" href="/modules/production/capacity-planning">
+    Hours of work still to do against the hours each machine or line can give, with shifts, working days and holidays. The system proposes…
+
+    **Optional · 7 settings**
+  </Card>
+  <Card title="Rework Orders" href="/modules/production/rework-orders">
+    Units that failed a check go to a small rework order with its own steps and cost, then return to the main line.
+
+    **Optional · 3 settings**
+  </Card>
+  <Card title="Routing & Work Centers" href="/modules/production/routing-work-centers">
+    Work centers are machines, lines or manual cells, each with hours, cost per hour and breakdowns. A routing is the order of steps, kept…
+
+    **Optional**
+  </Card>
+  <Card title="Work Orders" href="/modules/production/work-orders">
+    Make products from a recipe and its steps: progress per step, material issue, output (including by-products), work in progress and the…
+
+    **Optional**
+  </Card>
+  <Card title="Work-in-Progress (WIP) · shortcut" href="/modules/production/work-in-progress-wip">
+    What is waiting at each operation of every open work order, by work center.
+
+    **Optional**
+  </Card>
+  <Card title="Production Entries · shortcut" href="/modules/production/production-entries">
+    Material issues and returns, output, scrap and reversals of every order.
+
+    **Optional**
+  </Card>
+  <Card title="Rework & Production Variance · shortcut" href="/modules/production/rework-variance">
+    Material each order should have used for the units it made against what it used, with yield and rejects (Reports Centre), next to the…
+
+    **Optional**
+  </Card>
+</CardGroup>
+
+### Department production
+
+<CardGroup cols={2}>
+  <Card title="Department Work Orders" href="/modules/production/department-orders">
+    Orders due on a date are planned into one work order per department (for example the bakery's cake section). The department records what…
+
+    **Optional**
+  </Card>
+  <Card title="Issue to Departments" href="/modules/production/department-issues">
+    Material taken from a store for a department to use. It can be reversed if it was a mistake.
+
+    **Optional**
+  </Card>
+</CardGroup>
+
+## Works together with
+
+- **Inventory & Warehouse**: material is issued from stock and finished goods enter it
+- **Customers & Sales**: a sales order shows what must be made, with a Make button
+- **Procurement**: shortages become purchase requirements
+- **Quality**: checks at operations and on output
+
+## Questions people ask
+
+<AccordionGroup>
+  <Accordion title="What is the difference between Assembly and Manufacturing?">
+    Assembly builds from a BOM in one step (fit the parts together). Manufacturing adds a routing: operations at work centers, minutes, WIP and capacity.
+  </Accordion>
+  <Accordion title="Can a posted entry be edited?">
+    No. Every entry is reversed with a reason and entered again, so stock and cost stay true.
+  </Accordion>
+</AccordionGroup>

@@ -1,35 +1,79 @@
 ---
 title: "Backups"
-description: "Scheduled copies of your company's data kept on the server, with *Back up now* and download. Restoring is done by the Clikoz operator."
+description: "Scheduled copies of your company's data kept on the server, with Back up now and download. Restoring is done by the Clikoz operator."
 ---
 
+
+<Info>Part of **System & Security** · System. **Optional**: switch it on in the Control Center when you need it.</Info>
 
 ## What it is
 
 Scheduled copies of your company's data kept on the server, with *Back up now* and download. Restoring is done by the Clikoz operator.
 
-## In detail
+In short: A scheduled copy of the company's data kept on the server for a set number of copies, with Back up now, download and delete for Control Center managers. Restoring is done by the operator, not from this screen.
 
-A scheduled copy of the company's data kept on the server for a set number of copies, with Back up now, download and delete for Control Center managers. Restoring is done by the operator, not from this screen.
+## Why you need it
+
+Scheduled copies of the company's data, with Back up now and download.
+
+## How to use it
+
+<Steps>
+  <Step title="Set the schedule and copies kept." />
+  <Step title="Press Back up now when needed." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('No backups yet')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** System Settings & Security → Backups
+**Menu:** System Settings & Security → Backups
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
 ## Settings
 
-The company can choose **4 settings** for this feature in **Control Center → Backups → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **4 settings**. Open them in **Control Center → Backups → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Schedule" icon="sliders">
+  <Accordion title="Schedule (4)" icon="sliders">
     A scheduled copy of all the company's data (sessions and caches are left out). Control Center managers can also back up at any time.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Back up automatically** | — | On / off | On |
-    | **How often** | **Choices:** Every day · Every week<br />*Shown only when* *Back up automatically* is On | Pick one | Every day |
+    | **Back up automatically** | Switch on to use *back up automatically*; switch off and it is not used. | On / off | On |
+    | **How often** | Choose how *how often* works for your company.<br />**Choices:** Every day · Every week<br />*Shown only when* *Back up automatically* is On | Pick one | Every day |
     | **At about (hour of the day, 0–23)** | In the company's time zone. Choose a quiet hour.<br />**Allowed:** 0 to 23<br />*Shown only when* *Back up automatically* is On | Number | 2 |
     | **Copies to keep** | Older copies are deleted when a new one succeeds.<br />**Allowed:** 1 to 90 | Number | 7 |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="User Guide" href="/modules/system/user-guide">
+    The Help Centre, built from your own Control Center, so you see help only for what your company uses. It has buttons to every screen,…
+  </Card>
+  <Card title="Global Search" href="/modules/system/global-search">
+    The search box finds customers, leads, quotes, orders, invoices, purchase orders, products and screens, only among what you are allowed…
+  </Card>
+  <Card title="Custom Fields & Forms" href="/modules/system/custom-fields">
+    One place to add your own fields and arrange the forms for customers, products, leads, suppliers, quotes, orders, invoices, bills,…
+  </Card>
+  <Card title="Security Policies" href="/modules/system/security-policies">
+    Password rules (special character, no common passwords, expiry, no reuse), two-step sign-in, allowed networks, and single sign-on.
+  </Card>
+</CardGroup>

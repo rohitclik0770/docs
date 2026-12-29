@@ -1,40 +1,65 @@
 ---
 title: "Specification Sheet"
-description: "For technical sales: add your own sections of technical details (such as size, power, options) and a **scope of work** that shows what you do and what…"
+description: "For technical sales: add your own sections of technical details (such as size, power, options) and a scope of work that shows what you do and what the…"
 ---
 
+
+<Info>Part of **Sales** · Sales Documents. **Optional**: switch it on in the Control Center when you need it.</Info>
 
 ## What it is
 
 For technical sales: add your own sections of technical details (such as size, power, options) and a **scope of work** that shows what you do and what the customer does. It prints with the quote.
 
-## In detail
+In short: A techno-commercial quotation: your own sections of technical fields (text, number, choice, tick list) and a scope-of-work list split between you and the customer, filled in on the quotation, kept with it as saved and printed on it. Installations can copy the matching fields to the units they hand over.
 
-A techno-commercial quotation: your own sections of technical fields (text, number, choice, tick list) and a scope-of-work list split between you and the customer, filled in on the quotation, kept with it as saved and printed on it. Installations can copy the matching fields to the units they hand over.
+## Why you need it
 
-<Note>**Needs first:** Quotations. Switch these on in the Control Center before this feature.</Note>
+For technical products (gensets, lifts, machines) the price is not enough: the customer needs the technical details and a clear split of who does what on site. The specification sheet adds this to the quotation, so one document carries both.
+
+## How to use it
+
+<Steps>
+  <Step title="In the Control Center, design the sections and fields (text, number, choice, tick list) and the scope-of-work list." />
+  <Step title="On a quotation, fill in the specification section." />
+  <Step title="Tick the scope items and mark each as 'by us' or 'by the customer'." />
+  <Step title="Save. The sheet is stored with that version of the quotation and printed on it." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  A lift quote shows: capacity 8 persons, speed 1 m/s, 5 stops; civil work by the customer, installation and testing by us.
+</Card>
+
+## Where to find it
+
+<Info>
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
+</Info>
+
+<Note>**Needs first:** Quotations. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **12 settings** for this feature in **Control Center → Specification Sheet → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **12 settings**. Open them in **Control Center → Specification Sheet → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Specification" icon="sliders">
+  <Accordion title="Specification (2)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Heading on the quotation** | — | Text | Technical specification |
+    | **Heading on the quotation** | The text to use for *heading on the quotation*; leave blank to keep the standard. | Text | Technical specification |
     | **Sections and fields** | A line "# Section" starts a section. Then one field per line: "Label \| type \| choices" — type text, number, select (choices separated by commas) or check (a tick box, printed as a list of what is included). | Long text | Blank |
 
   </Accordion>
-  <Accordion title="Scope of work" icon="sliders">
+  <Accordion title="Scope of work (3)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Scope items** | One per line as "Item \| ours" or "Item \| customer" (who does it by default). Each quotation can change it. | Long text | Blank |
-    | **Our column** | — | Text | Our scope |
-    | **Customer column** | — | Text | Customer scope |
+    | **Our column** | The text to use for *our column*; leave blank to keep the standard. | Text | Our scope |
+    | **Customer column** | The text to use for *customer column*; leave blank to keep the standard. | Text | Customer scope |
 
   </Accordion>
-  <Accordion title="Commercial terms" icon="sliders">
+  <Accordion title="Commercial terms (5)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Payment stages** | One stage per line, e.g. "Advance with Purchase Order". Each quotation gives each stage its share; printed only, nothing is invoiced from it. | Long text | Blank |
@@ -44,11 +69,32 @@ The company can choose **12 settings** for this feature in **Control Center → 
     | **Covering letter** | Printed under the subject. Tokens: &#123;contact&#125;, &#123;customer&#125;, &#123;count&#125; (in words, e.g. "one (01)"), &#123;units&#125;, &#123;city&#125;, &#123;state&#125;. Each quotation can write its own instead. Empty: no letter. | Long text | Blank |
 
   </Accordion>
-  <Accordion title="Where it is used" icon="sliders">
+  <Accordion title="Where it is used (2)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Print on the quotation / proforma** | — | On / off | On |
+    | **Print on the quotation / proforma** | Switch on to use *print on the quotation / proforma*; switch off and it is not used. | On / off | On |
     | **Fill installed units from it at handover** | Fields whose label matches a specification field of the installed unit (e.g. "Stops") are copied to each unit an installation hands over. | On / off | On |
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>When the order is installed, matching fields can be copied to the installed unit, so nobody types them again.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Quotations" href="/modules/sales/quotations">
+    Make a price offer for a customer. Totals, tax and discounts work themselves out as you type; you print or e-mail it, and later turn it…
+  </Card>
+  <Card title="Quotation Costing" href="/modules/sales/quote-costing">
+    An internal sheet, never shown to the customer. It adds up parts at purchase price, labour, transport and overheads, then shows your…
+  </Card>
+  <Card title="Proforma Invoices" href="/modules/sales/proforma">
+    A "price confirmation" document that a customer often needs before paying an advance. You make it from a quotation and track the PIs…
+  </Card>
+  <Card title="Sales Orders" href="/modules/sales/orders">
+    The confirmed order book, from new to completed, including cancelled orders.
+  </Card>
+</CardGroup>

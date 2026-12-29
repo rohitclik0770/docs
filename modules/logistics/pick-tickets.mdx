@@ -4,18 +4,81 @@ description: "Make pick tickets from orders (the list a store person uses to col
 ---
 
 
+<Info>Part of **Logistics** · Dispatch. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 Make pick tickets from orders (the list a store person uses to collect goods), print delivery challans and attach invoices.
 
-## In detail
+In short: Raise pick tickets from orders, print outward challans and attach invoices.
 
-Raise pick tickets from orders, print outward challans and attach invoices.
+## Why you need it
+
+The warehouse needs a clear list of what to pick for each order. Pick tickets are raised from orders and print as outward challans.
+
+## How to use it
+
+<Steps>
+  <Step title="Open an order (or the dispatch list) and raise a pick ticket." />
+  <Step title="Print it for the picker." />
+  <Step title="Pick and confirm quantities." />
+  <Step title="Attach the invoice and print the outward challan." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Lists">
+    The columns of its lists and tables:
+
+    Order Date · Order ID · Pick Ticket ID · Pick Ticket Value · Customer Name · City · Challan Date · Dispatch Documents · Vehicle Details · Service · User · Status
+  </Tab>
+  <Tab title="Forms">
+    The fields you fill in:
+
+    Search · Invoice Amount · Additional Discount · Document Reference · Document Type · Other Name · Upload Document · Vehicle · Dispatch Date · No. of Box · Transport ID · Second Vehicle · Remarks
+  </Tab>
+  <Tab title="Buttons">
+    The buttons and actions:
+
+    **Pending** · **Dispatch** · **Invoiced and Delivered** · **Search** · **Upload** · **Allocate** · **Yes, Delete** · **Return to Pick Ticket**
+  </Tab>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    Send to dispatch plan · Delivery Order · Convert To Invoice · Upload Dispatch Documents · Allocate Vehicle · Delete Pick Ticket · Cancel Dispatch Ticket
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Logistics → Dispatch Orders & Pick Lists
+**Menu:** Logistics → Dispatch Orders & Pick Lists
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Sales Orders. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Sales Orders. These are switched on with it in the Control Center.</Note>
+
+## Settings
 
 <Check>Nothing to set up: switch it on and it is ready to use.</Check>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Pick Exceptions" href="/modules/logistics/pick-exceptions">
+    Record a problem found while picking (short, damaged, wrong batch, a substitute proposed) for a manager to approve or reject. It is a…
+  </Card>
+  <Card title="Dispatch Planning" href="/modules/logistics/planning">
+    Group pick tickets into dispatch plans and assign vehicles.
+  </Card>
+  <Card title="Proof of Delivery (POD)" href="/modules/logistics/delivery">
+    Invoice, deliver and keep proof that the customer received the goods (signature, photo).
+  </Card>
+  <Card title="Order Fulfilment" href="/modules/logistics/fulfilment">
+    Every order from confirmation to delivery on one board (picking, packing, dispatch, invoice, shipping, proof), using only the steps your…
+  </Card>
+</CardGroup>

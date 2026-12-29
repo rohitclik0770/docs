@@ -4,18 +4,80 @@ description: "The list of stock items a sold product is made of, shipped togethe
 ---
 
 
+<Info>Part of **Assembly** · Common. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 The list of stock items a sold product is made of, shipped together with the sale. Can be imported from a spreadsheet.
 
-## In detail
+In short: Which stock items each sold product is made of (shipped with the sale), with CSV import.
 
-Which stock items each sold product is made of (shipped with the sale), with CSV import.
+## Why you need it
+
+For items sold as a kit, the BOM says which stock items go out with the sale.
+
+## How to use it
+
+<Steps>
+  <Step title="Open the product's BOM." />
+  <Step title="Add the stock items and quantities." />
+  <Step title="Or import BOMs from CSV." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Lists">
+    The columns of its lists and tables:
+
+    Product
+  </Tab>
+  <Tab title="Forms">
+    The fields you fill in:
+
+    Upload CSV File
+  </Tab>
+  <Tab title="Buttons">
+    The buttons and actions:
+
+    **Download Sample File** · **Import BOMs** · **View**
+  </Tab>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    Assigned Products · Import BOMs · Instructions · __('Stock items')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Production → Bill of Materials (BOM)
+**Menu:** Production → Bill of Materials (BOM)
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Products & Variants. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Products & Variants. These are switched on with it in the Control Center.</Note>
+
+## Settings
 
 <Check>Nothing to set up: switch it on and it is ready to use.</Check>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Production BOMs" href="/modules/production/production-boms">
+    The "recipe" for making one unit (or a batch) of an item: which components and how much. Kept as versions (draft, active, archived), so…
+  </Card>
+  <Card title="Production Overview" href="/modules/production/production-overview">
+    Running and late orders with their progress, and the last 30 days of output and rejects.
+  </Card>
+  <Card title="Material Requirements" href="/modules/production/material-requirements">
+    Components still to issue for open orders against stock and open purchase orders.
+  </Card>
+  <Card title="Material Issue & Return" href="/modules/production/material-issue-return">
+    Material issued to production orders and returned to the store.
+  </Card>
+</CardGroup>

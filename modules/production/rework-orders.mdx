@@ -4,36 +4,81 @@ description: "Units that failed a check go to a small rework order with its own 
 ---
 
 
+<Info>Part of **Manufacturing** · Manufacturing. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Units that failed a check go to a small rework order with its own steps and cost, then return to the main line.
 
-## In detail
+In short: Units a quality-hold operation sends to rework travel on a rework order of their own: a short routing with its own work centers, minutes, labour and material, then good units return to the original operation (optionally for a second inspection) and rejected units are scrapped there. Cost joins the rework cost of the original order; nothing is edited, a mistake is reversed.
 
-Units a quality-hold operation sends to rework travel on a rework order of their own: a short routing with its own work centers, minutes, labour and material, then good units return to the original operation (optionally for a second inspection) and rejected units are scrapped there. Cost joins the rework cost of the original order; nothing is edited, a mistake is reversed.
+## Why you need it
+
+Units that fail a check at an operation are sent back on their own short rework order, with their own minutes and material.
+
+## How to use it
+
+<Steps>
+  <Step title="A quality hold sends units to rework." />
+  <Step title="The rework order follows its short routing." />
+  <Step title="Good units return to the main flow." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('Rework orders') · __('No rework orders here')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Production → Rework Orders
+**Menu:** Production → Rework Orders
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
-<Note>**Needs first:** Work Orders. Switch these on in the Control Center before this feature.</Note>
+<Note>**Needs first:** Work Orders. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **3 settings** for this feature in **Control Center → Rework Orders → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **3 settings**. Open them in **Control Center → Rework Orders → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Rework & re-inspection" icon="sliders">
+  <Accordion title="Rework & re-inspection (2)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Re-inspect units after rework** | When on, units that come back from rework (on a rework order or finished from the quick quality form) stay on quality hold and need a second decision: pass, scrap or rework again. When off, they count as good at once, as before. | On / off | Off |
     | **Open a Quality inspection for re-inspection** | When Quality inspections are on and the item has an active in-process inspection plan, an inspection of that plan is opened for the units waiting for re-inspection. The decision is still taken on the order. | On / off | On |
 
   </Accordion>
-  <Accordion title="Numbering" icon="sliders">
+  <Accordion title="Numbering (1)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Rework order number format** | Use &#123;FY&#125; for the financial year and &#123;SEQ&#125; for the running number. | Text | RWK/&#123;FY&#125;/&#123;SEQ&#125; |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Production Planning / MRP" href="/modules/production/production-planning-mrp">
+    For all open orders: material still to issue, what is in stock, what is on order and what is short.
+  </Card>
+  <Card title="Capacity Planning" href="/modules/production/capacity-planning">
+    Hours of work still to do against the hours each machine or line can give, with shifts, working days and holidays. The system proposes…
+  </Card>
+  <Card title="Routing & Work Centers" href="/modules/production/routing-work-centers">
+    Work centers are machines, lines or manual cells, each with hours, cost per hour and breakdowns. A routing is the order of steps, kept…
+  </Card>
+  <Card title="Work Orders" href="/modules/production/work-orders">
+    Make products from a recipe and its steps: progress per step, material issue, output (including by-products), work in progress and the…
+  </Card>
+</CardGroup>

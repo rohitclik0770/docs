@@ -4,24 +4,52 @@ description: "One place for the standard reports (orders, staff and customer per
 ---
 
 
+<Info>Part of **Reports** · Reports Centre. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 One place for the standard reports (orders, staff and customer performance, payments, stock, leads, support, calls, attendance) with filters and a spreadsheet download.
 
-## In detail
+In short: One place for the standard reports — orders, staff and customer performance, payments, inventory, leads, support, calls, agent scorecard and attendance — with filters, paging and a limited CSV download. A report appears once its module has data.
 
-One place for the standard reports — orders, staff and customer performance, payments, inventory, leads, support, calls, agent scorecard and attendance — with filters, paging and a limited CSV download. A report appears once its module has data.
+## Why you need it
+
+One place for the standard reports, with filters, saved views and export.
+
+## How to use it
+
+<Steps>
+  <Step title="Open Reports Centre." />
+  <Step title="Choose a report." />
+  <Step title="Filter, save the view, export." />
+</Steps>
+
+## What you see on the screen
+
+These are the real words on the screens of this feature, so you know what to look for.
+
+<Tabs>
+  <Tab title="Sections">
+    The sections, cards and figures on the page:
+
+    __('My reports') · __('No saved views yet') · __('No reports available')
+  </Tab>
+</Tabs>
+
+## Where to find it
 
 <Info>
-**Where to find it:** Reports & Analytics → Reports Centre
+**Menu:** Reports & Analytics → Reports Centre
+
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
 </Info>
 
 ## Settings
 
-The company can choose **7 settings** for this feature in **Control Center → Reports Centre → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **7 settings**. Open them in **Control Center → Reports Centre → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Export" icon="sliders">
+  <Accordion title="Export (1)" icon="sliders">
     CSV downloads are limited so a report cannot be used to take the whole database.
 
     | Setting | What it does | Type | Starts as |
@@ -29,24 +57,35 @@ The company can choose **7 settings** for this feature in **Control Center → R
     | **Rows in one CSV download** | A longer report is cut at this many rows and says so.<br />**Allowed:** 100 to 50000 | Number | 5000 |
 
   </Accordion>
-  <Accordion title="Reports shown" icon="sliders">
+  <Accordion title="Reports shown (1)" icon="sliders">
     Leave empty to show every report the modules you use offer. Choose some to show only those.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **Show only these reports** | — | Pick several, from your reports | Blank |
+    | **Show only these reports** | Tick every option that applies for *show only these reports*. | Pick several, from your reports | Blank |
 
   </Accordion>
-  <Accordion title="Reports by e-mail every day" icon="sliders">
+  <Accordion title="Reports by e-mail every day (5)" icon="sliders">
     The chosen reports are e-mailed as CSV files once a day after the set time, run with the rights of an administrator. Data leaves the company: send only to people who may see it.
 
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
-    | **E-mail reports every day** | — | On / off | Off |
+    | **E-mail reports every day** | Switch on to use *e-mail reports every day*; switch off and it is not used. | On / off | Off |
     | **Send to** | One e-mail address per line (up to 20). Nothing is sent while this is empty.<br />*Shown only when* *E-mail reports every day* is On | Long text | Blank |
-    | **Reports** | *Shown only when* *E-mail reports every day* is On | Pick several, from your reports | Blank |
-    | **Send after (HH:MM, workspace time)** | *Shown only when* *E-mail reports every day* is On | Text | 17:30 |
+    | **Reports** | Tick every option that applies for *reports*.<br />*Shown only when* *E-mail reports every day* is On | Pick several, from your reports | Blank |
+    | **Send after (HH:MM, workspace time)** | The text to use for *send after (HH:MM, workspace time)*; leave blank to keep the standard.<br />*Shown only when* *E-mail reports every day* is On | Text | 17:30 |
     | **Days covered, ending today** | Reports with a date filter cover this many days; 1 is today only, 7 the last week.<br />**Allowed:** 1 to 31<br />*Shown only when* *E-mail reports every day* is On | Number | 1 |
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Report Builder" href="/modules/reports/builder">
+    Build your own report: choose a source (customers, orders, invoices, stock …), the columns, filters, totals and sorting, and save it for…
+  </Card>
+  <Card title="Desk Dashboards" href="/modules/reports/desk-dashboards">
+    One page per working desk for a date range: phone calls by agent, website orders, courier stages and more.
+  </Card>
+</CardGroup>

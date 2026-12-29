@@ -4,26 +4,71 @@ description: "For companies that do not use the Logistics module: deliver straig
 ---
 
 
+<Info>Part of **Sales** · Sales Documents. **Comes switched on** when the module is bought.</Info>
+
 ## What it is
 
 For companies that do not use the Logistics module: deliver straight from the order. Pick the warehouse and quantities, and the stock goes out at once. Part deliveries and undo are allowed.
 
-## In detail
+In short: For a company that does not use Logistics: deliver straight from the sales order. Choose the warehouse and the quantity per line; stock leaves at once and the delivery can be invoiced. Part deliveries are allowed, and an undo with a reason puts the stock back and keeps the record.
 
-For a company that does not use Logistics: deliver straight from the sales order. Choose the warehouse and the quantity per line; stock leaves at once and the delivery can be invoiced. Part deliveries are allowed, and an undo with a reason puts the stock back and keeps the record.
+## Why you need it
 
-<Note>**Needs first:** Sales Orders. Switch these on in the Control Center before this feature.</Note>
+Small companies that do not use Logistics still need to deliver and reduce stock. Deliver from Orders does it straight from the sales order in one step.
+
+## How to use it
+
+<Steps>
+  <Step title="Open the order and click Deliver." />
+  <Step title="Choose the warehouse and the quantity for each line." />
+  <Step title="Save. Stock leaves at once and a delivery challan is made." />
+</Steps>
+
+## Example
+
+<Card title="A real-life case" icon="lightbulb">
+  A shop delivers 4 of 6 chairs today; 2 stay open on the order.
+</Card>
+
+## Where to find it
+
+<Info>
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
+</Info>
+
+<Note>**Needs first:** Sales Orders. These are switched on with it in the Control Center.</Note>
 
 ## Settings
 
-The company can choose **2 settings** for this feature in **Control Center → Deliver from Orders → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **2 settings**. Open them in **Control Center → Deliver from Orders → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Delivery" icon="sliders">
+  <Accordion title="Delivery (2)" icon="sliders">
     | Setting | What it does | Type | Starts as |
     |---|---|---|---|
     | **Also offer it when Logistics pick tickets are in use** | Off: a company with pick tickets delivers through Logistics only. | On / off | Off |
-    | **Ask who received the goods** | — | On / off | Off |
+    | **Ask who received the goods** | Switch on to use *ask who received the goods*; switch off and it is not used. | On / off | Off |
 
   </Accordion>
 </AccordionGroup>
+
+## Good to know
+
+<Tip>With Logistics switched on, deliveries go through picking and dispatch instead.</Tip>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="Quotations" href="/modules/sales/quotations">
+    Make a price offer for a customer. Totals, tax and discounts work themselves out as you type; you print or e-mail it, and later turn it…
+  </Card>
+  <Card title="Specification Sheet" href="/modules/sales/quote-spec-sheet">
+    For technical sales: add your own sections of technical details (such as size, power, options) and a scope of work that shows what you…
+  </Card>
+  <Card title="Quotation Costing" href="/modules/sales/quote-costing">
+    An internal sheet, never shown to the customer. It adds up parts at purchase price, labour, transport and overheads, then shows your…
+  </Card>
+  <Card title="Proforma Invoices" href="/modules/sales/proforma">
+    A "price confirmation" document that a customer often needs before paying an advance. You make it from a quotation and track the PIs…
+  </Card>
+</CardGroup>

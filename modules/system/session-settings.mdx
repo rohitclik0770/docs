@@ -4,20 +4,36 @@ description: "Sign staff out after a period of inactivity or after a maximum tim
 ---
 
 
+<Info>Part of **System & Security** · System. **Optional**: switch it on in the Control Center when you need it.</Info>
+
 ## What it is
 
 Sign staff out after a period of inactivity or after a maximum time. A user can be signed in on only one device at a time.
 
-## In detail
+In short: Sign staff out after a period of inactivity and after a longest session time. One device at a time is always enforced.
 
-Sign staff out after a period of inactivity and after a longest session time. One device at a time is always enforced.
+## Why you need it
+
+Sign staff out after inactivity and after the longest session time.
+
+## How to use it
+
+<Steps>
+  <Step title="Set the minutes." />
+</Steps>
+
+## Where to find it
+
+<Info>
+**Who can use it:** people whose role includes this feature (set in Administration → User Management → Roles); each person sees only the records their data scope allows
+</Info>
 
 ## Settings
 
-The company can choose **2 settings** for this feature in **Control Center → Session Settings → Settings**. Each one shows what kind of setting it is and what it starts as for a new company.
+This feature has **2 settings**. Open them in **Control Center → Session Settings → Settings**, or with the **Configure** button on the feature's own page. Each setting below says what it does in plain words, what kind of setting it is and what a new company starts with. Most companies keep the starting values and change only what is different in their business.
 
 <AccordionGroup>
-  <Accordion title="Session limits" icon="sliders">
+  <Accordion title="Session limits (2)" icon="sliders">
     Staff are signed in on one device at a time already: signing in elsewhere ends the older session. These limits add to that.
 
     | Setting | What it does | Type | Starts as |
@@ -27,3 +43,20 @@ The company can choose **2 settings** for this feature in **Control Center → S
 
   </Accordion>
 </AccordionGroup>
+
+## Related features
+
+<CardGroup cols={2}>
+  <Card title="User Guide" href="/modules/system/user-guide">
+    The Help Centre, built from your own Control Center, so you see help only for what your company uses. It has buttons to every screen,…
+  </Card>
+  <Card title="Global Search" href="/modules/system/global-search">
+    The search box finds customers, leads, quotes, orders, invoices, purchase orders, products and screens, only among what you are allowed…
+  </Card>
+  <Card title="Custom Fields & Forms" href="/modules/system/custom-fields">
+    One place to add your own fields and arrange the forms for customers, products, leads, suppliers, quotes, orders, invoices, bills,…
+  </Card>
+  <Card title="Security Policies" href="/modules/system/security-policies">
+    Password rules (special character, no common passwords, expiry, no reuse), two-step sign-in, allowed networks, and single sign-on.
+  </Card>
+</CardGroup>
